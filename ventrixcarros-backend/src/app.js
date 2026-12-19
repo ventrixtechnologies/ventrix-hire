@@ -22,6 +22,7 @@ const supportRoutes = require("./routes/supportRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const telecallerRoutes = require("./routes/telecallerRoutes");
 const webhookRoutes = require("./routes/webhookRoutes");
+const portalIntegrationRoutes = require("./routes/portalIntegrationRoutes");
 
 const app = express();
 
@@ -75,6 +76,10 @@ app.use(
     },
   }),
 );
+
+// Job portal integration (server to server). It has its own key check and
+// rate limit, so it is mounted before the per-visitor global limit.
+app.use("/api/integrations/portal", portalIntegrationRoutes);
 
 // Global API rate limiting
 app.use(
