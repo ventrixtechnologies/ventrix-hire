@@ -18,10 +18,12 @@ import SettingDB from "./Pages/SettingDB";
 import CustomerSupportDB from "./Pages/CustomerSupportDB";
 import SubscriptionExpiredPage from "./Pages/SubscriptionExpiredPage";
 import LegacyHtmlRedirect from "./Pages/LegacyHtmlRedirect";
+import TopbarMenus from "./components/TopbarMenus";
 function App() {
   return (
     <>
       <BrowserRouter>
+        <TopbarMenus />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/signup" element={<Signup />} />

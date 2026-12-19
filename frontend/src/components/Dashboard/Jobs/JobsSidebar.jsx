@@ -177,8 +177,11 @@ function JobsSidebar() {
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
-        <img src={ventrixLogo} alt="VentrixCarros Logo" />
-        <span>VENTRIXCARROS</span>
+        <img
+          src={ventrixLogo}
+          alt="VentrixCarros Logo"
+          style={{ width: "70%", height: "auto" }}
+        />
       </div>
 
       <nav className="nav-list">

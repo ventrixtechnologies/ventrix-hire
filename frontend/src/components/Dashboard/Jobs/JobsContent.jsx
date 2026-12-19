@@ -54,6 +54,7 @@ function JobRow({ job, onChangeStatus, updatingJobId }) {
     job.applicationCount ??
     job.applicantsCount ??
     job.applicants?.length ??
+    job.applications?.length ??
     job.application_count ??
     0;
 
@@ -76,9 +77,11 @@ function JobRow({ job, onChangeStatus, updatingJobId }) {
             <p className="job-company-name">{companyName}</p>
 
             <div className="job-meta">
-              {job.experience && <span>{job.experience}</span>}
+              {(job.experience || job.experience_required) && (
+                <span>{job.experience || job.experience_required}</span>
+              )}
 
-              {job.experience && skills.length > 0 && (
+              {(job.experience || job.experience_required) && skills.length > 0 && (
                 <span className="meta-separator">•</span>
               )}
 
@@ -213,6 +216,7 @@ function JobsContent() {
         job.applicationCount ??
           job.applicantsCount ??
           job.applicants?.length ??
+    job.applications?.length ??
           job.application_count ??
           0,
       ),

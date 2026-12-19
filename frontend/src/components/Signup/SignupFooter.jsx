@@ -2,10 +2,10 @@
 function SignupFooter() {
   return (
     <>
-      <footer class="footer">
-        <div class="container footer-inner">
+      <footer className="footer">
+        <div className="container footer-inner">
           <p>© 2026 VentrixCarros. All rights reserved.</p>
-          <div class="footer-links">
+          <div className="footer-links">
             <a href="#">Privacy Policy</a>
             <a href="#">Terms</a>
             <a href="#">Support</a>

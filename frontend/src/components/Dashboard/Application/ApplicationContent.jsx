@@ -170,7 +170,7 @@ function ApplicationContent() {
   };
 
   // Update application status
-  const updateApplicationStatus = async (applicationId) => {
+  const updateApplicationStatus = async (applicationId, newStatus) => {
     const allowed = [
       "submitted",
       "reviewing",
@@ -179,18 +179,9 @@ function ApplicationContent() {
       "hired",
     ];
 
-    const entered = window.prompt(
-      "Enter status: submitted, reviewing, shortlisted, rejected, or hired",
-    );
+    const status = String(newStatus || "").trim().toLowerCase();
 
-    if (entered === null) return;
-
-    const status = entered.trim().toLowerCase();
-
-    if (!allowed.includes(status)) {
-      window.alert("Please enter one of the listed status values exactly.");
-      return;
-    }
+    if (!allowed.includes(status)) return;
 
     try {
       if (status === "shortlisted") {
@@ -526,16 +517,28 @@ function ApplicationContent() {
                               View
                             </button>
 
-                            <button
-                              type="button"
-                              className="btn btn-outline btn-sm"
-                              onClick={(event) => {
+                            <select
+                              className="status-select"
+                              aria-label="Change application status"
+                              value=""
+                              onClick={(event) => event.stopPropagation()}
+                              onChange={(event) => {
                                 event.stopPropagation();
-                                updateApplicationStatus(application.id);
+                                updateApplicationStatus(
+                                  application.id,
+                                  event.target.value,
+                                );
                               }}
                             >
-                              Update
-                            </button>
+                              <option value="" disabled>
+                                Update status
+                              </option>
+                              <option value="reviewing">Reviewing</option>
+                              <option value="shortlisted">Shortlisted</option>
+                              <option value="rejected">Rejected</option>
+                              <option value="hired">Hired</option>
+                              <option value="submitted">Back to submitted</option>
+                            </select>
                           </div>
                         </td>
                       </tr>

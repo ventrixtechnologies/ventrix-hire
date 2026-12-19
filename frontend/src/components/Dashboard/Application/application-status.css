@@ -1,0 +1,18 @@
+/* Status dropdown in the application tracker */
+.status-select {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid #d5dbef;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #050a30;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.status-select:hover,
+.status-select:focus {
+  border-color: #2c83f8;
+  outline: none;
+}
