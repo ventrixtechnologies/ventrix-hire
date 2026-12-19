@@ -1,0 +1,807 @@
+/* =====================================================
+   VENTRIXCARROS - SETTINGS DASHBOARD
+   Modern SaaS Dashboard UI
+===================================================== */
+
+.settings-page {
+    --deep-navy: #17233f;
+    --navy: #243452;
+    --electric-blue: #4263eb;
+    --royal-blue: #5b4bdb;
+    --white: #ffffff;
+    --light-blue: #e4e9f5;
+    --ink: #17233f;
+    --muted: #64728a;
+    --line: #e2e8f2;
+    --bg: #f5f7fc;
+    --surface: #ffffff;
+    --success: #059669;
+    --danger: #dc2626;
+    --radius: 18px;
+    --shadow: 0 12px 35px rgba(5, 10, 48, 0.055);
+
+    min-width: 0;
+    color: var(--ink);
+    font-family: "Inter", sans-serif;
+    background:
+        radial-gradient(850px 460px at 90% -8%, rgba(91, 75, 219, 0.07), transparent 68%),
+        linear-gradient(180deg, #f9faff 0%, var(--bg) 100%);
+}
+
+.settings-page *,
+.settings-page *::before,
+.settings-page *::after {
+    box-sizing: border-box;
+}
+
+.settings-page a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =====================================================
+   PAGE LAYOUT
+===================================================== */
+
+.settings-page .page-wrap {
+    min-height: calc(100vh - 75px);
+    padding: 32px 0 65px;
+}
+
+.settings-page .container {
+    width: min(1200px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+/* =====================================================
+   PAGE HEADER
+===================================================== */
+
+.settings-page .page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.settings-page .page-title-large {
+    margin: 0 0 8px;
+    color: var(--deep-navy);
+    font-family: "Sora", sans-serif;
+    font-size: clamp(25px, 3vw, 31px);
+    font-weight: 800;
+    letter-spacing: -1.1px;
+    line-height: 1.25;
+}
+
+.settings-page .page-sub {
+    max-width: 620px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Header Actions */
+
+.settings-page .actions-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.settings-page .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background 0.22s ease,
+        border-color 0.22s ease,
+        color 0.22s ease,
+        box-shadow 0.22s ease,
+        transform 0.22s ease;
+}
+
+.settings-page .btn:active {
+    transform: translateY(0);
+}
+
+.settings-page .btn-primary {
+    color: var(--white);
+    background: linear-gradient(135deg,
+            var(--electric-blue),
+            var(--royal-blue));
+    box-shadow: 0 6px 16px rgba(44, 131, 248, 0.2);
+}
+
+.settings-page .btn-primary:hover {
+    background: linear-gradient(135deg, #176fe7, #1d3cc5);
+    box-shadow: 0 9px 22px rgba(44, 131, 248, 0.27);
+    transform: translateY(-2px);
+}
+
+.settings-page .btn-outline {
+    border-color: #e1e7f0;
+    background: #fff;
+    color: #34415d;
+}
+
+.settings-page .btn-outline:hover {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+    color: var(--electric-blue);
+    transform: translateY(-2px);
+}
+
+.settings-page .btn-danger {
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    box-shadow: 0 5px 14px rgba(220, 38, 38, 0.15);
+}
+
+.settings-page .btn-danger:hover {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+    box-shadow: 0 8px 18px rgba(220, 38, 38, 0.23);
+    transform: translateY(-2px);
+}
+
+.settings-page .btn-sm {
+    min-height: 35px;
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+/* =====================================================
+   SETTINGS TABS
+===================================================== */
+
+.settings-page .tabs {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    padding: 7px;
+    margin-bottom: 22px;
+    border: 1px solid #e4e9f2;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 20px rgba(23, 35, 63, 0.035);
+}
+
+.settings-page .tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 39px;
+    padding: 9px 17px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #718096;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.settings-page .tab:hover {
+    color: var(--electric-blue);
+    background: #f1f6ff;
+}
+
+.settings-page .tab.active {
+    border-color: #dce2fb;
+    color: #4052d6;
+    background: linear-gradient(135deg, #eff2ff, #edf5ff);
+    box-shadow: 0 3px 9px rgba(66, 99, 235, 0.09);
+}
+
+/* =====================================================
+   SETTINGS PANELS
+===================================================== */
+
+.settings-page .panel {
+    position: relative;
+    padding: 26px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid #e2e8f2;
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 8px 26px rgba(23, 35, 63, 0.045);
+    transition: box-shadow 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+    animation: settingsPanelIn 0.4s ease both;
+}
+
+.settings-page .panel:hover {
+    border-color: #d5def2;
+    box-shadow: 0 13px 32px rgba(23, 35, 63, 0.075);
+    transform: translateY(-2px);
+}
+
+.settings-page .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 19px;
+    margin-bottom: 23px;
+    border-bottom: 1px solid #edf1f7;
+}
+
+.settings-page .panel-title {
+    margin-bottom: 5px;
+    color: var(--deep-navy);
+    font-family: "Sora", sans-serif;
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: -0.3px;
+}
+
+.settings-page .panel-sub {
+    color: #8490a7;
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+/* =====================================================
+   GENERAL SETTINGS FORM
+===================================================== */
+
+.settings-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.settings-page .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    margin-bottom: 19px;
+}
+
+.settings-page .form-label {
+    display: block;
+    color: #34415d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.settings-page .form-input,
+.settings-page .form-select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    padding: 11px 14px;
+    border: 1px solid #e1e7f0;
+    border-radius: 10px;
+    outline: none;
+    background: #fbfcff;
+    color: var(--deep-navy);
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.settings-page .form-input:hover,
+.settings-page .form-select:hover {
+    border-color: #cbd5e1;
+    background: #fff;
+}
+
+.settings-page .form-input:focus,
+.settings-page .form-select:focus {
+    border-color: var(--electric-blue);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(44, 131, 248, 0.09);
+}
+
+.settings-page .form-input::placeholder {
+    color: #a0aabd;
+}
+
+.settings-page .form-input[readonly] {
+    border-color: #e9edf4;
+    background: #f5f7fb;
+    color: #8490a7;
+    cursor: not-allowed;
+}
+
+.settings-page .form-input:disabled,
+.settings-page .form-select:disabled {
+    background: #f1f4f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.settings-page .form-select {
+    appearance: none;
+    padding-right: 38px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+/* Email Verification */
+
+.settings-page #emailCodeSection {
+    padding: 17px;
+    margin-top: 4px;
+    border: 1px dashed #bfdbfe;
+    border-radius: 12px;
+    background: #f7faff;
+}
+
+.settings-page #emailCodeSection .form-group {
+    margin-bottom: 0;
+}
+
+.settings-page #emailChangeCode {
+    letter-spacing: 5px;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+/* Bottom-aligned form buttons */
+
+.settings-page .form-group[style*="align-items: end"] {
+    justify-content: flex-end;
+}
+
+/* =====================================================
+   NOTIFICATION SETTINGS
+===================================================== */
+
+.settings-page .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 78px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    border: 1px solid #e9eef6;
+    border-radius: 13px;
+    background: #fff;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.settings-page .toggle-row:hover {
+    border-color: #d4e5ff;
+    background: #fcfdff;
+}
+
+.settings-page .toggle-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.settings-page .toggle-info strong {
+    color: #172449;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.settings-page .toggle-info span {
+    color: #8490a7;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Toggle Switch */
+
+.settings-page .toggle-switch {
+    position: relative;
+    display: block;
+    width: 46px;
+    height: 26px;
+    flex: 0 0 46px;
+    border: 1px solid #d5dce7;
+    border-radius: 30px;
+    background: #dce2eb;
+    cursor: pointer;
+    transition: background 0.22s ease, border-color 0.22s ease;
+}
+
+.settings-page .toggle-switch.active {
+    border-color: var(--electric-blue);
+    background: var(--electric-blue);
+}
+
+.settings-page .toggle-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(5, 10, 48, 0.18);
+    transition: left 0.22s ease;
+}
+
+.settings-page .toggle-switch.active .toggle-knob {
+    left: 22px;
+}
+
+/* =====================================================
+   INTEGRATIONS
+===================================================== */
+
+.settings-page .integration-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 84px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    border: 1px solid #e9eef6;
+    border-radius: 13px;
+    background: #fff;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.settings-page .integration-row:hover {
+    border-color: #cfe2ff;
+    background: #fcfdff;
+    box-shadow: 0 5px 18px rgba(44, 131, 248, 0.045);
+}
+
+.settings-page .integration-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.settings-page .integration-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    border: 1px solid #dfe5fb;
+    border-radius: 12px;
+    color: #4b5cda;
+    background: linear-gradient(135deg, #eef2ff, #edf7ff);
+}
+
+.settings-page .integration-icon svg,
+.settings-page .btn svg,
+.settings-page .tab svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    stroke-width: 2;
+}
+
+.settings-page .tab svg {
+    width: 15px;
+    height: 15px;
+}
+
+.settings-page .integration-name {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.settings-page .integration-name strong {
+    color: #172449;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.settings-page .integration-name span {
+    color: #8490a7;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   PRIVACY & SECURITY
+===================================================== */
+
+.settings-page #privacy-panel>form {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #edf1f7;
+}
+
+.settings-page #privacy-panel>form>div[style*="margin-bottom"] {
+    margin-top: 2px;
+}
+
+.settings-page #privacy-panel>.toggle-row {
+    margin-top: 17px;
+}
+
+.settings-page #privacy-panel>div[style*="display: grid"] {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px !important;
+    padding-top: 5px;
+}
+
+.settings-page #privacy-panel>div[style*="display: grid"] .btn {
+    width: 100%;
+}
+
+.settings-page #privacy-panel>div[style*="display: grid"] .btn-danger {
+    grid-column: 1 / -1;
+}
+
+/* =====================================================
+   FOCUS & ACCESSIBILITY
+===================================================== */
+
+.settings-page button:focus-visible,
+.settings-page a:focus-visible,
+.settings-page input:focus-visible,
+.settings-page select:focus-visible,
+.settings-page .tab:focus-visible,
+.settings-page .toggle-switch:focus-visible {
+    outline: 3px solid rgba(44, 131, 248, 0.25);
+    outline-offset: 3px;
+}
+
+.settings-page button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes settingsPanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.settings-page .reveal-up {
+    animation: settingsPanelIn 0.55s ease both;
+}
+
+.settings-page .delay-1 {
+    animation-delay: 0.07s;
+}
+
+.settings-page .delay-2 {
+    animation-delay: 0.14s;
+}
+
+.settings-page .delay-3 {
+    animation-delay: 0.21s;
+}
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+    .settings-page .container {
+        width: calc(100% - 40px);
+    }
+
+    .settings-page .page-head {
+        align-items: flex-start;
+    }
+
+    .settings-page .page-title-large {
+        font-size: 27px;
+    }
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 700px) {
+    .settings-page .page-wrap {
+        padding: 24px 0 45px;
+    }
+
+    .settings-page .container {
+        width: calc(100% - 28px);
+    }
+
+    .settings-page .page-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 17px;
+        margin-bottom: 22px;
+    }
+
+    .settings-page .page-title-large {
+        font-size: 25px;
+    }
+
+    .settings-page .page-sub {
+        font-size: 12px;
+    }
+
+    .settings-page .actions-right {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .settings-page .actions-right .btn {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 9px;
+        font-size: 11px;
+    }
+
+    .settings-page .tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 6px;
+        padding: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .settings-page .tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .settings-page .tab {
+        flex: 0 0 auto;
+        padding: 9px 13px;
+        font-size: 11px;
+    }
+
+    .settings-page .panel {
+        padding: 19px;
+        border-radius: 14px;
+    }
+
+    .settings-page .panel-head {
+        margin-bottom: 19px;
+    }
+
+    .settings-page .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .settings-page .form-group {
+        margin-bottom: 17px;
+    }
+
+    .settings-page .toggle-row {
+        padding: 14px;
+        min-height: 75px;
+    }
+
+    .settings-page .integration-row {
+        padding: 13px;
+    }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 450px) {
+    .settings-page .container {
+        width: calc(100% - 22px);
+    }
+
+    .settings-page .page-title-large {
+        font-size: 23px;
+    }
+
+    .settings-page .actions-right {
+        flex-direction: column;
+    }
+
+    .settings-page .actions-right .btn {
+        width: 100%;
+        flex: none;
+    }
+
+    .settings-page .panel {
+        padding: 16px;
+    }
+
+    .settings-page .panel-title {
+        font-size: 15px;
+    }
+
+    .settings-page .toggle-row {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .settings-page .toggle-info {
+        flex: 1;
+    }
+
+    .settings-page .toggle-info span {
+        font-size: 10px;
+    }
+
+    .settings-page .integration-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .settings-page .integration-row>.btn {
+        width: 100%;
+    }
+
+    .settings-page #privacy-panel>div[style*="display: grid"] {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-page #privacy-panel>div[style*="display: grid"] .btn-danger {
+        grid-column: auto;
+    }
+
+    .settings-page #emailCodeSection {
+        padding: 12px;
+    }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .settings-page *,
+    .settings-page *::before,
+    .settings-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

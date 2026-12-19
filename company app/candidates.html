@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candidates — VentrixCarros</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --deep-navy: #050a30;
+      --electric-blue: #2c83f8;
+      --royal-blue: #274cdc;
+      --white: #ffffff;
+      --light-blue: #e0e4f5;
+      --muted: #5b6b85;
+      --bg: #f7f9ff;
+      --green: #059669;
+      --orange: #d97706;
+      --red: #dc2626;
+      --line: var(--light-blue);
+      --radius: 24px;
+      --shadow: 0 24px 70px rgba(5, 10, 48, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--deep-navy);
+      font-family: "Inter", sans-serif;
+      line-height: 1.65;
+      background:
+        radial-gradient(
+          900px 600px at 50% -20%,
+          rgba(44, 131, 248, 0.08),
+          transparent 70%
+        ),
+        var(--bg);
+      display: grid;
+      grid-template-columns: 260px 1fr;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1200px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 20px 16px;
+      overflow-y: auto;
+      background: var(--white);
+      border-right: 1px solid var(--line);
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      font-family: "Sora", sans-serif;
+      font-weight: 800;
+    }
+    .sidebar-brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: var(--white);
+      font-weight: 700;
+      background: linear-gradient(
+        135deg,
+        var(--electric-blue),
+        var(--royal-blue)
+      );
+      box-shadow: 0 10px 28px rgba(44, 131, 248, 0.3);
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.2s ease;
+    }
+
+    .nav-item:hover {
+      color: var(--electric-blue);
+      background: rgba(44, 131, 248, 0.06);
+    }
+
+    .nav-item.active {
+      color: var(--royal-blue);
+      font-weight: 600;
+      background: linear-gradient(
+        135deg,
+        rgba(44, 131, 248, 0.12),
+        rgba(39, 76, 220, 0.12)
+      );
+    }
+
+    .nav-icon {
+      width: 22px;
+      text-align: center;
+    }
+
+    .nav-section {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .nav-section-title {
+      padding: 6px 12px;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    /* Topbar */
+    .main-content {
+      min-width: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 14px 0;
+      backdrop-filter: blur(18px);
+      background: rgba(247, 249, 255, 0.86);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .back-btn,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.25s ease;
+    }
+
+    .back-btn {
+      padding: 9px 14px;
+      color: var(--deep-navy);
+      background: var(--white);
+      border: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .back-btn:hover {
+      color: var(--electric-blue);
+      border-color: var(--electric-blue);
+      transform: translateX(-2px);
+    }
+
+    .page-title {
+      font-family: "Sora", sans-serif;
+      font-size: 20px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 420px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 16px 11px 38px;
+      color: var(--deep-navy);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .search-input:focus {
+      border-color: var(--electric-blue);
+      box-shadow: 0 0 0 4px rgba(44, 131, 248, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      left: 13px;
+      color: var(--muted);
+      transform: translateY(-50%);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-btn,
+    .avatar-btn {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+    }
+
+    .profile-wrap {
+  position: relative;
+}
+
+.profile-panel {
+  position: fixed;
+  top: 82px;
+  right: 30px;
+  width: 280px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 20px 55px rgba(5,10,48,.18);
+  overflow: hidden;
+  z-index: 100;
+  display: none;
+}
+
+.profile-panel.show {
+  display: block;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+}
+
+.profile-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,var(--electric-blue),var(--royal-blue));
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.profile-header strong {
+  display: block;
+  color: var(--deep-navy);
+  font-size: 13px;
+}
+
+.profile-header span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.profile-divider {
+  height: 1px;
+  background: var(--line);
+}
+
+.profile-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 18px;
+  color: var(--deep-navy);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background .2s ease, color .2s ease;
+}
+
+.profile-item span {
+  width: 22px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.profile-item:hover {
+  background: rgba(44,131,248,.06);
+  color: var(--electric-blue);
+}
+
+.profile-logout {
+  border-top: 1px solid var(--line);
+  color: #dc2626;
+}
+
+.profile-logout:hover {
+  background: rgba(220,38,38,.05);
+  color: #dc2626;
+}
+
+.notification-panel {
+  position: fixed;
+  top: 82px;
+  right: 30px;
+  width: 360px;
+  max-width: calc(100vw - 30px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 20px 55px rgba(5,10,48,0.18);
+  overflow: hidden;
+  z-index: 100;
+  display: none;
+}
+
+.notification-panel.show {
+  display: block;
+}
+
+.notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.notification-header strong {
+  color: var(--deep-navy);
+  font-family: "Sora", sans-serif;
+  font-size: 15px;
+}
+
+.notification-header button {
+  border: none;
+  background: transparent;
+  color: var(--electric-blue);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notification-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  transition: background .2s ease;
+}
+
+.notification-item:hover {
+  background: rgba(44,131,248,.04);
+}
+
+.notification-item.unread {
+  background: rgba(44,131,248,.06);
+}
+
+.notification-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(44,131,248,.10);
+}
+
+.notification-item strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--deep-navy);
+  font-size: 12px;
+}
+
+.notification-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.notification-item small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.notification-empty {
+  display: none;
+  padding: 28px 18px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+    .icon-btn {
+      color: var(--muted);
+      background: var(--white);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      font-size: 17px;
+    }
+
+    .icon-btn:hover {
+      color: var(--electric-blue);
+      border-color: var(--electric-blue);
+    }
+
+    .avatar-btn {
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      background: linear-gradient(
+        135deg,
+        var(--electric-blue),
+        var(--royal-blue)
+      );
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 11px 18px;
+      border: none;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      color: var(--white);
+      background: linear-gradient(
+        135deg,
+        var(--electric-blue),
+        var(--royal-blue)
+      );
+      box-shadow: 0 14px 40px rgba(44, 131, 248, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      color: var(--deep-navy);
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .btn-outline:hover {
+      color: var(--electric-blue);
+      border-color: var(--electric-blue);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+
+    /* Page */
+    .page-wrap {
+      padding: 28px 0 60px;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .page-heading {
+      margin-bottom: 3px;
+      font-family: "Sora", sans-serif;
+      font-size: 27px;
+      letter-spacing: -1px;
+    }
+
+    .page-sub {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .head-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card,
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card {
+      padding: 18px;
+      transition: 0.25s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .stat-label {
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-family: "Sora", sans-serif;
+      font-size: 27px;
+    }
+
+    .stat-note {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .note-up {
+      color: var(--green);
+    }
+
+    .note-warning {
+      color: var(--orange);
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 16px;
+      margin-bottom: 18px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .filter-select {
+      padding: 10px 14px;
+      color: var(--deep-navy);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      outline: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .filter-select:focus {
+      border-color: var(--electric-blue);
+      box-shadow: 0 0 0 4px rgba(44, 131, 248, 0.12);
+    }
+
+    .filter-reset {
+      margin-left: auto;
+    }
+
+    .status-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 16px;
+    }
+
+    .status-tab {
+      padding: 8px 14px;
+      color: var(--muted);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .status-tab.active,
+    .status-tab:hover {
+      color: var(--royal-blue);
+      background: rgba(44, 131, 248, 0.08);
+      border-color: var(--electric-blue);
+    }
+
+    .screening-summary {
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      color: var(--royal-blue);
+      background: rgba(44, 131, 248, 0.08);
+      border: 1px solid rgba(44, 131, 248, 0.2);
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .ai-recommendations {
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .ai-recommendations-head {
+      margin-bottom: 16px;
+    }
+
+    .ai-recommendations-title {
+      margin-bottom: 4px;
+      font-family: "Sora", sans-serif;
+      font-size: 18px;
+    }
+
+    .ai-recommendations-status,
+    .ai-recommendation-empty,
+    .ai-recommendation-summary {
+      color: var(--muted);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .ai-recommendation-groups {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ai-recommendation-group {
+      min-width: 0;
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .ai-recommendation-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .ai-recommendation-group-head h3 {
+      font-family: "Sora", sans-serif;
+      font-size: 14px;
+    }
+
+    .ai-recommendation-count {
+      min-width: 28px;
+      padding: 2px 8px;
+      color: var(--royal-blue);
+      background: rgba(44, 131, 248, 0.1);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .ai-recommendation-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ai-recommendation-card {
+      min-width: 0;
+      padding: 12px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .ai-recommendation-card h4 {
+      margin-bottom: 6px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .ai-recommendation-meta {
+      display: grid;
+      gap: 3px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .ai-recommendation-meta strong {
+      color: var(--deep-navy);
+      overflow-wrap: anywhere;
+    }
+
+    .ai-recommendation-card .btn {
+      margin-top: 10px;
+    }
+
+    /* Candidate cards */
+    .candidate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .candidate-card {
+      position: relative;
+      padding: 20px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .candidate-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--electric-blue);
+      box-shadow: 0 28px 80px rgba(44, 131, 248, 0.18);
+    }
+
+    .candidate-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .candidate-avatar {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 54px;
+      border-radius: 18px;
+      color: var(--white);
+      font-family: "Sora", sans-serif;
+      font-weight: 800;
+      background: linear-gradient(
+        135deg,
+        var(--electric-blue),
+        var(--royal-blue)
+      );
+      box-shadow: 0 10px 28px rgba(44, 131, 248, 0.28);
+    }
+
+    .candidate-name {
+      margin-bottom: 2px;
+      font-family: "Sora", sans-serif;
+      font-size: 16px;
+    }
+
+    .candidate-role {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-new {
+      color: var(--electric-blue);
+      background: rgba(44, 131, 248, 0.1);
+      border: 1px solid rgba(44, 131, 248, 0.25);
+    }
+
+    .badge-screened {
+      color: var(--green);
+      background: rgba(5, 150, 105, 0.1);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+    }
+
+    .badge-interview {
+      color: var(--orange);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+
+    .badge-shortlisted,
+    .badge-hired {
+      color: var(--royal-blue);
+      background: rgba(39, 76, 220, 0.1);
+      border: 1px solid rgba(39, 76, 220, 0.25);
+    }
+
+    .badge-rejected,
+    .badge-withdrawn {
+      color: var(--red);
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+    }
+
+    .score-low {
+      color: var(--red);
+      font-weight: 700;
+    }
+    .score-unknown {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .candidate-meta {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: rgba(44, 131, 248, 0.04);
+      border: 1px solid rgba(44, 131, 248, 0.14);
+      border-radius: 14px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .meta-row strong {
+      color: var(--deep-navy);
+      font-size: 12px;
+    }
+
+    .score-high {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .score-medium {
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .skill-tag {
+      padding: 5px 9px;
+      color: var(--royal-blue);
+      background: rgba(44, 131, 248, 0.07);
+      border: 1px solid rgba(44, 131, 248, 0.2);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-actions .btn {
+      flex: 1 1 120px;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .email-dialog {
+      width: min(680px, calc(100vw - 28px));
+      max-height: calc(100vh - 28px);
+      margin: auto;
+      padding: 0;
+      overflow: auto;
+      color: var(--deep-navy);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .email-dialog::backdrop {
+      background: rgba(5, 10, 48, 0.55);
+      backdrop-filter: blur(3px);
+    }
+
+    .email-dialog-content {
+      display: grid;
+      gap: 14px;
+      padding: 22px;
+    }
+
+    .email-dialog-head,
+    .email-dialog-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .email-dialog-head h2 {
+      font-family: "Sora", sans-serif;
+      font-size: 20px;
+    }
+
+    .email-dialog-label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .email-dialog-input,
+    .email-dialog-body {
+      width: 100%;
+      padding: 11px 13px;
+      color: var(--deep-navy);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .email-dialog-body {
+      min-height: 220px;
+      resize: vertical;
+      white-space: pre-wrap;
+    }
+
+    .email-dialog-message {
+      min-height: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .email-recipient {
+      padding: 10px 12px;
+      color: var(--deep-navy);
+      background: var(--bg);
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Animation */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: revealUp 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    @keyframes revealUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .delay-1 {
+      animation-delay: 0.06s;
+    }
+
+    .delay-2 {
+      animation-delay: 0.12s;
+    }
+
+    .delay-3 {
+      animation-delay: 0.18s;
+    }
+
+    @media (max-width: 1000px) {
+      body {
+        display: block;
+      }
+
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-grid,
+      .candidate-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ai-recommendation-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-list {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-inner {
+        flex-wrap: wrap;
+      }
+
+      .search-wrap {
+        order: 3;
+        width: 100%;
+        max-width: none;
+      }
+
+      .stats-grid,
+      .candidate-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ai-recommendation-groups {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-reset {
+        margin-left: 0;
+      }
+    }
+  </style>
+  <style>
+  html {
+    visibility: hidden;
+  }
+</style>
+<script src="config.js"></script>
+<script src="subscription-guard.js"></script>
+
+<style id="sidebar-alignment-fix">
+
+.sidebar {
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.sidebar .sidebar-brand {
+    gap: 8px;
+}
+
+.sidebar .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.sidebar .nav-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sidebar .nav-icon svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+}
+
+.sidebar .nav-section {
+    margin-top: 18px;
+    padding-top: 14px;
+}
+
+.sidebar .nav-section-title {
+    padding: 6px 12px;
+}
+
+</style>
+
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img src="./ventrix-logo-mark.png" alt="VentrixCarros Logo">
+      <span>VENTRIXCARROS</span>
+    </div>
+
+    <nav class="nav-list">
+      <a href="dashboard.html" class="nav-item active">
+        <span class="nav-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+  </svg>
+</span>
+        Dashboard
+      </a>
+      <a href="ai-recruitment.html" class="nav-item">
+        <span class="nav-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8" r="3"></circle>
+    <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+    <path d="M19 5l1 1"></path>
+    <path d="M20 4l-1 1"></path>
+  </svg>
+</span>
+        AI Recruitment
+      </a>
+      <a href="jobs.html" class="nav-item">
+        <span class="nav-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+    <path d="M3 12h18"></path>
+    <path d="M10 12v2h4v-2"></path>
+  </svg>
+</span>
+        Jobs
+      </a>
+      <a href="candidates.html" class="nav-item">
+        <span class="nav-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="9" cy="8" r="3"></circle>
+    <path d="M3 20v-2a6 6 0 0 1 12 0v2"></path>
+    <circle cx="17" cy="9" r="2.5"></circle>
+    <path d="M16 15a5 5 0 0 1 5 5"></path>
+  </svg>
+</span>
+        Candidates
+      </a>
+      <a href="applications.html" class="nav-item">
+        <span class="nav-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+    <path d="M9 3v3h6V3"></path>
+    <path d="M8 12l2 2 4-4"></path>
+  </svg>
+</span>
+        Applications
+      </a>
+      <a href="shortlisted.html" class="nav-item">
+        <span class="nav-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8" r="3"></circle>
+    <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+    <path d="M19 3l.6 1.2L21 4.4l-1 1 .2 1.4-1.2-.7-1.2.7.2-1.4-1-1 1.4-.2L19 3z"></path>
+  </svg>
+</span>
+        Shortlisted
+      </a>
+      <a href="interviews.html" class="nav-item">
+        <span class="nav-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="8" y="3" width="8" height="12" rx="4"></rect>
+    <path d="M5 11a7 7 0 0 0 14 0"></path>
+    <path d="M12 18v3"></path>
+    <path d="M9 21h6"></path>
+  </svg>
+</span>
+        Interviews
+      </a>
+      
+      <a href="analytics.html" class="nav-item">
+        <span class="nav-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 19V5"></path>
+    <path d="M4 19h17"></path>
+    <path d="M7 15l4-4 3 2 5-6"></path>
+    <path d="M16 7h3v3"></path>
+  </svg>
+</span>
+        Analytics
+      </a>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Account</div>
+        <a href="subscription.html" class="nav-item">
+          <span class="nav-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+    <path d="M3 10h18"></path>
+    <path d="M7 15h4"></path>
+  </svg>
+</span>
+          Subscription
+        </a>
+        <a href="company-profile.html" class="nav-item">
+          <span class="nav-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path>
+    <path d="M2 21h20"></path>
+    <path d="M8 7h2"></path>
+    <path d="M8 11h2"></path>
+    <path d="M8 15h2"></path>
+    <path d="M16 9h2"></path>
+    <path d="M16 13h2"></path>
+    <path d="M16 17h2"></path>
+  </svg>
+</span>
+          Company Profile
+        </a>
+        <a href="settings.html" class="nav-item">
+          <span class="nav-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3"></circle>
+    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V20h-2.6v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.6-1H6v-2.6h.4A1.7 1.7 0 0 0 8 10a1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6V5H15v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.4V14h-.4a1.7 1.7 0 0 0-1.6 1z"></path>
+  </svg>
+</span>
+          Settings
+        </a>
+        <a href="customer-support.html" class="nav-item">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path>
+              <path d="M12 17h.01"></path>
+            </svg>
+          </span>
+          Customer Support
+        </a>
+        <a href="index.html" class="nav-item">
+          <span class="nav-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"></path>
+    <path d="M14 8l4 4-4 4"></path>
+    <path d="M9 12h9"></path>
+  </svg>
+</span>
+          Logout
+        </a>
+      </div>
+    </nav>
+  </aside>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <a href="dashboard.html" class="back-btn">← Back</a>
+          <div class="page-title">Candidates</div>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon">🔎</span>
+          <input
+            id="candidateSearch"
+            class="search-input"
+            type="search"
+            placeholder="Search candidates by name, skill, or role..."
+          />
+        </div>
+
+        <div class="nav-right">
+  <button class="icon-btn" id="notificationButton" title="Notifications">🔔</button>
+
+  <div class="profile-wrap">
+    <button class="avatar-btn" id="profileButton" title="Profile">VC</button>
+
+    <div class="profile-panel" id="profilePanel">
+      <div class="profile-header">
+        <div class="profile-avatar">VC</div>
+        <div>
+          <strong>VentrixCarros</strong>
+          <span>Company Account</span>
+        </div>
+      </div>
+
+      <div class="profile-divider"></div>
+
+      <a href="company-profile.html" class="profile-item">
+        <span>🏢</span> Company Profile
+      </a>
+
+      <a href="settings.html" class="profile-item">
+        <span>⚙️</span> Settings
+      </a>
+
+      <a href="index.html" class="profile-item profile-logout">
+        <span>↪</span> Logout
+      </a>
+    </div>
+  </div>
+</div>
+      </div>
+    </header>
+
+    <div class="notification-panel" id="notificationPanel">
+  <div class="notification-header">
+    <strong>Notifications</strong>
+    <button id="markNotificationsRead">Mark all as read</button>
+  </div>
+
+  <div class="notification-item unread">
+    <div class="notification-icon">👤</div>
+    
+  </div>
+
+  <div class="notification-item">
+    <div class="notification-icon">🎤</div>
+    
+  </div>
+
+  <div class="notification-item">
+    <div class="notification-icon">⭐</div>
+    
+  </div>
+
+  <div class="notification-empty" id="notificationEmpty">
+    No new notifications
+  </div>
+</div>
+
+    <main class="page-wrap">
+      <div class="container">
+        <section class="page-head reveal-up">
+          <div>
+            <h1 class="page-heading">Candidate pool</h1>
+            <p class="page-sub">
+              Browse applicants to your company jobs.
+            </p>
+          </div>
+
+          <div class="head-actions">
+            <a href="ai-recruitment.html" class="btn btn-primary">
+              🤖 AI screen candidates
+            </a>
+
+            <button id="exportButton" class="btn btn-outline">
+              ⬇ Export candidates
+            </button>
+          </div>
+        </section>
+
+        <p id="screeningSummary" class="screening-summary" role="status" aria-live="polite" hidden></p>
+
+        <section id="aiRecommendationsSection" class="panel ai-recommendations" aria-labelledby="aiRecommendationsTitle" hidden>
+          <div class="ai-recommendations-head">
+            <h2 id="aiRecommendationsTitle" class="ai-recommendations-title">AI recommendations for the selected job</h2>
+            <p id="aiRecommendationsStatus" class="ai-recommendations-status" role="status" aria-live="polite">Loading saved screening results...</p>
+            <p class="ai-recommendation-summary">These are saved AI recommendations, separate from recruiter application decisions.</p>
+            <p class="ai-recommendation-summary">Total screened: <strong id="aiScreenedCount">—</strong></p>
+          </div>
+          <div class="ai-recommendation-groups">
+            <section class="ai-recommendation-group" aria-labelledby="aiSelectedTitle">
+              <div class="ai-recommendation-group-head">
+                <h3 id="aiSelectedTitle">AI Shortlisted</h3>
+                <span id="aiSelectedCount" class="ai-recommendation-count" aria-label="AI shortlisted count">—</span>
+              </div>
+              <div id="aiSelectedList" class="ai-recommendation-list"></div>
+            </section>
+            <section class="ai-recommendation-group" aria-labelledby="aiRejectedTitle">
+              <div class="ai-recommendation-group-head">
+                <h3 id="aiRejectedTitle">AI Rejected</h3>
+                <span id="aiRejectedCount" class="ai-recommendation-count" aria-label="AI rejected count">—</span>
+              </div>
+              <div id="aiRejectedList" class="ai-recommendation-list"></div>
+            </section>
+            <section class="ai-recommendation-group" aria-labelledby="aiReviewRequiredTitle">
+              <div class="ai-recommendation-group-head">
+                <h3 id="aiReviewRequiredTitle">Review Required</h3>
+                <span id="aiReviewRequiredCount" class="ai-recommendation-count" aria-label="Review required count">—</span>
+              </div>
+              <div id="aiReviewRequiredList" class="ai-recommendation-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <div class="stat-card reveal-up delay-1">
+            <div class="stat-label">Total Candidates</div>
+            <div class="stat-value" id="candidateTotalCount">0</div>
+            <div class="stat-note">Applications for your company jobs</div>
+          </div>
+
+          <div class="stat-card reveal-up delay-2">
+            <div class="stat-label">Shortlisted Candidates</div>
+            <div class="stat-value" id="shortlistedCount">0</div>
+            <div class="stat-note">Applications approved for shortlist</div>
+          </div>
+
+          <div class="stat-card reveal-up delay-3">
+            <div class="stat-label">Rejected Candidates</div>
+            <div class="stat-value" id="rejectedCount">0</div>
+            <div class="stat-note">Applications rejected by a recruiter</div>
+          </div>
+
+          <div class="stat-card reveal-up delay-3">
+            <div class="stat-label">Pending Review</div>
+            <div class="stat-value" id="pendingReviewCount">0</div>
+            <div class="stat-note">Submitted or reviewing applications</div>
+          </div>
+        </section>
+
+        <nav class="status-tabs" aria-label="Filter candidates by application status">
+          <button type="button" class="status-tab active" data-status-tab="all" aria-pressed="true">All</button>
+          <button type="button" class="status-tab" data-status-tab="shortlisted" aria-pressed="false">Shortlisted</button>
+          <button type="button" class="status-tab" data-status-tab="rejected" aria-pressed="false">Rejected</button>
+          <button type="button" class="status-tab" data-status-tab="pending" aria-pressed="false">Pending Review</button>
+        </nav>
+
+        <section class="filters reveal-up delay-2">
+          <select id="roleFilter" class="filter-select">
+            <option value="">All roles</option>
+          </select>
+
+          <select id="statusFilter" class="filter-select">
+            <option value="">All statuses</option>
+            <option value="submitted">New</option>
+            <option value="reviewing">Reviewing</option>
+            <option value="shortlisted">Shortlisted</option>
+            <option value="rejected">Rejected</option>
+            <option value="hired">Hired</option>
+            <option value="withdrawn">Withdrawn</option>
+          </select>
+
+          <select id="scoreFilter" class="filter-select">
+            <option value="">All AI scores</option>
+            <option value="high">High match (85%+)</option>
+            <option value="medium">Medium match (70–84%)</option>
+<option value="low">Low match (under 70%)</option>
+          </select>
+
+          <button id="resetFilters" class="btn btn-outline btn-sm filter-reset">
+            Reset filters
+          </button>
+        </section>
+
+        <section id="candidateGrid" class="candidate-grid">
+          <div class="panel-sub">Loading candidates who applied to your company jobs...</div>
+        </section>
+
+        <div id="emptyState" class="empty-state">
+          No candidates match the selected filters.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="rejectionEmailDialog" class="email-dialog" aria-labelledby="rejectionEmailTitle">
+    <form id="rejectionEmailForm" class="email-dialog-content">
+      <div class="email-dialog-head">
+        <h2 id="rejectionEmailTitle">Review rejection email</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="closeRejectionEmail">Close</button>
+      </div>
+      <p class="page-sub">Review and edit the message. It will only be queued after you confirm the complete email.</p>
+      <div>
+        <div class="email-dialog-label">Verified candidate recipient</div>
+        <div id="rejectionEmailRecipient" class="email-recipient"></div>
+      </div>
+      <label class="email-dialog-label" for="rejectionEmailSubject">
+        Subject
+        <input id="rejectionEmailSubject" class="email-dialog-input" type="text" maxlength="200" required />
+      </label>
+      <label class="email-dialog-label" for="rejectionEmailBody">
+        Email body
+        <textarea id="rejectionEmailBody" class="email-dialog-body" maxlength="12000" required></textarea>
+      </label>
+      <p id="rejectionEmailMessage" class="email-dialog-message" role="status" aria-live="polite"></p>
+      <div class="email-dialog-actions">
+        <button type="button" class="btn btn-outline" id="cancelRejectionEmail">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="sendRejectionEmail">Confirm and queue email</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const API_BASE_URL = window.APP_CONFIG.API_BASE_URL;
+    const token = localStorage.getItem("ventrixcarrosToken");
+    const candidateGrid = document.getElementById("candidateGrid");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("candidateSearch");
+    const roleFilter = document.getElementById("roleFilter");
+    const statusFilter = document.getElementById("statusFilter");
+    const scoreFilter = document.getElementById("scoreFilter");
+    const resetFilters = document.getElementById("resetFilters");
+    const statusTabButtons = Array.from(document.querySelectorAll("[data-status-tab]"));
+    const rejectionEmailDialog = document.getElementById("rejectionEmailDialog");
+    const rejectionEmailForm = document.getElementById("rejectionEmailForm");
+    const rejectionEmailMessage = document.getElementById("rejectionEmailMessage");
+    const rejectionEmailSubmit = document.getElementById("sendRejectionEmail");
+    const aiRecommendationsSection = document.getElementById("aiRecommendationsSection");
+    const aiRecommendationsStatus = document.getElementById("aiRecommendationsStatus");
+    const aiScreenedCount = document.getElementById("aiScreenedCount");
+    const aiSelectedCount = document.getElementById("aiSelectedCount");
+    const aiRejectedCount = document.getElementById("aiRejectedCount");
+    const aiReviewRequiredCount = document.getElementById("aiReviewRequiredCount");
+    const requestedFilters = new URLSearchParams(window.location.search);
+    const requestedJobId = requestedFilters.get("jobId");
+    const requestedStatusTab = requestedFilters.get("status");
+    let candidates = [];
+    let shortlistKeys = new Set();
+    let activeStatusTab = statusTabButtons.some(
+      (button) => button.dataset.statusTab === requestedStatusTab
+    ) ? requestedStatusTab : "all";
+    let currentRejectionApplication = null;
+
+    if (requestedJobId) {
+      aiRecommendationsSection.hidden = false;
+    }
+
+    statusTabButtons.forEach((button) => {
+      const selected = button.dataset.statusTab === activeStatusTab;
+      button.classList.toggle("active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+
+    function logOut() {
+      localStorage.removeItem("ventrixcarrosToken");
+      localStorage.removeItem("ventrixcarrosUser");
+      window.location.href = "login.html";
+    }
+
+    function escapeHTML(value) {
+      const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" };
+      return String(value ?? "").replace(/[&<>"']/g, (character) => map[character]);
+    }
+
+    function statusInfo(status) {
+      const values = {
+        submitted: ["New", "badge-new"],
+        reviewing: ["Reviewing", "badge-screened"],
+        shortlisted: ["Shortlisted", "badge-shortlisted"],
+        rejected: ["Rejected", "badge-rejected"],
+        hired: ["Hired", "badge-hired"],
+        withdrawn: ["Withdrawn", "badge-withdrawn"],
+      };
+      return values[status] || [status || "New", "badge-new"];
+    }
+
+    function scoreInfo(value) {
+      if (value === null || value === undefined || value === "") return { value: null, label: "Not scored", filter: "none", className: "score-unknown" };
+      const score = Number(value);
+      if (!Number.isFinite(score)) return { value: null, label: "Not scored", filter: "none", className: "score-unknown" };
+      if (score >= 85) return { value: score, label: `${score}%`, filter: "high", className: "score-high" };
+      if (score >= 70) return { value: score, label: `${score}%`, filter: "medium", className: "score-medium" };
+      return { value: score, label: `${score}%`, filter: "low", className: "score-low" };
+    }
+
+    function emailEventForApplication(application) {
+  const emailType = {
+    rejected: "rejected",
+    shortlisted: "shortlisted",
+    hired: "selected",
+  }[application.status];
+  return emailType
+    ? application.screening_details?.emailNotifications?.[emailType] || null
+    : null;
+    }
+
+    function emailStatusLabel(event) {
+  if (!event) return "Not Sent";
+  if (event.deliveryStatus === "delivered") return "Delivered";
+  if (["failed", "bounced", "complained"].includes(event.deliveryStatus)) return "Failed";
+  if (event.status === "sent") return "Sent";
+  if (event.status === "queued" || event.status === "sending") return "Queued";
+  if (event.status === "failed") return "Failed";
+  return "Not Sent";
+    }
+
+    function showPageMessage(message) {
+  const summary = document.getElementById("screeningSummary");
+  summary.textContent = message;
+  summary.hidden = !message;
+    }
+
+    async function readApiResponse(response) {
+  const data = await response.json().catch(() => ({}));
+  if (response.status === 401) {
+    logOut();
+    throw new Error("Your session expired. Sign in again.");
+  }
+  if (!response.ok) {
+    throw new Error(data.message || "The request could not be completed.");
+  }
+  return data;
+    }
+
+    function getCandidateApplications(allApplications) {
+  return allApplications.filter(
+    (application) => application?.candidate?.id != null
+  );
+}
+
+    function getAiRecommendationsForJob(applications, jobId) {
+      const groups = { selected: [], rejected: [], reviewRequired: [] };
+      const matchingApplications = applications.filter((application) => {
+        const applicationJobId = application.job?.id ?? application.job_id;
+        return String(applicationJobId ?? "") === String(jobId);
+      });
+
+      let totalScreened = 0;
+      matchingApplications.forEach((application) => {
+        const details = application.screening_details;
+        const hasSavedScreening =
+          application.ai_score !== null && application.ai_score !== undefined ||
+          Boolean(details && (
+            details.decision ||
+            details.screenedAt ||
+            details.summary ||
+            details.decisionReason
+          ));
+        if (hasSavedScreening) totalScreened += 1;
+
+        const decision = String(details?.decision || "")
+          .trim()
+          .toUpperCase()
+          .replace(/[_-]+/g, " ");
+        if (decision === "SELECTED") groups.selected.push(application);
+        if (decision === "REJECTED") groups.rejected.push(application);
+        if (decision === "REVIEW REQUIRED") groups.reviewRequired.push(application);
+      });
+
+      return { ...groups, totalScreened };
+    }
+
+    function renderAiRecommendationCard(application) {
+      const candidate = application.candidate || {};
+      const job = application.job || {};
+      const details = application.screening_details || {};
+      const summary = details.summary || details.decisionReason;
+      const score = scoreInfo(application.ai_score);
+      const applicationId = escapeHTML(encodeURIComponent(String(application.id ?? "")));
+      const recommendation = String(details.decision || "").trim();
+
+      return `<article class="ai-recommendation-card">
+        <h4>${escapeHTML(candidate.name || "Name unavailable")}</h4>
+        <div class="ai-recommendation-meta">
+          <div>Email: <strong>${escapeHTML(candidate.email || "Not available")}</strong></div>
+          <div>Job: <strong>${escapeHTML(job.title || "Not available")}</strong></div>
+          <div>AI score: <strong>${escapeHTML(score.label)}</strong></div>
+          <div>Recommendation: <strong>${escapeHTML(recommendation || "Not available")}</strong></div>
+        </div>
+        <p class="ai-recommendation-summary">${escapeHTML(summary || "No screening summary available.")}</p>
+        <a class="btn btn-outline btn-sm" href="candidate-detail.html?applicationId=${applicationId}">View candidate</a>
+      </article>`;
+    }
+
+    function renderAiRecommendations(applications, jobId) {
+      if (!jobId) return;
+
+      const groups = getAiRecommendationsForJob(applications, jobId);
+      const selectedList = document.getElementById("aiSelectedList");
+      const rejectedList = document.getElementById("aiRejectedList");
+      const reviewRequiredList = document.getElementById("aiReviewRequiredList");
+      const renderList = (element, items, emptyMessage) => {
+        element.innerHTML = items.length
+          ? items.map(renderAiRecommendationCard).join("")
+          : `<p class="ai-recommendation-empty">${emptyMessage}</p>`;
+      };
+
+      aiScreenedCount.textContent = groups.totalScreened.toLocaleString("en-IN");
+      aiSelectedCount.textContent = groups.selected.length.toLocaleString("en-IN");
+      aiRejectedCount.textContent = groups.rejected.length.toLocaleString("en-IN");
+      aiReviewRequiredCount.textContent = groups.reviewRequired.length.toLocaleString("en-IN");
+      aiRecommendationsStatus.textContent =
+        `Saved screening recommendations for job ${jobId}.`;
+      renderList(selectedList, groups.selected, "No AI shortlisted recommendations for this job.");
+      renderList(rejectedList, groups.rejected, "No AI rejected recommendations for this job.");
+      renderList(reviewRequiredList, groups.reviewRequired, "No candidates currently require review for this job.");
+    }
+
+    function showAiRecommendationsError(message) {
+      if (!requestedJobId) return;
+
+      aiRecommendationsSection.hidden = false;
+      aiRecommendationsStatus.textContent = message;
+      aiScreenedCount.textContent = "—";
+      aiSelectedCount.textContent = "—";
+      aiRejectedCount.textContent = "—";
+      aiReviewRequiredCount.textContent = "—";
+      document.getElementById("aiSelectedList").innerHTML = "";
+      document.getElementById("aiRejectedList").innerHTML = "";
+      document.getElementById("aiReviewRequiredList").innerHTML = "";
+    }
+
+    function updateRoleFilter() {
+      const selected = roleFilter.value;
+      const jobs = new Map();
+      candidates.forEach((application) => {
+        if (application.job?.id != null) jobs.set(String(application.job.id), application.job.title || `Job ${application.job.id}`);
+      });
+      roleFilter.innerHTML = '<option value="">All roles</option>' + [...jobs.entries()]
+        .map(([id, title]) => `<option value="${escapeHTML(id)}">${escapeHTML(title)}</option>`).join("");
+      if (jobs.has(selected)) roleFilter.value = selected;
+    }
+
+    function renderStats() {
+      document.getElementById("candidateTotalCount").textContent = candidates.length.toLocaleString("en-IN");
+      document.getElementById("shortlistedCount").textContent =
+        candidates.filter((application) => application.status === "shortlisted").length.toLocaleString("en-IN");
+      document.getElementById("rejectedCount").textContent =
+        candidates.filter((application) => application.status === "rejected").length.toLocaleString("en-IN");
+      document.getElementById("pendingReviewCount").textContent =
+        candidates.filter((application) => ["submitted", "reviewing"].includes(application.status)).length.toLocaleString("en-IN");
+    }
+
+    function applyFilters() {
+      const search = searchInput.value.trim().toLowerCase();
+      const role = roleFilter.value;
+      const status = statusFilter.value;
+      const score = scoreFilter.value;
+      const statusForTab = (applicationStatus) => {
+        if (activeStatusTab === "shortlisted") return applicationStatus === "shortlisted";
+        if (activeStatusTab === "rejected") return applicationStatus === "rejected";
+        if (activeStatusTab === "pending") return ["submitted", "reviewing"].includes(applicationStatus);
+        return true;
+      };
+      let visible = 0;
+      document.querySelectorAll(".candidate-card").forEach((card) => {
+        const matchesSearch = card.textContent.toLowerCase().includes(search);
+        const matchesRole = !role || card.dataset.role === role;
+        const matchesStatus = !status || card.dataset.status === status;
+        const matchesScore = !score || card.dataset.score === score;
+        const matchesTab = statusForTab(card.dataset.status);
+        const show = matchesSearch && matchesRole && matchesStatus && matchesScore && matchesTab;
+        card.style.display = show ? "" : "none";
+        if (show) visible += 1;
+      });
+      emptyState.style.display = candidates.length > 0 && visible === 0 ? "block" : "none";
+    }
+
+    function renderCandidates() {
+      if (!candidates.length) {
+        candidateGrid.innerHTML = '<div class="panel-sub">No candidates have applied to your company jobs yet.</div>';
+        emptyState.style.display = "none";
+        updateRoleFilter();
+        renderStats();
+        return;
+      }
+
+      candidateGrid.innerHTML = candidates.map((application, index) => {
+        const candidate = application.candidate || {};
+        const job = application.job || {};
+        const name = candidate.name || "Candidate";
+        const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+        const [statusLabel, badgeClass] = statusInfo(application.status);
+        const score = scoreInfo(application.ai_score);
+        const skills = Array.isArray(candidate.skills) ? candidate.skills : [];
+        const skillsHTML = skills.length
+          ? skills.slice(0, 8).map((skill) => `<span class="skill-tag">${escapeHTML(skill)}</span>`).join("")
+          : '<span class="candidate-sub">No skills listed</span>';
+        const location = candidate.location || "Not provided";
+        const shortlistKey = `${candidate.id}:${job.id}`;
+        const alreadyShortlisted = shortlistKeys.has(shortlistKey);
+        const shortlistButton = job.id && application.status !== "shortlisted"
+          ? `<button type="button" class="btn btn-primary btn-sm shortlist-button" data-candidate-id="${Number(candidate.id)}" data-job-id="${Number(job.id)}" ${alreadyShortlisted ? "disabled" : ""}>${alreadyShortlisted ? "✓ Shortlisted" : "⭐ Shortlist"}</button>`
+          : "";
+        const recommendation = application.screening_details?.decision || "Not screened";
+        const emailEvent = emailEventForApplication(application);
+        const emailStatus = emailStatusLabel(emailEvent);
+        const emailAction = application.status !== "rejected"
+          ? ""
+          : emailEvent?.status === "failed" && emailEvent.retryable && !emailEvent.providerMessageId
+            ? `<button type="button" class="btn btn-outline btn-sm rejection-retry-button" data-event-id="${Number(emailEvent.id)}">Retry email</button>`
+            : emailEvent?.status === "failed"
+              ? `<button type="button" class="btn btn-outline btn-sm" disabled>Failed</button>`
+            : ["queued", "sending", "sent"].includes(emailEvent?.status)
+              ? `<button type="button" class="btn btn-outline btn-sm" disabled>${emailStatus}</button>`
+              : `<button type="button" class="btn btn-outline btn-sm rejection-email-button" data-application-id="${Number(application.id)}">Review rejection email</button>`;
+        const roleLabel = job.title ? `Applied for ${job.title}` : "Applicant profile";
+        return `<article class="candidate-card reveal-up delay-2" data-application="${Number(application.id)}" data-role="${escapeHTML(job.id)}" data-status="${escapeHTML(application.status)}" data-score="${score.filter}" style="animation-delay:${Math.min(index * 0.04, 0.4)}s">
+          <span class="status-badge ${badgeClass}">${escapeHTML(statusLabel)}</span>
+          <div class="candidate-top"><div class="candidate-avatar">${escapeHTML(initials || "C")}</div><div><h3 class="candidate-name">${escapeHTML(name)}</h3><p class="candidate-role">${escapeHTML(roleLabel)}</p></div></div>
+          <div class="candidate-meta">
+            <div class="meta-row"><span>Email</span><strong>${escapeHTML(candidate.email || "Not provided")}</strong></div>
+            <div class="meta-row"><span>Applied job</span><strong>${escapeHTML(job.title || "Not available")}</strong></div>
+            <div class="meta-row"><span>AI match</span><strong class="${score.className}">${escapeHTML(score.label)}</strong></div>
+            <div class="meta-row"><span>AI recommendation</span><strong>${escapeHTML(recommendation)}</strong></div>
+            <div class="meta-row"><span>Application status</span><strong>${escapeHTML(statusLabel)}</strong></div>
+            <div class="meta-row"><span>Email delivery</span><strong>${escapeHTML(emailStatus)}</strong></div>
+            <div class="meta-row"><span>Location</span><strong>${escapeHTML(location)}</strong></div>
+          </div>
+          <div class="skills">${skillsHTML}</div>
+          <div class="card-actions"><button type="button" class="btn btn-outline btn-sm view-button" data-application-id="${Number(application.id)}">View profile</button>${shortlistButton}${emailAction}</div>
+        </article>`;
+      }).join("");
+      updateRoleFilter();
+      renderStats();
+      applyFilters();
+    }
+
+    async function loadCandidates() {
+      if (!token) {
+        window.location.href = "login.html";
+        return;
+      }
+      try {
+        const [applicationResponse, shortlistResponse] = await Promise.all([
+          fetch(`${API_BASE_URL}/applications`, { headers: { Authorization: `Bearer ${token}` } }),
+          fetch(`${API_BASE_URL}/shortlists`, { headers: { Authorization: `Bearer ${token}` } }),
+        ]);
+        const applicationData = await applicationResponse.json().catch(() => ({}));
+        const shortlistData = await shortlistResponse.json().catch(() => ({}));
+        if (applicationResponse.status === 401 || shortlistResponse.status === 401) return logOut();
+        if (!applicationResponse.ok) throw new Error(applicationData.message || "Could not load candidates who applied to your jobs.");
+        if (!shortlistResponse.ok) throw new Error(shortlistData.message || "Could not load your shortlist.");
+        const allApplications = Array.isArray(applicationData.applications) ? applicationData.applications : [];
+        candidates = getCandidateApplications(allApplications);
+        const entries = Array.isArray(shortlistData.entries) ? shortlistData.entries : [];
+        shortlistKeys = new Set(entries.map((entry) => `${entry.candidate_id}:${entry.job_id}`));
+        renderAiRecommendations(candidates, requestedJobId);
+        renderCandidates();
+        if (requestedJobId && candidates.some((application) =>
+          String(application.job?.id || application.job_id) === requestedJobId
+        )) {
+          roleFilter.value = requestedJobId;
+          applyFilters();
+        }
+        showScreeningSummary();
+      } catch (error) {
+        console.error("Loading candidates failed:", error);
+        showAiRecommendationsError(
+          error.message || "Could not load saved AI screening recommendations."
+        );
+        candidateGrid.innerHTML = `<div class="panel-sub">${escapeHTML(error.message || "Could not load candidates.")}</div>`;
+        emptyState.style.display = "none";
+      }
+    }
+
+    function showScreeningSummary() {
+      const savedSummary = sessionStorage.getItem("ventrixcarros.screeningSummary");
+      if (!savedSummary) return;
+      sessionStorage.removeItem("ventrixcarros.screeningSummary");
+      try {
+        const summary = JSON.parse(savedSummary);
+        if (String(summary.jobId) !== String(requestedJobId)) return;
+        showPageMessage(
+          `Screening complete: ${summary.screened} applications — ${summary.selected} recommended selected, ${summary.rejected} recommended rejected, ${summary.reviewRequired} requiring review. Recommendations do not change application status.`
+        );
+      } catch {
+        showPageMessage("Screening completed. Candidate results are shown below.");
+      }
+    }
+
+    async function openRejectionEmail(applicationId) {
+      const application = candidates.find(
+        (item) => Number(item.id) === Number(applicationId)
+      );
+      if (!application || application.status !== "rejected") {
+        showPageMessage("A rejection email is available only for an application rejected by a recruiter.");
+        return;
+      }
+
+      currentRejectionApplication = application;
+      rejectionEmailMessage.textContent = "Generating a personalized draft…";
+      rejectionEmailSubmit.disabled = true;
+      document.getElementById("rejectionEmailRecipient").textContent =
+        application.candidate?.email || "Verifying recipient…";
+      rejectionEmailDialog.showModal();
+
+      try {
+        const response = await fetch(
+          `${API_BASE_URL}/applications/${encodeURIComponent(application.id)}/rejection-email/draft`,
+          {
+            method: "POST",
+            headers: { Authorization: `Bearer ${token}` },
+          }
+        );
+        const data = await readApiResponse(response);
+        document.getElementById("rejectionEmailRecipient").textContent =
+          data.draft.recipientEmail;
+        document.getElementById("rejectionEmailSubject").value =
+          data.draft.subject;
+        document.getElementById("rejectionEmailBody").value =
+          data.draft.body;
+        rejectionEmailMessage.textContent =
+          "Edit the draft as needed. Nothing is sent until you confirm.";
+        rejectionEmailSubmit.disabled = false;
+      } catch (error) {
+        rejectionEmailMessage.textContent =
+          error.message || "Could not generate the rejection email.";
+      }
+    }
+
+    async function retryRejectionEmail(button) {
+      if (!window.confirm("Queue a safe retry for this failed email?")) return;
+      button.disabled = true;
+      try {
+        const response = await fetch(
+          `${API_BASE_URL}/applications/email-events/${encodeURIComponent(button.dataset.eventId)}/retry`,
+          {
+            method: "POST",
+            headers: { Authorization: `Bearer ${token}` },
+          }
+        );
+        const data = await readApiResponse(response);
+        showPageMessage(data.message || "Email retry queued.");
+        await loadCandidates();
+      } catch (error) {
+        showPageMessage(error.message || "Could not queue the email retry.");
+        button.disabled = false;
+      }
+    }
+
+    rejectionEmailForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!currentRejectionApplication || !rejectionEmailForm.reportValidity()) return;
+
+      const recipient = document.getElementById("rejectionEmailRecipient").textContent;
+      const subject = document.getElementById("rejectionEmailSubject").value.trim();
+      const body = document.getElementById("rejectionEmailBody").value.trim();
+      const confirmation =
+        `Queue this rejection email for delivery?\n\nTo: ${recipient}\nSubject: ${subject}\n\n${body}`;
+      if (!window.confirm(confirmation)) return;
+
+      rejectionEmailSubmit.disabled = true;
+      rejectionEmailSubmit.textContent = "Queueing…";
+      rejectionEmailMessage.textContent = "Saving your approved email…";
+      try {
+        const response = await fetch(
+          `${API_BASE_URL}/applications/${encodeURIComponent(currentRejectionApplication.id)}/rejection-email/send`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ subject, body }),
+          }
+        );
+        const data = await readApiResponse(response);
+        rejectionEmailDialog.close();
+        showPageMessage(data.message || "Rejection email queued for delivery.");
+        await loadCandidates();
+      } catch (error) {
+        rejectionEmailMessage.textContent =
+          error.message || "Could not queue the rejection email.";
+      } finally {
+        rejectionEmailSubmit.disabled = false;
+        rejectionEmailSubmit.textContent = "Confirm and queue email";
+      }
+    });
+
+    function closeRejectionEmailDialog() {
+      rejectionEmailDialog.close();
+      currentRejectionApplication = null;
+      rejectionEmailMessage.textContent = "";
+      rejectionEmailForm.reset();
+    }
+
+    document.getElementById("closeRejectionEmail")
+      .addEventListener("click", closeRejectionEmailDialog);
+    document.getElementById("cancelRejectionEmail")
+      .addEventListener("click", closeRejectionEmailDialog);
+
+    async function addToShortlist(button) {
+      const candidateId = Number(button.dataset.candidateId);
+      const jobId = Number(button.dataset.jobId);
+      if (!candidateId || !jobId) return alert("This candidate is not linked to a job application yet.");
+      if (!window.confirm("Shortlist this candidate and send the congratulations email?")) return;
+      button.disabled = true;
+      try {
+        const response = await fetch(`${API_BASE_URL}/shortlists/jobs/${jobId}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ candidateId }),
+        });
+        const data = await response.json().catch(() => ({}));
+        if (response.status === 401) return logOut();
+        if (!response.ok) throw new Error(data.message || "Could not add this candidate to the shortlist.");
+        shortlistKeys.add(`${candidateId}:${jobId}`);
+        showPageMessage(data.message || "Candidate shortlisted.");
+        await loadCandidates();
+      } catch (error) {
+        button.disabled = false;
+        alert(error.message || "Could not add this candidate to the shortlist.");
+      }
+    }
+
+    candidateGrid.addEventListener("click", (event) => {
+      const rejectionEmailButton = event.target.closest(".rejection-email-button");
+      if (rejectionEmailButton) {
+        event.stopPropagation();
+        openRejectionEmail(rejectionEmailButton.dataset.applicationId);
+        return;
+      }
+      const retryButton = event.target.closest(".rejection-retry-button");
+      if (retryButton) {
+        event.stopPropagation();
+        retryRejectionEmail(retryButton);
+        return;
+      }
+      const shortlistButton = event.target.closest(".shortlist-button");
+      if (shortlistButton) {
+        event.stopPropagation();
+        addToShortlist(shortlistButton);
+        return;
+      }
+      const viewButton = event.target.closest(".view-button");
+      if (viewButton) {
+        event.stopPropagation();
+        window.location.href =
+  `candidate-detail.html?applicationId=${encodeURIComponent(viewButton.dataset.applicationId)}`;
+        return;
+      }
+      const card = event.target.closest(".candidate-card");
+      if (card && card.dataset.application) {
+  window.location.href =
+    `candidate-detail.html?applicationId=${encodeURIComponent(card.dataset.application)}`;
+}
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+    roleFilter.addEventListener("change", applyFilters);
+    statusFilter.addEventListener("change", applyFilters);
+    scoreFilter.addEventListener("change", applyFilters);
+    statusTabButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeStatusTab = button.dataset.statusTab;
+        statusTabButtons.forEach((tab) => {
+          const selected = tab === button;
+          tab.classList.toggle("active", selected);
+          tab.setAttribute("aria-pressed", String(selected));
+        });
+        applyFilters();
+      });
+    });
+    resetFilters.addEventListener("click", () => {
+      searchInput.value = "";
+      roleFilter.value = "";
+      statusFilter.value = "";
+      scoreFilter.value = "";
+      activeStatusTab = "all";
+      statusTabButtons.forEach((tab) => {
+        const selected = tab.dataset.statusTab === "all";
+        tab.classList.toggle("active", selected);
+        tab.setAttribute("aria-pressed", String(selected));
+      });
+      applyFilters();
+    });
+function csvCell(value) {
+  let text = String(value ?? "");
+
+  // Prevent spreadsheet formulas from running when the CSV is opened.
+  if (/^[\u0000-\u0020]*[=+\-@]/.test(text)) {
+    text = "'" + text;
+  }
+
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+document.getElementById("exportButton").addEventListener("click", () => {
+  const visibleCards = [
+    ...document.querySelectorAll(".candidate-card"),
+  ].filter((card) => card.style.display !== "none");
+
+  if (!visibleCards.length) {
+    alert("There are no visible candidates to export.");
+    return;
+  }
+
+  const rows = [
+    ["Name", "Email", "Applied for", "AI score", "Status", "Location", "Skills"],
+  ];
+
+  visibleCards.forEach((card) => {
+    const application = candidates.find(
+      (item) => String(item.id) === card.dataset.application
+    );
+
+    if (!application) return;
+
+    const candidate = application.candidate || {};
+
+    rows.push([
+      candidate.name,
+      candidate.email,
+      application.job?.title,
+      application.ai_score,
+      application.status,
+      candidate.location,
+      Array.isArray(candidate.skills) ? candidate.skills.join("; ") : "",
+    ]);
+  });
+
+  const csv =
+    "\uFEFF" +
+    rows.map((row) => row.map(csvCell).join(",")).join("\r\n");
+
+  const url = URL.createObjectURL(
+    new Blob([csv], { type: "text/csv;charset=utf-8" })
+  );
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "ventrixcarros-candidates.csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+    document.querySelectorAll(".nav-item").forEach((item) => {
+      if (item.getAttribute("href") === (window.location.pathname.split("/").pop() || "candidates.html")) item.classList.add("active");
+      else item.classList.remove("active");
+    });
+
+    loadCandidates();
+  </script>
+
+  <script src="notification.js"></script>
+<script src="profile.js"></script>
+
+</body>
+</html>

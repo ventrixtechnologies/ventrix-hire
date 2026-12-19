@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscriptions — VentrixCarros Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --deep-navy: #050a30;
+      --electric-blue: #2c83f8;
+      --royal-blue: #274cdc;
+      --white: #ffffff;
+      --light-blue: #e0e4f5;
+      --muted: #5b6b85;
+      --bg: #f7f9ff;
+      --green: #059669;
+      --orange: #d97706;
+      --red: #dc2626;
+      --line: var(--light-blue);
+      --radius: 24px;
+      --shadow: 0 24px 70px rgba(5, 10, 48, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--deep-navy);
+      font-family: "Inter", sans-serif;
+      line-height: 1.65;
+      background:
+        radial-gradient(
+          900px 600px at 50% -20%,
+          rgba(44, 131, 248, 0.08),
+          transparent 70%
+        ),
+        var(--bg);
+      display: grid;
+      grid-template-columns: 260px 1fr;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1300px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 20px 16px;
+      overflow-y: auto;
+      background: var(--white);
+      border-right: 1px solid var(--line);
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      font-family: "Sora", sans-serif;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--white);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .admin-label {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.2s ease;
+    }
+
+    .nav-item:hover {
+      color: var(--electric-blue);
+      background: rgba(44, 131, 248, 0.06);
+    }
+
+    .nav-item.active {
+      color: var(--royal-blue);
+      font-weight: 600;
+      background: linear-gradient(
+        135deg,
+        rgba(44, 131, 248, 0.12),
+        rgba(39, 76, 220, 0.12)
+      );
+    }
+
+    .nav-icon {
+      width: 22px;
+      text-align: center;
+    }
+
+    .nav-section {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .nav-section-title {
+      padding: 6px 12px;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    /* Main */
+    .main-content {
+      min-width: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 14px 0;
+      backdrop-filter: blur(18px);
+      background: rgba(247, 249, 255, 0.86);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .back-btn,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.25s ease;
+    }
+
+    .back-btn {
+      padding: 9px 14px;
+      color: var(--deep-navy);
+      background: var(--white);
+      border: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .back-btn:hover {
+      color: var(--electric-blue);
+      border-color: var(--electric-blue);
+      transform: translateX(-2px);
+    }
+
+    .page-title {
+      font-family: "Sora", sans-serif;
+      font-size: 20px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 420px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 16px 11px 38px;
+      color: var(--deep-navy);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .search-input:focus {
+      border-color: var(--electric-blue);
+      box-shadow: 0 0 0 4px rgba(44, 131, 248, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      left: 13px;
+      transform: translateY(-50%);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-btn,
+    .avatar-btn {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+    }
+
+    .icon-btn {
+      color: var(--muted);
+      background: var(--white);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      font-size: 17px;
+    }
+
+    .icon-btn:hover {
+      color: var(--electric-blue);
+      border-color: var(--electric-blue);
+    }
+
+    .avatar-btn {
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--electric-blue), var(--royal-blue));
+    }
+
+    /* Page */
+    .page-wrap {
+      padding: 28px 0 60px;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .page-heading {
+      margin-bottom: 3px;
+      font-family: "Sora", sans-serif;
+      font-size: 27px;
+      letter-spacing: -1px;
+    }
+
+    .page-sub {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .head-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 11px 18px;
+      border: none;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      color: var(--white);
+      background: linear-gradient(135deg, var(--electric-blue), var(--royal-blue));
+      box-shadow: 0 14px 40px rgba(44, 131, 248, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      color: var(--deep-navy);
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .btn-outline:hover {
+      color: var(--electric-blue);
+      border-color: var(--electric-blue);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+
+    /* KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card,
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-card {
+      padding: 18px;
+      transition: 0.25s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .kpi-label {
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .kpi-value {
+      margin-bottom: 4px;
+      font-family: "Sora", sans-serif;
+      font-size: 28px;
+    }
+
+    .kpi-note {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .note-up {
+      color: var(--green);
+    }
+
+    .note-warning {
+      color: var(--orange);
+    }
+
+    .note-danger {
+      color: var(--red);
+    }
+
+    /* Panel */
+    .panel {
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-family: "Sora", sans-serif;
+      font-size: 18px;
+    }
+
+    .panel-sub {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-live {
+      color: var(--green);
+      background: rgba(5, 150, 105, 0.1);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .table th,
+    .table td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .table th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .company-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 190px;
+    }
+
+    .company-avatar {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 34px;
+      border-radius: 11px;
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--electric-blue), var(--royal-blue));
+    }
+
+    .company-name {
+      display: block;
+      font-weight: 700;
+    }
+
+    .company-sub {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-active {
+      color: var(--green);
+      background: rgba(5, 150, 105, 0.1);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+    }
+
+    .pill-trial {
+      color: var(--electric-blue);
+      background: rgba(44, 131, 248, 0.1);
+      border: 1px solid rgba(44, 131, 248, 0.25);
+    }
+
+    .pill-pending {
+      color: var(--orange);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+    .pill-suspended {
+      color: var(--red);
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+    }
+
+    .plan-price {
+      font-weight: 700;
+    }
+
+    .plan-price span {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    /* Bottom cards */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .plan-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .plan-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .plan-copy strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .plan-copy span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .plan-count {
+      color: var(--deep-navy);
+      font-family: "Sora", sans-serif;
+      font-weight: 700;
+    }
+
+    /* Animation */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: revealUp 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    @keyframes revealUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .delay-1 {
+      animation-delay: 0.06s;
+    }
+
+    .delay-2 {
+      animation-delay: 0.12s;
+    }
+
+    .delay-3 {
+      animation-delay: 0.18s;
+    }
+
+    @media (max-width: 1000px) {
+      body {
+        display: block;
+      }
+
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .kpi-grid,
+      .bottom-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-list {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-inner {
+        flex-wrap: wrap;
+      }
+
+      .search-wrap {
+        order: 3;
+        width: 100%;
+        max-width: none;
+      }
+
+      .kpi-grid,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <script src="config.js"></script>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">
+        <img src="ventrix-logo-mark.png" alt="VentrixCarros Logo">
+      </div>
+
+      <div>
+        <span>VENTRIXCARROS</span>
+        <span class="admin-label">Admin console</span>
+      </div>
+    </div>
+
+    <nav class="nav-list">
+      <a href="admin-dashboard.html" class="nav-item">
+  <span class="nav-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+      <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+      <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+      <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+    </svg>
+  </span>
+  Admin Dashboard
+</a>
+
+<a href="admin-companies.html" class="nav-item">
+  <span class="nav-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path>
+      <path d="M2 21h20"></path>
+      <path d="M8 7h2"></path><path d="M8 11h2"></path><path d="M8 15h2"></path>
+      <path d="M16 9h2"></path><path d="M16 13h2"></path><path d="M16 17h2"></path>
+    </svg>
+  </span>
+  Companies
+</a>
+
+<a href="admin-users.html" class="nav-item">
+  <span class="nav-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="8" r="3"></circle>
+      <path d="M3 20v-2a6 6 0 0 1 12 0v2"></path>
+      <circle cx="17" cy="9" r="2.5"></circle>
+      <path d="M16 15a5 5 0 0 1 5 5"></path>
+    </svg>
+  </span>
+  Users
+</a>
+
+<a href="admin-subscriptions.html" class="nav-item active">
+  <span class="nav-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+      <path d="M3 10h18"></path>
+      <path d="M7 15h4"></path>
+    </svg>
+  </span>
+  Subscriptions
+</a>
+
+<a href="admin-jobs.html" class="nav-item">
+  <span class="nav-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+      <path d="M3 12h18"></path>
+      <path d="M10 12v2h4v-2"></path>
+    </svg>
+  </span>
+  Jobs
+</a>
+
+<a href="admin-support.html" class="nav-item">
+  <span class="nav-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 13v-2a8 8 0 0 1 16 0v2"></path>
+      <path d="M4 13H3v4h4v-4H4z"></path>
+      <path d="M20 13h1v4h-4v-4h3z"></path>
+      <path d="M17 19a5 5 0 0 1-5 2"></path>
+    </svg>
+  </span>
+  Support
+</a>
+
+<a href="admin-analytics.html" class="nav-item">
+  <span class="nav-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19V5"></path>
+      <path d="M4 19h17"></path>
+      <path d="M7 15l4-4 3 2 5-6"></path>
+      <path d="M16 7h3v3"></path>
+    </svg>
+  </span>
+  Platform Analytics
+</a>
+
+<div class="nav-section">
+  <div class="nav-section-title">System</div>
+
+  <a href="admin-settings.html" class="nav-item">
+    <span class="nav-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.6-1H6v-2h.4A1.7 1.7 0 0 0 8 10a1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.4v2h-.4a1.7 1.7 0 0 0-1.6 1z"></path>
+      </svg>
+    </span>
+    Settings
+  </a>
+
+  <a href="admin-logs.html" class="nav-item">
+    <span class="nav-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 3h9l4 4v14H6z"></path>
+        <path d="M14 3v5h5"></path>
+        <path d="M9 12h7"></path>
+        <path d="M9 16h7"></path>
+      </svg>
+    </span>
+    Activity Logs
+  </a>
+
+  <a href="index.html" class="nav-item">
+    <span class="nav-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 17l5-5-5-5"></path>
+        <path d="M15 12H3"></path>
+        <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+      </svg>
+    </span>
+    Logout
+  </a>
+</div>
+      </div>
+    </nav>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <a href="index.html" class="back-btn">← Back</a>
+          <div class="page-title">Platform Admin</div>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon">🔎</span>
+          <input
+            id="subscriptionSearch"
+            class="search-input"
+            type="search"
+            placeholder="Search subscriptions, companies, or plans..."
+          />
+        </div>
+
+        <div class="nav-right">
+          <button id="notificationButton" class="icon-btn">🔔</button>
+          <div class="avatar-btn">AD</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-wrap">
+      <div class="container">
+        <section class="page-head reveal-up">
+          <div>
+            <h1 class="page-heading">Subscriptions</h1>
+            <p class="page-sub">
+              Manage plans, billing status, renewals, and subscription activity.
+            </p>
+          </div>
+
+          <div class="head-actions">
+            <button id="exportButton" class="btn btn-outline">
+              ⬇ Export subscriptions
+            </button>
+
+            <button id="addPlanButton" class="btn btn-primary">
+              + Add plan
+            </button>
+          </div>
+        </section>
+
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total subscriptions</div>
+            <div class="kpi-value" id="totalSubscriptions">—</div>
+            <div class="kpi-note">From the database</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Active subscriptions</div>
+            <div class="kpi-value" id="activeSubscriptions">—</div>
+            <div class="kpi-note">Currently active</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Pending subscriptions</div>
+            <div class="kpi-value" id="pendingSubscriptions">—</div>
+            <div class="kpi-note">Awaiting activation</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Available plans</div>
+            <div class="kpi-value" id="availablePlans">—</div>
+            <div class="kpi-note">Active plans in the database</div>
+          </div>
+        </section>
+
+        <section class="panel reveal-up delay-2">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">All subscriptions</h2>
+              <p class="panel-sub">
+                Active and recent subscription accounts across VentrixCarros.
+              </p>
+            </div>
+
+            <span class="badge badge-live">● Platform live</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Plan</th>
+                  <th>Price</th>
+                  <th>Billing</th>
+                  <th>Renewal</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="subscriptionRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="bottom-grid">
+          <div class="panel reveal-up delay-2">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Plans overview</h2>
+                <p class="panel-sub">Current subscription distribution.</p>
+              </div>
+            </div>
+
+            <div class="plan-list"></div>
+          </div>
+
+          <div class="panel reveal-up delay-3">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Subscription status</h2>
+                <p class="panel-sub">Current subscription counts by status.</p>
+              </div>
+            </div>
+
+            <div class="plan-list"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE_URL = window.APP_CONFIG.API_BASE_URL;
+    const token = localStorage.getItem("ventrixcarrosToken");
+
+    const rows = document.getElementById("subscriptionRows");
+    const search = document.getElementById("subscriptionSearch");
+
+    let subscriptions = [];
+    let plans = [];
+
+    function escapeHtml(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;",
+        }[c];
+      });
+    }
+
+    async function api(path, options) {
+      options = options || {};
+
+      const response = await fetch(`${API_BASE_URL}${path}`, {
+        method: options.method || "GET",
+        headers: Object.assign(
+          { "Content-Type": "application/json" },
+          token ? { Authorization: "Bearer " + token } : {},
+          options.headers || {}
+        ),
+        body: options.body,
+      });
+
+      const data = await response.json().catch(function () {
+        return {};
+      });
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || "Request failed (" + response.status + ")"
+        );
+      }
+
+      return data;
+    }
+
+    function renderRows() {
+      const query = search.value.toLowerCase().trim();
+
+      const visible = subscriptions.filter(function (subscription) {
+        return [
+          subscription.company && subscription.company.name,
+          subscription.company && subscription.company.location,
+          subscription.plan && subscription.plan.name,
+          subscription.status,
+          subscription.plan && subscription.plan.billing_cycle,
+        ]
+          .join(" ")
+          .toLowerCase()
+          .includes(query);
+      });
+
+      if (!visible.length) {
+        rows.innerHTML =
+          '<tr><td colspan="7">No subscriptions found.</td></tr>';
+        return;
+      }
+
+      rows.innerHTML = visible
+        .map(function (subscription) {
+          const company = subscription.company || {};
+          const plan = subscription.plan || {};
+          const companyName = company.name || "Unknown company";
+
+          const initials = companyName
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(function (part) {
+              return part.charAt(0);
+            })
+            .join("")
+            .toUpperCase();
+
+          const status = subscription.status || "pending";
+          const statusClass =
+            status === "active"
+              ? "pill-active"
+              : status === "pending"
+                ? "pill-pending"
+                : "pill-suspended";
+
+          const price = Number(plan.price || 0).toLocaleString("en-IN");
+          const renewal = subscription.ends_at
+            ? new Date(subscription.ends_at).toLocaleDateString()
+            : "Not set";
+
+          return (
+            '<tr>' +
+            '<td><div class="company-cell">' +
+            '<div class="company-avatar">' +
+            escapeHtml(initials) +
+            "</div>" +
+            "<div>" +
+            '<span class="company-name">' +
+            escapeHtml(companyName) +
+            "</span>" +
+            '<span class="company-sub">' +
+            escapeHtml(company.location || "Location not set") +
+            "</span>" +
+            "</div></div></td>" +
+            "<td>" +
+            escapeHtml(plan.name || "Unknown plan") +
+            "</td>" +
+            '<td class="plan-price">' +
+            escapeHtml(plan.currency || "INR") +
+            " " +
+            price +
+            "<span>/" +
+            escapeHtml(plan.billing_cycle || "monthly") +
+            "</span></td>" +
+            "<td>" +
+            escapeHtml(plan.billing_cycle || "—") +
+            "</td>" +
+            "<td>" +
+            escapeHtml(renewal) +
+            "</td>" +
+            '<td><span class="pill ' +
+            statusClass +
+            '">' +
+            escapeHtml(status) +
+            "</span></td>" +
+            '<td><button class="btn btn-outline btn-sm manage-btn" data-id="' +
+            Number(subscription.id) +
+            '">Manage</button></td>' +
+            "</tr>"
+          );
+        })
+        .join("");
+
+      document.querySelectorAll(".manage-btn").forEach(function (button) {
+        button.addEventListener("click", function () {
+          manageSubscription(button.dataset.id);
+        });
+      });
+    }
+
+    function renderOverview(stats) {
+      document.getElementById("totalSubscriptions").textContent =
+        stats.total || 0;
+
+      document.getElementById("activeSubscriptions").textContent =
+        stats.active || 0;
+
+      document.getElementById("pendingSubscriptions").textContent =
+        stats.pending || 0;
+
+      document.getElementById("availablePlans").textContent = plans.filter(
+        function (plan) {
+          return plan.is_active;
+        }
+      ).length;
+
+      const planCounts = {};
+
+      subscriptions.forEach(function (subscription) {
+        const planName =
+          (subscription.plan && subscription.plan.name) || "Unknown plan";
+
+        planCounts[planName] = (planCounts[planName] || 0) + 1;
+      });
+
+      const lists = document.querySelectorAll(".plan-list");
+
+      if (lists[0]) {
+        lists[0].innerHTML = plans.length
+          ? plans
+              .map(function (plan) {
+                return (
+                  '<div class="plan-item">' +
+                  '<div class="plan-copy"><strong>' +
+                  escapeHtml(plan.name) +
+                  "</strong><span>" +
+                  escapeHtml(plan.description || plan.billing_cycle) +
+                  "</span></div>" +
+                  '<div class="plan-count">' +
+                  (planCounts[plan.name] || 0) +
+                  "</div></div>"
+                );
+              })
+              .join("")
+          : "<p>No plans found.</p>";
+      }
+
+      if (lists[1]) {
+        const statuses = {
+          active: stats.active || 0,
+          pending: stats.pending || 0,
+          cancelled: stats.cancelled || 0,
+          expired: stats.expired || 0,
+        };
+
+        lists[1].innerHTML = Object.keys(statuses)
+          .map(function (status) {
+            return (
+              '<div class="plan-item">' +
+              '<div class="plan-copy"><strong>' +
+              escapeHtml(status) +
+              "</strong></div>" +
+              '<div class="plan-count">' +
+              statuses[status] +
+              "</div></div>"
+            );
+          })
+          .join("");
+      }
+    }
+
+    async function loadSubscriptions() {
+      if (!token) {
+        throw new Error(
+          "Please log in again. Your login token was not found."
+        );
+      }
+
+      const data = await api("/admin/subscriptions");
+
+      subscriptions = data.subscriptions || [];
+      plans = data.plans || [];
+
+      renderRows();
+      renderOverview(data.stats || {});
+    }
+
+    async function manageSubscription(id) {
+      const subscription = subscriptions.find(function (item) {
+        return String(item.id) === String(id);
+      });
+
+      if (!subscription) return;
+
+      const status = prompt(
+        "Enter status: pending, active, cancelled, or expired",
+        subscription.status
+      );
+
+      if (status === null) return;
+
+      const cleanStatus = status.trim().toLowerCase();
+
+      if (
+        !["pending", "active", "cancelled", "expired"].includes(cleanStatus)
+      ) {
+        alert("Enter pending, active, cancelled, or expired.");
+        return;
+      }
+
+      try {
+        await api("/admin/subscriptions/" + id, {
+          method: "PATCH",
+          body: JSON.stringify({ status: cleanStatus }),
+        });
+
+        await loadSubscriptions();
+        alert("Subscription updated.");
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function addPlan() {
+      const name = prompt("Plan name:");
+      if (!name) return;
+
+      const slug = prompt("Plan slug (lowercase, use hyphens):");
+      if (!slug) return;
+
+      const priceText = prompt("Plan price:", "0");
+      if (priceText === null) return;
+
+      const price = Number(priceText);
+
+      if (!Number.isFinite(price) || price < 0) {
+        alert("Enter a valid price.");
+        return;
+      }
+
+      const cycle = (
+        prompt("Billing cycle: monthly or yearly", "monthly") || ""
+      ).toLowerCase();
+
+      if (!["monthly", "yearly"].includes(cycle)) {
+        alert("Billing cycle must be monthly or yearly.");
+        return;
+      }
+
+      try {
+        await api("/admin/plans", {
+          method: "POST",
+          body: JSON.stringify({
+            name: name.trim(),
+            slug: slug.trim().toLowerCase(),
+            price: price,
+            currency: "INR",
+            billing_cycle: cycle,
+          }),
+        });
+
+        await loadSubscriptions();
+        alert("Plan added.");
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    function exportSubscriptions() {
+      const data = [
+        ["Company", "Plan", "Price", "Billing", "Status", "Renewal"],
+      ];
+
+      subscriptions.forEach(function (subscription) {
+        data.push([
+          (subscription.company && subscription.company.name) || "",
+          (subscription.plan && subscription.plan.name) || "",
+          (subscription.plan && subscription.plan.price) || "",
+          (subscription.plan && subscription.plan.billing_cycle) || "",
+          subscription.status || "",
+          subscription.ends_at
+            ? new Date(subscription.ends_at).toLocaleDateString()
+            : "",
+        ]);
+      });
+
+      const csv = data
+        .map(function (row) {
+          return row
+            .map(function (value) {
+              return '"' + String(value).replace(/"/g, '""') + '"';
+            })
+            .join(",");
+        })
+        .join("\n");
+
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(
+        new Blob([csv], { type: "text/csv" })
+      );
+      link.download = "subscriptions.csv";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    search.addEventListener("input", renderRows);
+
+    document
+      .getElementById("addPlanButton")
+      .addEventListener("click", addPlan);
+
+    document
+      .getElementById("exportButton")
+      .addEventListener("click", exportSubscriptions);
+
+    loadSubscriptions().catch(function (error) {
+      rows.innerHTML =
+        '<tr><td colspan="7">' + escapeHtml(error.message) + "</td></tr>";
+    });
+  </script>
+<script src="admin-notifications.js"></script>
+  </body>
+</html>

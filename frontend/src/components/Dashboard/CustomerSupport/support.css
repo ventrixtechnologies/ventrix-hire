@@ -1,0 +1,811 @@
+/* =========================================================
+   VENTRIXCARROS – CUSTOMER SUPPORT PAGE (refined)
+   Standalone: all tokens are scoped to .support-page, so it
+   works with or without the dashboard stylesheet.
+   All existing class names are preserved.
+========================================================= */
+
+.support-page,
+.support-page * {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   1. TOKENS
+========================================= */
+
+.support-page {
+    --sp-navy: #050a30;
+    --sp-ink: #17213e;
+    --sp-muted: #5f6d86;
+    --sp-hint: #77849c;
+    --sp-blue: #2c83f8;
+    --sp-royal: #274cdc;
+    --sp-line: #e3e9f5;
+    --sp-line-soft: #edf0f7;
+    --sp-bg: #f5f7fe;
+    --sp-surface: #ffffff;
+    --sp-field: #fbfcff;
+    --sp-tint: #edf3ff;
+    --sp-focus: 0 0 0 4px rgba(44, 131, 248, 0.18);
+    --sp-shadow: 0 1px 3px rgba(5, 10, 48, 0.04), 0 14px 38px rgba(5, 10, 48, 0.07);
+    --sp-shadow-hover: 0 2px 6px rgba(5, 10, 48, 0.05), 0 22px 50px rgba(39, 76, 220, 0.12);
+    --sp-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 40px 72px;
+    background:
+        radial-gradient(1000px 520px at 85% -10%, rgba(44, 131, 248, 0.10), transparent 70%),
+        radial-gradient(800px 480px at 0% 0%, rgba(39, 76, 220, 0.06), transparent 70%),
+        var(--sp-bg);
+    color: var(--sp-navy);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------------------------------------------------------
+   NO TOPBAR ON THIS PAGE
+   .main-content reserves space for the fixed topbar
+   (padding-top: var(--topbar-h)). The support page has no
+   topbar, so we remove that gap and let the page start at
+   the very top, beside the sidebar.
+--------------------------------------------------------- */
+
+.main-content:has(.support-page),
+.main-content.no-topbar {
+    padding-top: 0;
+}
+
+.dashboard-layout>.main-content:has(.support-page) {
+    padding-top: 0;
+}
+
+.support-page :focus-visible {
+    outline: 2px solid var(--sp-blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* No topbar, so the content uses the full available width */
+.support-page .container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   2. PAGE HEADER
+========================================= */
+
+.support-page .page-head {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 32px;
+    padding: 32px 36px 34px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f5ff 100%);
+    border: 1px solid var(--sp-line);
+    border-radius: 24px;
+    box-shadow: var(--sp-shadow);
+}
+
+/* Soft decorative glow, purely visual */
+.support-page .page-head::after {
+    content: "";
+    position: absolute;
+    top: -90px;
+    right: -70px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(44, 131, 248, 0.18), transparent 68%);
+    pointer-events: none;
+}
+
+.support-page .page-head>* {
+    position: relative;
+    z-index: 1;
+}
+
+.support-page .support-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    color: var(--sp-navy);
+    text-decoration: none;
+    transition: opacity 0.2s ease, transform 0.2s var(--sp-ease);
+}
+
+.support-page .support-brand:hover {
+    opacity: 0.85;
+    transform: translateX(2px);
+}
+
+.support-page .support-brand img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+
+.support-page .support-brand span {
+    font-family: "Sora", "Inter", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+.support-logo {
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    max-height: 106px;
+    object-fit: contain;
+}
+
+.support-page .page-title-large {
+    margin: 0 0 10px;
+    color: var(--sp-navy);
+    font-family: "Sora", "Inter", sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    line-height: 1.2;
+}
+
+.support-page .page-sub {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--sp-muted);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   3. SUPPORT LAYOUT
+========================================= */
+
+.support-page .support-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(320px, 0.9fr);
+    align-items: start;
+    gap: 28px;
+}
+
+/* =========================================
+   4. SUPPORT CARDS
+========================================= */
+
+.support-page .support-form-card,
+.support-page .support-info-card {
+    min-width: 0;
+    padding: 34px;
+    background: var(--sp-surface);
+    border: 1px solid var(--sp-line);
+    border-radius: 22px;
+    box-shadow: var(--sp-shadow);
+    transition: box-shadow 0.25s var(--sp-ease), border-color 0.25s var(--sp-ease);
+}
+
+.support-page .support-form-card:hover,
+.support-page .support-info-card:hover {
+    border-color: rgba(44, 131, 248, 0.3);
+    box-shadow: var(--sp-shadow-hover);
+}
+
+/* Form card gets a brand accent line so it reads as the main action */
+.support-page .support-form-card {
+    position: relative;
+}
+
+.support-page .support-form-card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 34px;
+    right: 34px;
+    height: 4px;
+    border-radius: 0 0 6px 6px;
+    background: linear-gradient(90deg, var(--sp-blue), var(--sp-royal));
+}
+
+/* =========================================
+   5. CARD HEADING
+========================================= */
+
+.support-page .support-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--sp-line-soft);
+}
+
+.support-page .support-card-heading h2,
+.support-page .support-info-card h2 {
+    margin: 0 0 6px;
+    color: var(--sp-navy);
+    font-family: "Sora", "Inter", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+}
+
+.support-page .support-card-heading p {
+    margin: 0;
+    max-width: 52ch;
+    color: var(--sp-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.support-page .support-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border: 1px solid #d3e1ff;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #edf3ff, #dce7ff);
+    color: var(--sp-royal);
+    font-size: 22px;
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(39, 76, 220, 0.12);
+}
+
+/* =========================================
+   6. FORM FIELDS
+========================================= */
+
+.support-page .support-field {
+    margin-bottom: 22px;
+}
+
+.support-page .support-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--sp-ink);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.support-page .support-field input,
+.support-page .support-field select,
+.support-page .support-field textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 16px;
+    border: 1px solid #d8e0ef;
+    border-radius: 12px;
+    outline: none;
+    background-color: var(--sp-field);
+    color: var(--sp-ink);
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.support-page .support-field input,
+.support-page .support-field select {
+    min-height: 50px;
+}
+
+.support-page .support-field select {
+    padding-right: 42px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235f6d86' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+.support-page .support-field textarea {
+    min-height: 160px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.support-page .support-field input::placeholder,
+.support-page .support-field textarea::placeholder {
+    color: #8a96ac;
+    opacity: 1;
+}
+
+.support-page .support-field input:hover,
+.support-page .support-field select:hover,
+.support-page .support-field textarea:hover {
+    border-color: #a9bde8;
+    background-color: #ffffff;
+}
+
+.support-page .support-field input:focus,
+.support-page .support-field select:focus,
+.support-page .support-field textarea:focus {
+    border-color: var(--sp-blue);
+    background-color: #ffffff;
+    box-shadow: var(--sp-focus);
+}
+
+.support-page .support-field input:focus-visible,
+.support-page .support-field select:focus-visible,
+.support-page .support-field textarea:focus-visible {
+    outline: none;
+}
+
+/* Show invalid state only after the person has interacted */
+.support-page .support-field input:user-invalid,
+.support-page .support-field select:user-invalid,
+.support-page .support-field textarea:user-invalid {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+}
+
+.support-page .support-field input:disabled,
+.support-page .support-field select:disabled,
+.support-page .support-field textarea:disabled {
+    background-color: #f1f4fa;
+    color: var(--sp-hint);
+    cursor: not-allowed;
+}
+
+.support-page .field-hint {
+    display: block;
+    margin-top: 8px;
+    color: var(--sp-hint);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   7. BUTTONS
+========================================= */
+
+.support-page .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--sp-ease);
+}
+
+.support-page .btn-primary {
+    background: linear-gradient(135deg, #2c83f8, #274cdc);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(39, 76, 220, 0.24);
+}
+
+.support-page .btn-primary:hover {
+    background: linear-gradient(135deg, #2170e0, #203fbd);
+    box-shadow: 0 12px 26px rgba(39, 76, 220, 0.32);
+    transform: translateY(-2px);
+}
+
+.support-page .btn:active {
+    transform: translateY(0) scale(0.99);
+}
+
+.support-page .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.support-page .support-submit {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 6px;
+    font-size: 15px;
+    letter-spacing: 0.1px;
+}
+
+/* =========================================
+   8. FORM MESSAGE
+========================================= */
+
+.support-page .support-message {
+    display: none;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.support-page .support-message.success {
+    display: block;
+    border: 1px solid #b9e5c8;
+    border-left: 4px solid #16a34a;
+    background: #eaf8ef;
+    color: #14633a;
+    animation: sp-pop 0.25s var(--sp-ease);
+}
+
+.support-page .support-message.error {
+    display: block;
+    border: 1px solid #f2c4c4;
+    border-left: 4px solid #dc2626;
+    background: #fff0f0;
+    color: #9b1c1c;
+    animation: sp-pop 0.25s var(--sp-ease);
+}
+
+@keyframes sp-pop {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* =========================================
+   9. INFORMATION CARD
+========================================= */
+
+.support-page .support-info-card {
+    position: sticky;
+    top: 28px;
+}
+
+.support-page .support-info-card h2 {
+    margin-bottom: 28px;
+    font-size: 19px;
+}
+
+/* Steps are a real sequence, so a connecting line is meaningful */
+.support-page .support-info-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.support-page .support-info-item:not(:last-of-type)::after {
+    content: "";
+    position: absolute;
+    top: 46px;
+    bottom: -24px;
+    left: 20px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #cddcff, rgba(205, 220, 255, 0));
+}
+
+.support-page .support-step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #d3e1ff;
+    border-radius: 13px;
+    background: var(--sp-tint);
+    color: var(--sp-royal);
+    font-family: "Sora", "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.support-page .support-info-item>div {
+    min-width: 0;
+    padding-top: 2px;
+}
+
+.support-page .support-info-item strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--sp-ink);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.support-page .support-info-item p {
+    margin: 0;
+    color: var(--sp-muted);
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   10. SUPPORT NOTE
+========================================= */
+
+.support-page .support-note {
+    margin-top: 32px;
+    padding: 20px;
+    border: 1px solid #d8e5ff;
+    border-left: 4px solid var(--sp-blue);
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eef4ff, #f7f9ff);
+}
+
+.support-page .support-note strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #173b9c;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.support-page .support-note p {
+    margin: 0;
+    color: #5a6b8c;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   11. RESPONSIVE – LARGE SCREENS
+   More room, so let the layout breathe
+========================================= */
+
+@media (min-width: 1600px) {
+    .support-page {
+        padding: 56px 64px 88px;
+    }
+
+    .support-page .container {
+        max-width: 1440px;
+    }
+}
+
+/* =========================================
+   12. RESPONSIVE – TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+    .support-page {
+        padding: 32px 28px 56px;
+    }
+
+    .support-page .page-head {
+        padding: 28px;
+    }
+
+    .support-page .page-title-large {
+        font-size: 32px;
+    }
+
+    .support-page .support-layout {
+        grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+        gap: 22px;
+    }
+
+    .support-page .support-form-card,
+    .support-page .support-info-card {
+        padding: 26px;
+    }
+
+    .support-page .support-form-card::before {
+        left: 26px;
+        right: 26px;
+    }
+}
+
+/* =========================================
+   13. RESPONSIVE – MOBILE
+========================================= */
+
+@media (max-width: 860px) {
+    .support-page {
+        padding: 24px 16px 44px;
+    }
+
+    .support-page .page-head {
+        margin-bottom: 22px;
+        padding: 24px 22px;
+        border-radius: 20px;
+    }
+
+    .support-page .support-brand {
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .support-page .support-brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .support-page .support-brand span {
+        font-size: 20px;
+    }
+
+    .support-page .page-title-large {
+        font-size: 28px;
+        letter-spacing: -0.8px;
+    }
+
+    .support-page .page-sub {
+        font-size: 14.5px;
+    }
+
+    .support-page .support-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .support-page .support-form-card,
+    .support-page .support-info-card {
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    .support-page .support-form-card::before {
+        left: 22px;
+        right: 22px;
+    }
+
+    .support-page .support-info-card {
+        position: static;
+    }
+
+    .support-page .support-card-heading h2,
+    .support-page .support-info-card h2 {
+        font-size: 18px;
+    }
+
+    /* 16px fields stop iOS Safari from zooming in on focus */
+    .support-page .support-field input,
+    .support-page .support-field select,
+    .support-page .support-field textarea {
+        font-size: 16px;
+    }
+}
+
+/* =========================================
+   14. RESPONSIVE – SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+    .support-page {
+        padding: 18px 12px 36px;
+    }
+
+    .support-page .page-head {
+        padding: 20px 18px;
+        border-radius: 18px;
+    }
+
+    .support-page .page-title-large {
+        font-size: 24px;
+    }
+
+    .support-page .support-form-card,
+    .support-page .support-info-card {
+        padding: 18px;
+    }
+
+    .support-page .support-form-card::before {
+        left: 18px;
+        right: 18px;
+    }
+
+    .support-page .support-card-heading {
+        gap: 10px;
+        margin-bottom: 22px;
+        padding-bottom: 18px;
+    }
+
+    .support-page .support-card-heading h2 {
+        font-size: 16.5px;
+    }
+
+    .support-page .support-card-heading p {
+        font-size: 13px;
+    }
+
+    .support-page .support-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        font-size: 19px;
+    }
+
+    .support-page .support-field {
+        margin-bottom: 18px;
+    }
+
+    .support-page .support-field input,
+    .support-page .support-field select,
+    .support-page .support-field textarea {
+        padding: 12px 14px;
+    }
+
+    .support-page .support-submit {
+        min-height: 50px;
+        font-size: 14px;
+    }
+
+    .support-page .support-step {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+    }
+
+    .support-page .support-info-item {
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .support-page .support-info-item:not(:last-of-type)::after {
+        top: 42px;
+        left: 18px;
+    }
+}
+
+/* =========================================
+   15. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .support-page *,
+    .support-page *::before,
+    .support-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================
+   16. PRINT
+========================================= */
+
+@media print {
+    .support-page {
+        padding: 0;
+        background: #ffffff;
+    }
+
+    .support-page .page-head::after {
+        display: none;
+    }
+
+    .support-page .support-form-card,
+    .support-page .support-info-card,
+    .support-page .page-head {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .support-page .support-info-card {
+        position: static;
+    }
+}

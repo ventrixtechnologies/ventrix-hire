@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log in — VentrixCarros</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --deep-navy: #050a30;
+      --navy: #070d3f;
+      --electric-blue: #2c83f8;
+      --royal-blue: #274cdc;
+      --vivid-blue: #1c19b8;
+      --white: #ffffff;
+      --light-blue: #e0e4f5;
+      --ink: var(--deep-navy);
+      --muted: #5b6b85;
+      --line: var(--light-blue);
+      --bg: #f7f9ff;
+      --surface: var(--white);
+      --radius: 24px;
+      --shadow: 0 24px 70px rgba(5, 10, 48, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 600px at 50% -20%, rgba(44, 131, 248, 0.12), transparent 70%),
+        var(--bg);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1200px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid var(--light-blue);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Sora", sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--deep-navy);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .brand-mark img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: 0.2s;
+    }
+
+    .nav a:hover {
+      color: var(--electric-blue);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 27px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      color: var(--white);
+      background: linear-gradient(135deg, var(--electric-blue), var(--royal-blue));
+      box-shadow: 0 16px 45px rgba(44, 131, 248, 0.30);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 60px rgba(39, 76, 220, 0.35);
+    }
+
+    .btn-primary:disabled,
+    .btn-outline:disabled {
+      cursor: wait;
+      opacity: 0.7;
+      transform: none;
+    }
+
+    .btn-outline {
+      background: var(--white);
+      border: 1px solid var(--light-blue);
+      color: var(--deep-navy);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--electric-blue);
+      color: var(--electric-blue);
+      transform: translateY(-2px);
+    }
+
+    .login-wrap {
+      display: grid;
+      place-items: center;
+      padding: 50px 0 80px;
+    }
+
+    .login-box {
+      width: min(480px, 100% - 40px);
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .login-logo img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .login-title {
+      font-family: "Sora", sans-serif;
+      font-size: 32px;
+      letter-spacing: -1px;
+      color: var(--deep-navy);
+      margin-bottom: 8px;
+    }
+
+    .login-sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 26px;
+    }
+
+    .value-prop {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 20px;
+      text-align: left;
+      margin-bottom: 22px;
+    }
+
+    .value-prop h2 {
+      font-family: "Sora", sans-serif;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+      color: var(--deep-navy);
+      margin-bottom: 10px;
+    }
+
+    .value-prop p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .login-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 36px 32px;
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .form-group[hidden] {
+      display: none;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--deep-navy);
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--deep-navy);
+      background: var(--white);
+      transition: 0.2s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--electric-blue);
+      box-shadow: 0 0 0 4px rgba(44, 131, 248, 0.12);
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap .form-input {
+      padding-right: 48px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    .toggle-password:hover {
+      color: var(--electric-blue);
+      background: rgba(44, 131, 248, 0.08);
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      font-size: 13px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .forgot {
+      color: var(--electric-blue);
+      font-weight: 600;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .form-note {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .form-message {
+      display: none;
+      margin-bottom: 16px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    .form-message.show {
+      display: block;
+    }
+
+    .form-message.error {
+      color: #8b1e2d;
+      background: #fff0f1;
+      border: 1px solid #ffd2d6;
+    }
+
+    .form-message.success {
+      color: #17633a;
+      background: #edfff4;
+      border: 1px solid #c4f1d5;
+    }
+
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 24px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .login-divider::before,
+    .login-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .login-footer {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .login-footer a {
+      color: var(--electric-blue);
+      font-weight: 600;
+    }
+
+    .benefits-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+      text-align: left;
+    }
+
+    .benefit-mini {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .benefit-mini-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--electric-blue), var(--royal-blue));
+      box-shadow: 0 8px 20px rgba(44, 131, 248, 0.25);
+      flex: 0 0 34px;
+    }
+
+    .benefit-mini-text strong {
+      display: block;
+      font-size: 13px;
+      color: var(--deep-navy);
+      margin-bottom: 2px;
+    }
+
+    .benefit-mini-text span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .trusted-strip {
+      margin-top: 26px;
+      text-align: center;
+    }
+
+    .trusted-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+    }
+
+    .trusted-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-family: "Sora", sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .trusted-logos span {
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+    }
+
+    .footer {
+      background: var(--deep-navy);
+      border-top: 1px solid rgba(224, 228, 245, 0.15);
+      padding: 34px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.70);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .footer a:hover {
+      color: var(--electric-blue);
+    }
+
+    @media (max-width: 700px) {
+      .benefits-row {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .login-card {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+  <script src="config.js"></script>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <img src="./ventrix-logo-mark.png" alt="VentrixCarros Logo" />
+        </div>
+        VentrixCarros
+      </div>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="signup.html">Sign up</a>
+        <a href="index.html" class="btn btn-outline">Back to site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="login-wrap">
+    <div class="login-box">
+      <div class="login-logo">
+        <img src="./ventrix-logo-mark.png" alt="VentrixCarros Logo" />
+      </div>
+
+      <h1 class="login-title">Log in to VentrixCarros</h1>
+      <p class="login-sub">Access your company hiring dashboard</p>
+
+      <div class="value-prop">
+        <h2>Why companies use VentrixCarros</h2>
+        <p>
+          VentrixCarros brings jobs, candidates, applications, interviews, and
+          hiring insights into one clean dashboard. Recruiters save time on
+          manual screening, collaborate faster, and make data-driven hiring
+          decisions — from first application to final offer.
+        </p>
+      </div>
+
+      <div class="login-card">
+        <div class="form-message" id="formMessage" role="alert" aria-live="polite"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="email">Email address</label>
+            <input
+              class="form-input"
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              placeholder="you@company.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="password-wrap">
+              <input
+                class="form-input"
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                id="togglePassword"
+                title="Show password"
+                aria-label="Show password"
+              >
+                👁
+              </button>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <label class="remember">
+              <input type="checkbox" id="rememberMe" />
+              Remember me
+            </label>
+
+            <a class="forgot" href="#">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submitButton">
+            Log in
+          </button>
+        </form>
+
+        <div class="login-divider">or</div>
+
+        <button type="button" class="btn btn-outline btn-block" id="googleLoginButton">
+          <svg viewBox="0 0 48 48" aria-hidden="true" style="width:19px;height:19px">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.72 7.18l7.62 5.91c4.45-4.1 7.14-10.14 7.14-17.56z"></path>
+            <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.75-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"></path>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.89l-7.62-5.91c-2.12 1.42-4.83 2.27-8.28 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+          </svg>
+          Continue with Google
+        </button>
+
+        <div class="login-footer">
+          Don’t have an account?
+          <a href="signup.html">Create company account</a>
+        </div>
+      </div>
+
+      <div class="benefits-row">
+        <div class="benefit-mini">
+          <div class="benefit-mini-icon">⚡</div>
+          <div class="benefit-mini-text">
+            <strong>AI screening</strong>
+            <span>Auto-rank candidates by fit</span>
+          </div>
+        </div>
+
+        <div class="benefit-mini">
+          <div class="benefit-mini-icon">📊</div>
+          <div class="benefit-mini-text">
+            <strong>Analytics</strong>
+            <span>Track applications &amp; hires</span>
+          </div>
+        </div>
+
+        <div class="benefit-mini">
+          <div class="benefit-mini-icon">🔒</div>
+          <div class="benefit-mini-text">
+            <strong>Secure</strong>
+            <span>Private company data</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trusted-strip">
+        <p class="trusted-label">Trusted by growing teams</p>
+        <div class="trusted-logos">
+          <span>Northstar</span>
+          <span>BrightPath</span>
+          <span>Elevate</span>
+          <span>Vertex</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 VentrixCarros. All rights reserved.</p>
+
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE_URL = window.APP_CONFIG.API_BASE_URL;
+    let googleAuthError = "";
+    (function handleGoogleAuthRedirect() {
+      const result = new URLSearchParams(window.location.hash.slice(1));
+      const token = result.get("google_token");
+      if (token) {
+        let user = {};
+        try {
+          user = JSON.parse(result.get("google_user") || "{}");
+        } catch (error) {
+          user = {};
+        }
+        localStorage.setItem("ventrixcarrosToken", token);
+        localStorage.setItem("ventrixcarrosUser", JSON.stringify(user));
+        const onboardingStep = sessionStorage.getItem("ventrixcarrosOnboardingStep");
+        const returnAfterLogin = sessionStorage.getItem("ventrixcarrosReturnAfterLogin");
+        const allowedDestinations = [
+          "company-profile.html",
+          "dashboard.html",
+          "admin-dashboard.html",
+          "telecaller-support.html",
+        ];
+        let destination = allowedDestinations.includes(result.get("google_next"))
+          ? result.get("google_next")
+          : "dashboard.html";
+        if (user.role === "admin") {
+          destination = "admin-dashboard.html";
+        } else if (user.role === "telecaller") {
+          destination = "telecaller-support.html";
+        } else if (onboardingStep === "profile") {
+          destination = "company-profile.html";
+        } else if (onboardingStep === "subscription") {
+          destination = "subscription.html#availablePlans";
+        } else if (returnAfterLogin === "payment.html") {
+          destination = "payment.html";
+        }
+        sessionStorage.removeItem("ventrixcarrosOnboardingStep");
+        sessionStorage.removeItem("ventrixcarrosReturnAfterLogin");
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        window.location.replace(destination);
+        return;
+      }
+      googleAuthError = result.get("google_error") || "";
+      if (googleAuthError) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    })();
+    const loginForm = document.getElementById("loginForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const submitButton = document.getElementById("submitButton");
+    const formMessage = document.getElementById("formMessage");
+    const togglePassword = document.getElementById("togglePassword");
+
+    function showMessage(message, type = "error") {
+      formMessage.textContent = message;
+      formMessage.className = `form-message show ${type}`;
+    }
+    if (googleAuthError) showMessage(googleAuthError);
+
+    document.getElementById("googleLoginButton").addEventListener("click", () => {
+      window.location.href = `${API_BASE_URL}/auth/google?intent=login`;
+    });
+
+    togglePassword.addEventListener("click", () => {
+      const isVisible = passwordInput.type === "text";
+      passwordInput.type = isVisible ? "password" : "text";
+      togglePassword.textContent = isVisible ? "👁" : "🙈";
+      togglePassword.title = isVisible ? "Show password" : "Hide password";
+      togglePassword.setAttribute(
+        "aria-label",
+        isVisible ? "Show password" : "Hide password"
+      );
+    });
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      formMessage.textContent = "";
+      formMessage.className = "form-message";
+      submitButton.disabled = true;
+      submitButton.textContent = "Logging in...";
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: emailInput.value.trim().toLowerCase(),
+            password: passwordInput.value,
+          }),
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          throw new Error(data.message || "Unable to log in. Please try again.");
+        }
+
+        if (!data.token) {
+          throw new Error("Login succeeded, but the server did not return a login token.");
+        }
+
+        localStorage.setItem("ventrixcarrosToken", data.token);
+
+        if (data.user) {
+          localStorage.setItem("ventrixcarrosUser", JSON.stringify(data.user));
+        }
+
+        const onboardingStep = sessionStorage.getItem("ventrixcarrosOnboardingStep");
+        const returnAfterLogin = sessionStorage.getItem("ventrixcarrosReturnAfterLogin");
+
+        if (data.user?.role === "admin") {
+  sessionStorage.removeItem("ventrixcarrosOnboardingStep");
+  sessionStorage.removeItem("ventrixcarrosReturnAfterLogin");
+  window.location.href = "admin-dashboard.html";
+
+} else if (data.user?.role === "telecaller") {
+  sessionStorage.removeItem("ventrixcarrosOnboardingStep");
+  sessionStorage.removeItem("ventrixcarrosReturnAfterLogin");
+  window.location.href = "telecaller-support.html";
+
+} else if (onboardingStep === "profile") {
+  sessionStorage.removeItem("ventrixcarrosReturnAfterLogin");
+  window.location.href = "company-profile.html";
+} else if (onboardingStep === "subscription") {
+  sessionStorage.removeItem("ventrixcarrosReturnAfterLogin");
+  window.location.href = "subscription.html#availablePlans";
+} else if (returnAfterLogin === "payment.html") {
+  sessionStorage.removeItem("ventrixcarrosReturnAfterLogin");
+  window.location.href = "payment.html";
+} else {
+  window.location.href = "dashboard.html";
+}
+      } catch (error) {
+        showMessage(error.message || "Something went wrong. Please try again.");
+        submitButton.disabled = false;
+        submitButton.textContent = "Log in";
+      }
+    });
+  </script>
+</body>
+</html>

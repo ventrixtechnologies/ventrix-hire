@@ -1,0 +1,334 @@
+/* ================================
+   SUBSCRIPTION EXPIRED PAGE
+================================ */
+
+.subscription-expired-page,
+.subscription-expired-page * {
+  box-sizing: border-box;
+}
+
+.subscription-expired-page {
+  --se-navy: #050a30;
+  --se-blue: #274cdc;
+  --se-blue-dark: #1b38b8;
+  --se-red: #dc2626;
+  --se-green: #16a34a;
+  --se-ink: #0b1240;
+  --se-text: #5b6480;
+  --se-line: #e3e9f6;
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(700px 420px at 85% -10%, rgba(39, 76, 220, 0.55), transparent 70%),
+    radial-gradient(600px 400px at -10% 110%, rgba(39, 76, 220, 0.35), transparent 70%),
+    linear-gradient(160deg, #050a30 0%, #0b1546 60%, #101d45 100%);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fine grid texture, fades out toward the edges */
+.subscription-expired-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+
+.subscription-expired-page .container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+}
+
+/* ================================
+   BRAND
+================================ */
+
+.subscription-expired-page .brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  color: #ffffff;
+  font-family: "Sora", "Inter", "Segoe UI", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.subscription-expired-page .brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #3d63f2, #274cdc);
+  box-shadow:
+    0 8px 20px -6px rgba(39, 76, 220, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ================================
+   CARD
+================================ */
+
+.subscription-expired-page .lock-card {
+  padding: 40px 32px 32px;
+  border-radius: 28px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 30px 80px -20px rgba(0, 0, 0, 0.55);
+}
+
+.subscription-expired-page .lock-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: #fef2f2;
+  color: var(--se-red);
+  /* double ring around the icon */
+  box-shadow:
+    0 0 0 8px rgba(220, 38, 38, 0.07),
+    0 0 0 16px rgba(220, 38, 38, 0.035);
+}
+
+/* Status pill */
+.subscription-expired-page .lock-eyebrow {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-radius: 999px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.subscription-expired-page h1 {
+  margin: 18px 0 12px;
+  color: var(--se-ink);
+  font-family: "Sora", "Inter", "Segoe UI", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.subscription-expired-page .description {
+  max-width: 38ch;
+  margin: 0 auto 26px;
+  color: var(--se-text);
+  font-size: 15px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+/* ================================
+   INFO BOX
+================================ */
+
+.subscription-expired-page .information {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 26px;
+  padding: 16px;
+  border: 1px solid #d7f0e0;
+  border-radius: 14px;
+  background: #f3fbf6;
+  color: #3f5a4b;
+  font-size: 13px;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.subscription-expired-page .information p {
+  margin: 0;
+}
+
+.subscription-expired-page .information-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--se-green);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+.subscription-expired-page .renew-button,
+.subscription-expired-page .logout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+
+.subscription-expired-page .renew-button {
+  padding: 15px 18px;
+  background: linear-gradient(180deg, #3358ea 0%, var(--se-blue) 100%);
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow:
+    0 10px 24px -10px rgba(39, 76, 220, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.subscription-expired-page .renew-button:hover {
+  background: linear-gradient(180deg, #2a4fe0 0%, var(--se-blue-dark) 100%);
+  box-shadow:
+    0 14px 30px -10px rgba(39, 76, 220, 1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.subscription-expired-page .renew-button span {
+  transition: transform 0.2s ease;
+}
+
+.subscription-expired-page .renew-button:hover span {
+  transform: translateX(3px);
+}
+
+.subscription-expired-page .logout-button {
+  margin-top: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--se-line);
+  background: #ffffff;
+  color: #475569;
+}
+
+.subscription-expired-page .logout-button:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: var(--se-ink);
+}
+
+.subscription-expired-page .renew-button:focus-visible,
+.subscription-expired-page .logout-button:focus-visible {
+  outline: 3px solid rgba(39, 76, 220, 0.4);
+  outline-offset: 3px;
+}
+
+/* ================================
+   STATUS + FOOTER
+================================ */
+
+.subscription-expired-page .status {
+  min-height: 20px;
+  /* stops the card jumping when text appears */
+  margin: 16px 0 0;
+  color: var(--se-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.subscription-expired-page .footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+}
+
+.subscription-expired-page .footer span:first-child {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 480px) {
+  .subscription-expired-page {
+    padding: 20px 14px;
+  }
+
+  .subscription-expired-page .brand {
+    font-size: 22px;
+    margin-bottom: 22px;
+  }
+
+  .subscription-expired-page .lock-card {
+    padding: 32px 20px 24px;
+    border-radius: 22px;
+  }
+
+  .subscription-expired-page .lock-icon {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 22px;
+  }
+
+  .subscription-expired-page h1 {
+    font-size: 24px;
+  }
+}
+
+/* ================================
+   ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .subscription-expired-page .renew-button,
+  .subscription-expired-page .logout-button,
+  .subscription-expired-page .renew-button span {
+    transition: none;
+  }
+
+  .subscription-expired-page .renew-button:hover span {
+    transform: none;
+  }
+}

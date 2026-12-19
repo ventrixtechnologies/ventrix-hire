@@ -1,0 +1,12 @@
+node_modules/
+**/node_modules/
+.env
+.env.*
+!.env.example
+*.log
+**/Internship Code Next Steps.html
+**/Internship Code Next Steps_files/
+**/Internship Code Next Steps.html.backup
+
+*.backup
+*.navbackup

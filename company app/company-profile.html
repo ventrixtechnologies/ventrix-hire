@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Profile — VentrixCarros</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --deep-navy: #050a30;
+      --navy: #070d3f;
+      --electric-blue: #2c83f8;
+      --royal-blue: #274cdc;
+      --vivid-blue: #1c19b8;
+      --white: #ffffff;
+      --light-blue: #e0e4f5;
+
+      --ink: var(--deep-navy);
+      --muted: #5b6b85;
+      --line: var(--light-blue);
+      --bg: #f7f9ff;
+      --surface: var(--white);
+
+      --radius: 24px;
+      --shadow: 0 24px 70px rgba(5, 10, 48, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 600px at 50% -20%, rgba(44, 131, 248, 0.08), transparent 70%),
+        var(--bg);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1200px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--white);
+      border-right: 1px solid var(--line);
+      padding: 20px 16px;
+      overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Sora", sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--deep-navy);
+      padding: 10px 12px;
+      margin-bottom: 18px;
+    }
+    .sidebar-brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--electric-blue), var(--royal-blue));
+      box-shadow: 0 10px 28px rgba(44, 131, 248, 0.30);
+      font-size: 18px;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-item:hover {
+      background: rgba(44, 131, 248, 0.06);
+      color: var(--electric-blue);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(44, 131, 248, 0.12), rgba(39, 76, 220, 0.12));
+      color: var(--royal-blue);
+      font-weight: 600;
+    }
+
+    .nav-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+    .nav-section {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .nav-section-title {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 6px 12px;
+      margin-bottom: 6px;
+    }
+
+    /* Main content */
+    .main-content {
+      min-width: 0;
+    }
+
+    /* Top header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(247, 249, 255, 0.85);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--deep-navy);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.2s ease;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      border-color: var(--electric-blue);
+      color: var(--electric-blue);
+      transform: translateX(-2px);
+    }
+
+    .page-title {
+      font-family: "Sora", sans-serif;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+      color: var(--deep-navy);
+    }
+
+    .search-wrap {
+      flex: 1;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 16px 11px 38px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--deep-navy);
+      background: var(--white);
+      transition: 0.2s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--electric-blue);
+      box-shadow: 0 0 0 4px rgba(44, 131, 248, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--electric-blue);
+      color: var(--electric-blue);
+      transform: translateY(-2px);
+    }
+
+    .avatar-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--electric-blue), var(--royal-blue));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(44, 131, 248, 0.25);
+    }
+
+    .profile-wrap {
+  position: relative;
+}
+
+.profile-panel {
+  position: fixed;
+  top: 82px;
+  right: 30px;
+  width: 280px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 20px 55px rgba(5,10,48,.18);
+  overflow: hidden;
+  z-index: 100;
+  display: none;
+}
+
+.profile-panel.show {
+  display: block;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+}
+
+.profile-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,var(--electric-blue),var(--royal-blue));
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.profile-header strong {
+  display: block;
+  color: var(--deep-navy);
+  font-size: 13px;
+}
+
+.profile-header span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.profile-divider {
+  height: 1px;
+  background: var(--line);
+}
+
+.profile-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 18px;
+  color: var(--deep-navy);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background .2s ease, color .2s ease;
+}
+
+.profile-item span {
+  width: 22px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.profile-item:hover {
+  background: rgba(44,131,248,.06);
+  color: var(--electric-blue);
+}
+
+.profile-logout {
+  border-top: 1px solid var(--line);
+  color: #dc2626;
+}
+
+.profile-logout:hover {
+  background: rgba(220,38,38,.05);
+  color: #dc2626;
+}
+
+.notification-panel {
+  position: fixed;
+  top: 82px;
+  right: 30px;
+  width: 360px;
+  max-width: calc(100vw - 30px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 20px 55px rgba(5,10,48,0.18);
+  overflow: hidden;
+  z-index: 100;
+  display: none;
+}
+
+.notification-panel.show {
+  display: block;
+}
+
+.notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.notification-header strong {
+  color: var(--deep-navy);
+  font-family: "Sora", sans-serif;
+  font-size: 15px;
+}
+
+.notification-header button {
+  border: none;
+  background: transparent;
+  color: var(--electric-blue);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notification-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  transition: background .2s ease;
+}
+
+.notification-item:hover {
+  background: rgba(44,131,248,.04);
+}
+
+.notification-item.unread {
+  background: rgba(44,131,248,.06);
+}
+
+.notification-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(44,131,248,.10);
+}
+
+.notification-item strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--deep-navy);
+  font-size: 12px;
+}
+
+.notification-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.notification-item small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.notification-empty {
+  display: none;
+  padding: 28px 18px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+    /* Page content */
+    .page-wrap {
+      padding: 28px 0 60px;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .page-title-large {
+      font-family: "Sora", sans-serif;
+      font-size: 26px;
+      letter-spacing: -1px;
+      color: var(--deep-navy);
+    }
+
+    .page-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .actions-right {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s ease;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      color: var(--white);
+      background: linear-gradient(135deg, var(--electric-blue), var(--royal-blue));
+      box-shadow: 0 14px 40px rgba(44, 131, 248, 0.30);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 55px rgba(39, 76, 220, 0.35);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--deep-navy);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--electric-blue);
+      color: var(--electric-blue);
+      transform: translateY(-2px);
+    }
+    #profileButton {
+  overflow: hidden;
+  padding: 0;
+}
+
+#profileCompanyLogo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+    /* Sections */
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-family: "Sora", sans-serif;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+      color: var(--deep-navy);
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--deep-navy);
+      margin-bottom: 8px;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--deep-navy);
+      background: var(--white);
+      transition: 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--electric-blue);
+      box-shadow: 0 0 0 4px rgba(44, 131, 248, 0.12);
+    }
+
+    .form-textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* Branding */
+    .branding-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .logo-preview {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--electric-blue), var(--royal-blue));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 20px;
+      box-shadow: 0 10px 28px rgba(44, 131, 248, 0.30);
+    }
+
+    .brand-colors {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+
+    /* Team table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .table th,
+    .table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .table th {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 600;
+    }
+
+    .member-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .member-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--electric-blue), var(--royal-blue));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .status-active {
+      background: rgba(5, 150, 105, 0.10);
+      color: #059669;
+      border: 1px solid rgba(5, 150, 105, 0.25);
+    }
+
+    .status-pending {
+      background: rgba(245, 158, 11, 0.10);
+      color: #d97706;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+    /* AI suggestion */
+    .ai-suggest {
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid rgba(44, 131, 248, 0.25);
+      border-radius: 14px;
+      background: rgba(44, 131, 248, 0.04);
+      margin-top: 14px;
+    }
+
+    .ai-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--electric-blue), var(--royal-blue));
+      box-shadow: 0 8px 20px rgba(44, 131, 248, 0.25);
+      flex: 0 0 38px;
+    }
+
+    .ai-text strong {
+      display: block;
+      font-size: 13px;
+      color: var(--deep-navy);
+      margin-bottom: 4px;
+    }
+
+    .ai-text span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Animations */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: revealUp 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    @keyframes revealUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .delay-1 {
+      animation-delay: 0.06s;
+    }
+
+    .delay-2 {
+      animation-delay: 0.12s;
+    }
+
+    .delay-3 {
+      animation-delay: 0.18s;
+    }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      body {
+        grid-template-columns: 1fr;
+      }
+      .profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+      .sidebar {
+        position: relative;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-list {
+        grid-template-columns: 1fr;
+      }
+
+      .search-wrap {
+        order: 3;
+        max-width: 100%;
+        margin: 10px 0 0;
+        width: 100%;
+      }
+
+      .topbar-inner {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+  <style>
+  html {
+    visibility: hidden;
+  }
+</style>
+<script src="config.js"></script>
+<script src="subscription-guard.js"></script>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img src="./ventrix-logo-mark.png" alt="VentrixCarros Logo">
+      <span>VENTRIXCARROS</span>
+    </div>
+
+    <nav class="nav-list">
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="3" width="7" height="7" rx="1"></rect>
+<rect x="14" y="3" width="7" height="7" rx="1"></rect>
+<rect x="3" y="14" width="7" height="7" rx="1"></rect>
+<rect x="14" y="14" width="7" height="7" rx="1"></rect>
+</svg>
+</span>
+        Dashboard
+      </a>
+      <a href="ai-recruitment.html" class="nav-item">
+        <span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="8" r="3"></circle>
+<path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+<path d="M19 5l1 1"></path>
+<path d="M20 4l-1 1"></path>
+</svg>
+</span>
+        AI Recruitment
+      </a>
+      <a href="jobs.html" class="nav-item">
+        <span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="7" width="18" height="13" rx="2"></rect>
+<path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+<path d="M3 12h18"></path>
+<path d="M10 12v2h4v-2"></path>
+</svg>
+</span>
+        Jobs
+      </a>
+      <a href="candidates.html" class="nav-item">
+        <span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="9" cy="8" r="3"></circle>
+<path d="M3 20v-2a6 6 0 0 1 12 0v2"></path>
+<circle cx="17" cy="9" r="2.5"></circle>
+<path d="M16 15a5 5 0 0 1 5 5"></path>
+</svg>
+</span>
+        Candidates
+      </a>
+      <a href="applications.html" class="nav-item">
+        <span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="5" y="3" width="14" height="18" rx="2"></rect>
+<path d="M9 3v3h6V3"></path>
+<path d="M8 12l2 2 4-4"></path>
+</svg>
+</span>
+        Applications
+      </a>
+      <a href="shortlisted.html" class="nav-item">
+        <span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="8" r="3"></circle>
+<path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+<path d="M19 3l.6 1.2L21 4.4l-1 1 .2 1.4-1.2-.7-1.2.7.2-1.4-1-1 1.4-.2L19 3z"></path>
+</svg>
+</span>
+        Shortlisted
+      </a>
+      <a href="interviews.html" class="nav-item">
+        <span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="3" width="8" height="12" rx="4"></rect>
+<path d="M5 11a7 7 0 0 0 14 0"></path>
+<path d="M12 18v3"></path>
+<path d="M9 21h6"></path>
+</svg>
+</span>
+        Interviews
+      </a>
+      
+      <a href="analytics.html" class="nav-item">
+        <span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 19V5"></path>
+<path d="M4 19h17"></path>
+<path d="M7 15l4-4 3 2 5-6"></path>
+<path d="M16 7h3v3"></path>
+</svg>
+</span>
+        Analytics
+      </a>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Account</div>
+        <a href="subscription.html" class="nav-item">
+          <span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="5" width="18" height="14" rx="2"></rect>
+<path d="M3 10h18"></path>
+<path d="M7 15h4"></path>
+</svg>
+</span>
+          Subscription
+        </a>
+        <a href="company-profile.html" class="nav-item active">
+          <span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path>
+<path d="M2 21h20"></path>
+<path d="M8 7h2"></path>
+<path d="M8 11h2"></path>
+<path d="M8 15h2"></path>
+<path d="M16 9h2"></path>
+<path d="M16 13h2"></path>
+<path d="M16 17h2"></path>
+</svg>
+</span>
+          Company Profile
+        </a>
+        <a href="settings.html" class="nav-item">
+          <span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="3"></circle>
+<path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V20h-2.6v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.6-1H6v-2.6h.4A1.7 1.7 0 0 0 8 10a1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6V5H15v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.4V14h-.4a1.7 1.7 0 0 0-1.6 1z"></path>
+</svg>
+</span>
+          Settings
+        </a>
+        <a href="customer-support.html" class="nav-item">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path>
+              <path d="M12 17h.01"></path>
+            </svg>
+          </span>
+          Customer Support
+        </a>
+        <a href="index.html" class="nav-item" id="logoutLink">
+  <span class="nav-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 17l5-5-5-5"></path>
+      <path d="M15 12H3"></path>
+      <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+    </svg>
+  </span>
+  Logout
+</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <a href="dashboard.html" class="back-btn">
+            ← Back
+          </a>
+          <div class="page-title">Company Profile</div>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon">🔎</span>
+          <input
+            class="search-input"
+            type="text"
+            placeholder="Search settings, profile..."
+          />
+        </div>
+
+        <div class="nav-right">
+  <button class="icon-btn" id="notificationButton" title="Notifications">🔔</button>
+
+  <div class="profile-wrap">
+    <button class="avatar-btn" id="profileButton" title="Company profile">
+  <img id="profileCompanyLogo" alt="Company logo" hidden>
+  <span id="profileInitials">KH</span>
+</button>
+
+    <div class="profile-panel" id="profilePanel">
+      <div class="profile-header">
+        <div class="profile-avatar">
+  <img id="profilePanelCompanyLogo" alt="Company logo" hidden>
+  <span id="profilePanelInitials">VC</span>
+</div>
+        <div>
+          <strong>VentrixCarros</strong>
+          <span>Company Account</span>
+        </div>
+      </div>
+
+      <div class="profile-divider"></div>
+
+      <a href="company-profile.html" class="profile-item">
+        <span>🏢</span> Company Profile
+      </a>
+
+      <a href="settings.html" class="profile-item">
+        <span>⚙️</span> Settings
+      </a>
+
+      <a href="index.html" class="profile-item profile-logout">
+        <span>↪</span> Logout
+      </a>
+    </div>
+  </div>
+</div>
+      </div>
+    </header>
+
+    <div class="notification-panel" id="notificationPanel"><div class="notification-header"><strong>Notifications</strong></div><div class="notification-empty" style="display:block">No notifications available yet</div></div>
+
+    <!-- Page content -->
+    <main class="page-wrap">
+      <div class="container">
+        <!-- Page head -->
+        <div class="page-head reveal-up">
+          <div>
+            <h1 class="page-title-large">Company Profile</h1>
+            <p class="page-sub">
+              Manage your company information, branding, and team members.
+            </p>
+          </div>
+
+          <div class="actions-right">
+            <button class="btn btn-outline" id="previewProfileButton" type="button">👁️ Preview public profile</button>
+            <button class="btn btn-primary" id="saveCompanyButton" type="button">💾 Save changes</button>
+          </div>
+        </div>
+
+        <div class="section-grid">
+          <!-- Left: Company info + branding -->
+          <div>
+            <!-- Company info -->
+            <section class="panel reveal-up delay-1">
+              <div class="panel-head">
+                <div>
+                  <div class="panel-title">Company information</div>
+                  <div class="panel-sub">Basic details about your organization</div>
+                </div>
+              </div>
+
+              <form id="companyForm"><div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="companyName">Company name</label>
+                    <input
+                      class="form-input"
+                      type="text"
+                      id="companyName"
+                      
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="companyEmail">Company email</label>
+                    <input class="form-input" type="email" id="companyEmail" placeholder="company@example.com" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="website">Website</label>
+                    <input
+                      class="form-input"
+                      type="url"
+                      id="website"
+                      placeholder="https://yourcompany.com"
+                      
+                    />
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="companySize">Company size</label>
+                    <select class="form-select" id="companySize">
+                      <option>1–10 employees</option>
+                      <option>11–50 employees</option>
+                      <option>51–200 employees</option>
+                      <option>201–500 employees</option>
+                      <option>500+ employees</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="industry">Industry</label>
+                    <select class="form-select" id="industry">
+                      <option>Technology</option>
+                      <option>Software / SaaS</option>
+                      <option>Healthcare</option>
+                      <option>Finance</option>
+                      <option>E‑commerce</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="location">Headquarters location</label>
+                    <input
+                      class="form-input"
+                      type="text"
+                      id="location"
+                      placeholder="City, Country"
+                      
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="founded">Founded year</label>
+                    <input class="form-input" type="number" id="founded" placeholder="Not saved yet" disabled />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="description">Company description</label>
+                  <textarea
+                    class="form-textarea"
+                    id="description"
+                    placeholder="This field is not saved by the backend yet" disabled></textarea>
+                  <p class="panel-sub">Founded year and description cannot be saved yet.</p>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel reveal-up delay-2" style="margin-top: 18px;">
+  <div class="panel-head">
+    <div>
+      <div class="panel-title">Branding</div>
+      <div class="panel-sub">Logo and brand colors</div>
+    </div>
+    <button
+      class="btn btn-outline btn-sm"
+      id="resetBrandingButton"
+      type="button"
+    >
+      Reset to default
+    </button>
+  </div>
+
+  <div class="branding-row">
+    <div class="logo-preview" id="companyLogoPreview">V</div>
+    <div style="flex:1;">
+      <div style="font-weight:600; font-size:13px; color:var(--deep-navy); margin-bottom:6px;">
+        Company logo
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button
+          class="btn btn-outline btn-sm"
+          id="uploadLogoButton"
+          type="button"
+        >
+          Upload logo
+        </button>
+        <input
+          type="file"
+          id="companyLogoInput"
+          accept="image/png,image/jpeg,image/webp"
+          hidden
+        />
+        <button
+          class="btn btn-outline btn-sm"
+          id="removeLogoButton"
+          type="button"
+        >
+          Remove
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div style="font-weight:600; font-size:13px; color:var(--deep-navy); margin-bottom:6px;">
+      Brand colors
+    </div>
+
+    <div class="brand-colors">
+      <div class="color-swatch" id="primaryColorSwatch" style="background:#2c83f8;"></div>
+      <div class="color-swatch" id="secondaryColorSwatch" style="background:#274cdc;"></div>
+      <div class="color-swatch" id="accentColorSwatch" style="background:#1c19b8;"></div>
+      <div class="color-swatch" id="darkColorSwatch" style="background:#050a30;"></div>
+    </div>
+
+    <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button
+        class="btn btn-outline btn-sm"
+        id="editBrandColorsButton"
+        type="button"
+      >
+        Edit colors
+      </button>
+      <button
+        class="btn btn-outline btn-sm"
+        id="defaultThemeButton"
+        type="button"
+      >
+        Use default theme
+      </button>
+    </div>
+
+    <div
+      id="brandColorEditor"
+      hidden
+      style="margin-top:12px; padding:12px; border:1px solid var(--line); border-radius:14px;"
+    >
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <label class="form-label">
+          Primary
+          <input type="color" id="primaryColorInput" value="#2c83f8" />
+        </label>
+        <label class="form-label">
+          Secondary
+          <input type="color" id="secondaryColorInput" value="#274cdc" />
+        </label>
+        <label class="form-label">
+          Accent
+          <input type="color" id="accentColorInput" value="#1c19b8" />
+        </label>
+        <label class="form-label">
+          Dark
+          <input type="color" id="darkColorInput" value="#050a30" />
+        </label>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button
+          class="btn btn-primary btn-sm"
+          id="saveBrandColorsButton"
+          type="button"
+        >
+          Save colors
+        </button>
+        <button
+          class="btn btn-outline btn-sm"
+          id="cancelBrandColorsButton"
+          type="button"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-suggest">
+    <div class="ai-icon">ℹ️</div>
+    <div class="ai-text">
+      <strong>Profile fields</strong>
+      <span>Company name, email, website, size, industry, and location are saved to your account.</span>
+    </div>
+  </div>
+</section>
+          </div>
+
+          <!-- Right: Team members -->
+          <div>
+            <!-- Team -->
+            <div class="panel-head">
+  <div>
+    <div class="panel-title">Team members</div>
+    <div class="panel-sub">People with access to this account</div>
+  </div>
+
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <button
+      class="btn btn-outline btn-sm"
+      id="acceptInvitationButton"
+      type="button"
+      hidden
+    >
+      Accept invitation
+    </button>
+
+    <button
+      class="btn btn-primary btn-sm"
+      id="inviteMemberButton"
+      type="button"
+    >
+      ➕ Invite member
+    </button>
+  </div>
+</div>
+
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="teamTableBody">
+  <tr>
+    <td colspan="4" style="color:var(--muted);">Loading team members...</td>
+  </tr>
+</tbody>
+                </table>
+              </div>
+
+              <div class="panel-sub" style="margin-top:10px;">
+                Admins can manage billing, settings, and team members. Recruiters can
+                manage jobs, candidates, and interviews.
+              </div>
+            </section>
+
+            <!-- Security / access -->
+            <section class="panel reveal-up delay-3" style="margin-top: 18px;">
+              <div class="panel-head">
+                <div>
+                  <div class="panel-title">Security & access</div>
+                  <div class="panel-sub">Control how people access this account</div>
+                </div>
+              </div>
+
+              <div style="display:grid; gap:12px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                  <div>
+                    <div style="font-weight:600; font-size:13px; color:var(--deep-navy);">
+                      Two-factor authentication
+                    </div>
+                    <div style="font-size:12px; color:var(--muted);">
+                      Require 2FA for all admins
+                    </div>
+                  </div>
+                  <span class="panel-sub">Login uses email verification codes.</span>
+                </div>
+
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                  <div>
+                    <div style="font-weight:600; font-size:13px; color:var(--deep-navy);">
+                      Session timeout
+                    </div>
+                    <div style="font-size:12px; color:var(--muted);">
+                      Auto logout after inactivity
+                    </div>
+                  </div>
+                  <span class="panel-sub">Not configured</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE_URL = window.APP_CONFIG.API_BASE_URL;
+    const token = localStorage.getItem("ventrixcarrosToken");
+    const companyForm = document.getElementById("companyForm");
+    const saveButton = document.getElementById("saveCompanyButton");
+    let currentCompany = null;
+
+    function logout() {
+      localStorage.removeItem("ventrixcarrosToken");
+      localStorage.removeItem("ventrixcarrosUser");
+      window.location.href = "login.html";
+    }
+    function showError(message) { alert(message); }
+    function setCompanyField(id, value) { const field = document.getElementById(id); const text = value || ""; if (field.tagName === "SELECT" && text && ![...field.options].some((option) => option.value === text)) field.add(new Option(text, text)); field.value = text; }
+    async function readJSON(response) { return response.json().catch(() => ({})); }
+    const DEFAULT_BRAND_COLORS = {
+  primary: "#2c83f8",
+  secondary: "#274cdc",
+  accent: "#1c19b8",
+  dark: "#050a30",
+};
+
+function renderBranding(company) {
+  const colors = {
+    ...DEFAULT_BRAND_COLORS,
+    ...(company.brand_colors || {}),
+  };
+  function renderHeaderCompanyLogo(company) {
+  const logo = document.getElementById("profileCompanyLogo");
+  const initials = document.getElementById("profileInitials");
+
+  if (!logo || !initials) return;
+
+  if (company?.logo_data) {
+    logo.src = company.logo_data;
+    logo.hidden = false;
+    initials.hidden = true;
+  } else {
+    logo.removeAttribute("src");
+    logo.hidden = true;
+    initials.hidden = false;
+  }
+}
+
+  document.documentElement.style.setProperty("--electric-blue", colors.primary);
+  document.documentElement.style.setProperty("--royal-blue", colors.secondary);
+  document.documentElement.style.setProperty("--vivid-blue", colors.accent);
+  document.documentElement.style.setProperty("--deep-navy", colors.dark);
+
+  document.getElementById("primaryColorSwatch").style.backgroundColor = colors.primary;
+  document.getElementById("secondaryColorSwatch").style.backgroundColor = colors.secondary;
+  document.getElementById("accentColorSwatch").style.backgroundColor = colors.accent;
+  document.getElementById("darkColorSwatch").style.backgroundColor = colors.dark;
+
+  document.getElementById("primaryColorInput").value = colors.primary;
+  document.getElementById("secondaryColorInput").value = colors.secondary;
+  document.getElementById("accentColorInput").value = colors.accent;
+  document.getElementById("darkColorInput").value = colors.dark;
+
+  const preview = document.getElementById("companyLogoPreview");
+  preview.replaceChildren();
+
+  if (company.logo_data) {
+    const image = document.createElement("img");
+    image.src = company.logo_data;
+    image.alt = `${company.name || "Company"} logo`;
+    image.style.cssText = "width:100%;height:100%;object-fit:contain;border-radius:inherit;";
+    preview.appendChild(image);
+  } else {
+    preview.textContent = "V";
+  }
+}
+function renderHeaderCompanyLogo(company) {
+  const logo = document.getElementById("profileCompanyLogo");
+  const initials = document.getElementById("profileInitials");
+
+  if (!logo || !initials) return;
+
+  if (company && company.logo_data) {
+    logo.src = company.logo_data;
+    logo.hidden = false;
+    initials.hidden = true;
+  } else {
+    logo.removeAttribute("src");
+    logo.hidden = true;
+    initials.hidden = false;
+  }
+}
+
+async function saveBranding(logoData, brandColors, button) {
+  if (!currentCompany) {
+    showError("Load your company profile before changing branding.");
+    return;
+  }
+
+  const oldButtonText = button.textContent;
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/companies/mine`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        name: currentCompany.name,
+        email: currentCompany.email,
+        website: currentCompany.website || "",
+        location: currentCompany.location || "",
+        industry: currentCompany.industry || "",
+        company_size: currentCompany.company_size || "",
+        logo_data: logoData,
+        brand_colors: brandColors,
+      }),
+    });
+
+    const data = await readJSON(response);
+
+    if (response.status === 401) return logout();
+    if (!response.ok) {
+      throw new Error(data.message || "Could not save company branding.");
+    }
+
+    currentCompany = data.company;
+    renderHeaderCompanyLogo(currentCompany);
+    const logo = document.getElementById("profileCompanyLogo");
+const initials = document.getElementById("profileInitials");
+
+if (currentCompany.logo_data) {
+  logo.src = currentCompany.logo_data;
+  logo.hidden = false;
+  initials.hidden = true;
+}
+    renderBranding(currentCompany);
+    showError("Company branding saved.");
+  } catch (error) {
+    console.error("Saving company branding failed:", error);
+    showError(error.message || "Could not save company branding.");
+  } finally {
+    button.disabled = false;
+    button.textContent = oldButtonText;
+  }
+}
+
+document.getElementById("uploadLogoButton").addEventListener("click", () => {
+  document.getElementById("companyLogoInput").click();
+});
+
+document.getElementById("companyLogoInput").addEventListener("change", (event) => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+
+  const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
+
+  if (!allowedTypes.includes(file.type)) {
+    showError("Choose a PNG, JPG, or WebP logo image.");
+    event.target.value = "";
+    return;
+  }
+
+  if (file.size > 250 * 1024) {
+    showError("Choose a logo image smaller than 250 KB.");
+    event.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    saveBranding(
+      String(reader.result),
+      currentCompany.brand_colors || DEFAULT_BRAND_COLORS,
+      document.getElementById("uploadLogoButton")
+    );
+    event.target.value = "";
+  };
+
+  reader.onerror = () => showError("Could not read that image file.");
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("removeLogoButton").addEventListener("click", () => {
+  if (!currentCompany) return showError("Load your company profile first.");
+
+  saveBranding(
+    null,
+    currentCompany.brand_colors || DEFAULT_BRAND_COLORS,
+    document.getElementById("removeLogoButton")
+  );
+});
+
+document.getElementById("editBrandColorsButton").addEventListener("click", () => {
+  document.getElementById("brandColorEditor").hidden = false;
+});
+
+document.getElementById("cancelBrandColorsButton").addEventListener("click", () => {
+  document.getElementById("brandColorEditor").hidden = true;
+  if (currentCompany) renderBranding(currentCompany);
+});
+
+document.getElementById("saveBrandColorsButton").addEventListener("click", () => {
+  if (!currentCompany) return showError("Load your company profile first.");
+
+  const colors = {
+    primary: document.getElementById("primaryColorInput").value,
+    secondary: document.getElementById("secondaryColorInput").value,
+    accent: document.getElementById("accentColorInput").value,
+    dark: document.getElementById("darkColorInput").value,
+  };
+
+  saveBranding(
+    currentCompany.logo_data || null,
+    colors,
+    document.getElementById("saveBrandColorsButton")
+  ).then(() => {
+    document.getElementById("brandColorEditor").hidden = true;
+  });
+});
+
+document.getElementById("defaultThemeButton").addEventListener("click", () => {
+  if (!currentCompany) return showError("Load your company profile first.");
+
+  saveBranding(
+    currentCompany.logo_data || null,
+    { ...DEFAULT_BRAND_COLORS },
+    document.getElementById("defaultThemeButton")
+  );
+});
+
+document.getElementById("resetBrandingButton").addEventListener("click", () => {
+  if (!currentCompany) return showError("Load your company profile first.");
+
+  saveBranding(
+    null,
+    { ...DEFAULT_BRAND_COLORS },
+    document.getElementById("resetBrandingButton")
+  );
+});
+    function escapeTeamText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;",
+  })[character]);
+}
+
+async function loadTeam(hasCompany) {
+  const tableBody = document.getElementById("teamTableBody");
+
+  if (!hasCompany) {
+    tableBody.innerHTML = `
+      <tr>
+        <td colspan="4" style="color:var(--muted);">
+          Accept a company invitation to see its team members.
+        </td>
+      </tr>`;
+    return;
+  }
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/companies/team`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const data = await readJSON(response);
+
+    if (response.status === 401) return logout();
+    if (!response.ok) {
+      throw new Error(data.message || "Could not load team members.");
+    }
+
+    const members = Array.isArray(data.members) ? data.members : [];
+
+    if (members.length === 0) {
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="4" style="color:var(--muted);">No team members found.</td>
+        </tr>`;
+      return;
+    }
+
+    tableBody.innerHTML = members.map((member) => {
+      const initials = String(member.name || member.email || "?")
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((part) => part[0] || "")
+        .join("")
+        .toUpperCase();
+
+      return `
+        <tr>
+          <td>
+            <div class="member-name">
+              <span class="member-avatar">${escapeTeamText(initials)}</span>
+              <span>
+                <strong>${escapeTeamText(member.name)}</strong><br>
+                <span class="panel-sub">${escapeTeamText(member.email)}</span>
+              </span>
+            </div>
+          </td>
+          <td>${escapeTeamText(member.role)}</td>
+          <td><span class="status-pill status-active">Active</span></td>
+          <td></td>
+        </tr>`;
+    }).join("");
+  } catch (error) {
+    console.error("Loading company team failed:", error);
+    tableBody.innerHTML = `
+      <tr>
+        <td colspan="4" style="color:#dc2626;">
+          ${escapeTeamText(error.message || "Could not load team members.")}
+        </td>
+      </tr>`;
+  }
+}
+
+async function inviteMember() {
+  const email = window.prompt("Enter the email of an existing recruiter account:");
+  if (!email) return;
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/companies/invite`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ email: email.trim() }),
+    });
+    const data = await readJSON(response);
+
+    if (response.status === 401) return logout();
+    if (!response.ok) {
+      throw new Error(data.message || "Could not send the invitation.");
+    }
+
+    alert(data.message || "Invitation sent.");
+  } catch (error) {
+    showError(error.message || "Could not send the invitation.");
+  }
+}
+
+async function acceptInvitation() {
+  const code = window.prompt("Enter the 6-digit invitation code from your email:");
+  if (!code) return;
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/companies/invite/accept`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ code: code.trim() }),
+    });
+    const data = await readJSON(response);
+
+    if (response.status === 401) return logout();
+    if (!response.ok) {
+      throw new Error(data.message || "Could not accept the invitation.");
+    }
+
+    alert(data.message || "Invitation accepted.");
+    await initializeCompanyProfile();
+  } catch (error) {
+    showError(error.message || "Could not accept the invitation.");
+  }
+}
+async function loadCompany() {
+  if (!token) {
+    window.location.href = "login.html";
+    return false;
+  }
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/companies/mine`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const data = await readJSON(response);
+
+    if (response.status === 401) {
+      logout();
+      return false;
+    }
+
+    if (
+      response.status === 404 &&
+      data.message === "Your account is not linked to a company."
+    ) {
+      currentCompany = null;
+      return false;
+    }
+
+    if (!response.ok) {
+      throw new Error(data.message || "Could not load company details.");
+    }
+
+    currentCompany = data.company;
+    renderHeaderCompanyLogo(currentCompany);
+
+    if (!currentCompany) return false;
+
+    setCompanyField("companyName", currentCompany.name);
+    setCompanyField("companyEmail", currentCompany.email);
+    setCompanyField("website", currentCompany.website);
+    setCompanyField("companySize", currentCompany.company_size);
+    setCompanyField("industry", currentCompany.industry);
+    setCompanyField("location", currentCompany.location);
+    renderBranding(currentCompany);
+
+    const companyName = document.querySelector(".profile-header strong");
+    if (companyName) companyName.textContent = currentCompany.name;
+
+    return true;
+  } catch (error) {
+    console.error("Loading company profile failed:", error);
+    showError(error.message || "Could not load company profile.");
+    return false;
+  }
+}
+
+    saveButton.addEventListener("click", async () => {
+      if (!companyForm.reportValidity()) return;
+      const payload = {
+        name: document.getElementById("companyName").value.trim(),
+        email: document.getElementById("companyEmail").value.trim(),
+        website: document.getElementById("website").value.trim(),
+        company_size: document.getElementById("companySize").value,
+        industry: document.getElementById("industry").value,
+        location: document.getElementById("location").value.trim()
+      };
+      saveButton.disabled = true;
+      saveButton.textContent = "Saving...";
+      try {
+        const response = await fetch(`${API_BASE_URL}/companies/mine`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          body: JSON.stringify(payload)
+        });
+        const data = await readJSON(response);
+        if (response.status === 401) return logout();
+        if (!response.ok) throw new Error(data.message || "Could not save company details.");
+        currentCompany = data.company;
+        const companyName = document.querySelector(".profile-header strong");
+        if (companyName) companyName.textContent = currentCompany.name;
+        if (sessionStorage.getItem("ventrixcarrosOnboardingStep") === "profile") {
+          sessionStorage.setItem("ventrixcarrosOnboardingStep", "subscription");
+          alert("Company profile saved. Next, choose a subscription plan.");
+          window.location.href = "subscription.html#availablePlans";
+          return;
+        }
+        alert(data.message || "Company details saved.");
+      } catch (error) {
+        console.error("Saving company profile failed:", error);
+        showError(error.message || "Could not save company details.");
+      } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "💾 Save changes";
+      }
+    });
+    function openCompanyProfilePreview() {
+      if (!currentCompany) {
+        showError("Save or load your company profile before previewing it.");
+        return;
+      }
+
+      document.getElementById("companyProfilePreview")?.remove();
+      const company = currentCompany;
+      const overlay = document.createElement("div");
+      overlay.id = "companyProfilePreview";
+      overlay.setAttribute("role", "presentation");
+      overlay.style.cssText = "position:fixed;inset:0;z-index:3000;background:rgba(10,20,50,.55);display:grid;place-items:center;padding:20px;";
+
+      const dialog = document.createElement("section");
+      dialog.setAttribute("role", "dialog");
+      dialog.setAttribute("aria-modal", "true");
+      dialog.setAttribute("aria-label", "Public company profile preview");
+      dialog.style.cssText = "width:min(760px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:20px;padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.25);color:#10183f;";
+      const savedBrandColor = company.brand_colors?.primary;
+      if (/^#[0-9a-f]{6}$/i.test(savedBrandColor || "")) dialog.style.borderTop = "5px solid " + savedBrandColor;
+
+      const close = document.createElement("button");
+      close.type = "button";
+      close.textContent = "Close preview";
+      close.style.cssText = "float:right;border:1px solid #dbe2f0;background:#fff;border-radius:999px;padding:9px 15px;cursor:pointer;";
+      close.addEventListener("click", () => overlay.remove());
+
+      const brand = document.createElement("div");
+      brand.style.cssText = "display:flex;align-items:center;gap:16px;margin:20px 0 24px;";
+      const logoData = company.logo_data || "";
+      if (/^data:image\/(?:png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(logoData)) {
+        const logo = document.createElement("img");
+        logo.src = logoData;
+        logo.alt = (company.name || "Company") + " logo";
+        logo.style.cssText = "width:72px;height:72px;object-fit:contain;border-radius:16px;";
+        brand.appendChild(logo);
+      } else {
+        const fallback = document.createElement("div");
+        fallback.textContent = (company.name || "V").slice(0, 1).toUpperCase();
+        fallback.style.cssText = "width:72px;height:72px;display:grid;place-items:center;border-radius:16px;background:#edf3ff;color:#2c83f8;font-size:28px;font-weight:800;";
+        brand.appendChild(fallback);
+      }
+
+      const title = document.createElement("h2");
+      title.textContent = company.name || "Company profile";
+      title.style.cssText = "margin:0;font-size:28px;";
+      brand.appendChild(title);
+      const intro = document.createElement("p");
+      intro.textContent = company.industry || "Company";
+      intro.style.cssText = "margin:6px 0;color:#64748b;";
+
+      const details = document.createElement("div");
+      details.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:24px 0;";
+      for (const [label, value] of [["Location", company.location], ["Industry", company.industry], ["Company size", company.company_size]]) {
+        const item = document.createElement("div");
+        item.style.cssText = "padding:15px;background:#f6f8fd;border-radius:12px;";
+        const caption = document.createElement("small");
+        caption.textContent = label;
+        caption.style.cssText = "display:block;color:#64748b;margin-bottom:5px;";
+        const text = document.createElement("strong");
+        text.textContent = value || "Not provided";
+        item.append(caption, text);
+        details.appendChild(item);
+      }
+
+      const website = document.createElement("a");
+      website.textContent = "Visit company website";
+      website.target = "_blank";
+      website.rel = "noopener noreferrer";
+      try {
+        const parsed = new URL(company.website);
+        if (["http:", "https:"].includes(parsed.protocol)) website.href = parsed.href;
+      } catch {}
+      if (!website.href) website.hidden = true;
+
+      const note = document.createElement("p");
+      note.textContent = "Preview only. This shows the company details saved to your account.";
+      note.style.cssText = "margin-top:24px;color:#64748b;font-size:13px;";
+
+      dialog.append(close, brand, intro, details, website, note);
+      overlay.appendChild(dialog);
+      overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) overlay.remove();
+      });
+      document.addEventListener("keydown", function closeOnEscape(event) {
+        if (event.key === "Escape") {
+          overlay.remove();
+          document.removeEventListener("keydown", closeOnEscape);
+        }
+      }, { once: true });
+      document.body.appendChild(overlay);
+      close.focus();
+    }
+
+    document.getElementById("previewProfileButton").addEventListener("click", openCompanyProfilePreview);
+    document.querySelectorAll(".profile-logout, .nav-item[href='index.html']").forEach((link) => link.addEventListener("click", (event) => { event.preventDefault(); logout(); }));
+    document
+  .getElementById("inviteMemberButton")
+  .addEventListener("click", inviteMember);
+
+document
+  .getElementById("acceptInvitationButton")
+  .addEventListener("click", acceptInvitation);
+
+async function initializeCompanyProfile() {
+  const hasCompany = await loadCompany();
+
+  document.getElementById("inviteMemberButton").hidden = !hasCompany;
+  document.getElementById("acceptInvitationButton").hidden = hasCompany;
+
+  await loadTeam(hasCompany);
+}
+    initializeCompanyProfile();
+  </script>
+  <script src="notification.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>
