@@ -1,7 +1,7 @@
 # Ventrix Hire: MySQL + API + web app.
 # 1. Copy .env.docker.example to .env and fill in the values.
 # 2. docker compose up --build
-# Web app: http://localhost:8080   API: http://localhost:5000/api/health
+# Web app: http://localhost:8080   API: http://localhost:5001/api/health
 
 services:
   db:
@@ -40,13 +40,13 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "5000:5000"
+      - "5001:5000"
 
   frontend:
     build:
       context: ./frontend
       args:
-        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:5000/api}
+        VITE_API_BASE_URL: http://localhost:5001/api
     restart: unless-stopped
     depends_on:
       - backend
