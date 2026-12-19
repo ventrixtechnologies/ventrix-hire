@@ -16,7 +16,7 @@ function ApplicationContent() {
   const logOut = useCallback(() => {
     localStorage.removeItem("ventrixcarrosToken");
     localStorage.removeItem("ventrixcarrosUser");
-    window.location.href = "login.html";
+    window.location.href = "/login";
   }, []);
 
   // Format date

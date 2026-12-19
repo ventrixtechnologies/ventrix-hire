@@ -249,7 +249,7 @@ function JobsContent() {
               Refresh
             </button>
 
-            <a href="job-posting.html" className="btn btn-primary">
+            <a href="/job-posting" className="btn btn-primary">
               <span>＋</span>
               Post New Job
             </a>
@@ -424,7 +424,7 @@ function JobsContent() {
                   Clear Filters
                 </button>
               ) : (
-                <a href="job-posting.html" className="btn btn-primary">
+                <a href="/job-posting" className="btn btn-primary">
                   + Post Your First Job
                 </a>
               )}
@@ -484,7 +484,7 @@ function JobsContent() {
             </p>
 
             <a
-              href="ai-recruitment.html#job-description-generator"
+              href="/ai-recruitment#job-description-generator"
               className="btn btn-ai"
             >
               Explore AI Recruitment

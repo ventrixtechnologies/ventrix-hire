@@ -483,7 +483,7 @@ export default function useAiRecruitment() {
     async function loadCompanyJobs() {
       const token = getToken();
       if (!token) {
-        window.location.href = "login.html";
+        window.location.href = "/login";
         return;
       }
 
@@ -610,7 +610,7 @@ export default function useAiRecruitment() {
         );
         screeningProgress.hidden = true;
         window.location.href =
-          "candidates.html?jobId=" + encodeURIComponent(jobId);
+          "/candidates?jobId=" + encodeURIComponent(jobId);
       } catch (error) {
         setScreeningStatus(
           error.message || "Screening failed. Please try again.",
@@ -770,7 +770,7 @@ export default function useAiRecruitment() {
           "ventrixcarros.generatedJobDraft",
           JSON.stringify(draft),
         );
-        window.location.href = "job-posting.html";
+        window.location.href = "/job-posting";
       } catch (error) {
         console.error("Could not transfer the generated job details:", error);
         jdStatus.textContent =

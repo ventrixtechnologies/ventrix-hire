@@ -18,7 +18,7 @@ function ShortlistedContent() {
   const logOut = useCallback(() => {
     localStorage.removeItem("ventrixcarrosToken");
     localStorage.removeItem("ventrixcarrosUser");
-    window.location.href = "login.html";
+    window.location.href = "/login";
   }, []);
 
   // Candidate details
@@ -289,7 +289,7 @@ function ShortlistedContent() {
 
   // Navigate to interviews
   const goToInterviews = () => {
-    window.location.href = "interviews.html";
+    window.location.href = "/interviews";
   };
 
   // CSV cell formatting

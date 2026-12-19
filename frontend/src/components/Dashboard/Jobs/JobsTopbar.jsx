@@ -6,7 +6,7 @@ function JobsTopbar() {
       <header className="topbar">
         <div className="container topbar-inner">
           <div className="topbar-left">
-            <a href="dashboard.html" className="back-btn">
+            <a href="/dashboard" className="back-btn">
               ← Back
             </a>
             <div className="page-title">Jobs</div>
@@ -37,15 +37,15 @@ function JobsTopbar() {
 
                 <div className="profile-divider"></div>
 
-                <a href="company-profile.html" className="profile-item">
+                <a href="/company-profile" className="profile-item">
                   <span>🏢</span> Company Profile
                 </a>
 
-                <a href="settings.html" className="profile-item">
+                <a href="/settings" className="profile-item">
                   <span>⚙️</span> Settings
                 </a>
 
-                <a href="index.html" className="profile-item profile-logout">
+                <a href="/" className="profile-item profile-logout">
                   <span>↪</span> Logout
                 </a>
               </div>

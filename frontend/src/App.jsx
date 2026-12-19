@@ -7,6 +7,7 @@ import Dashboard from "./Pages/Dashboard";
 import AiRecruitmentDB from "./Pages/AiRecruitmentDB";
 import CandidatesDB from "./Pages/CandidatesDB";
 import JobsDB from "./Pages/JobsDB";
+import JobPostingDB from "./Pages/JobPostingDB";
 import ApplicationDB from "./Pages/ApplicationDB";
 import ShortlistedDB from "./Pages/ShortlistedDB";
 import InterviewDB from "./Pages/InterviewDB";
@@ -29,6 +30,7 @@ function App() {
           <Route path="/ai-recruitment" element={<AiRecruitmentDB />} />
           <Route path="/airecruitment" element={<AiRecruitmentDB />} />
           <Route path="/jobs" element={<JobsDB />} />
+          <Route path="/job-posting" element={<JobPostingDB />} />
           <Route path="/candidates" element={<CandidatesDB />} />
           <Route path="/applications" element={<ApplicationDB />} />
           <Route path="/shortlisted" element={<ShortlistedDB />} />

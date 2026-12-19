@@ -33,7 +33,7 @@ export function useJobs() {
   const logOut = useCallback(() => {
     localStorage.removeItem("ventrixcarrosToken");
     localStorage.removeItem("ventrixcarrosUser");
-    window.location.href = "login.html";
+    window.location.href = "/login";
   }, []);
 
   const loadJobs = useCallback(async () => {

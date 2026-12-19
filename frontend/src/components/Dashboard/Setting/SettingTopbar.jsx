@@ -4,7 +4,7 @@ function SettingTopbar() {
       <header className="topbar">
         <div className="container topbar-inner">
           <div className="topbar-left">
-            <a href="dashboard.html" className="back-btn">
+            <a href="/dashboard" className="back-btn">
               ← Back
             </a>
             <div className="page-title">Settings</div>
@@ -46,14 +46,14 @@ function SettingTopbar() {
 
                 <div className="profile-divider"></div>
 
-                <a href="company-profile.html" className="profile-item">
+                <a href="/company-profile" className="profile-item">
                   <span>🏢</span>Company Profile
                 </a>
-                <a href="settings.html" className="profile-item">
+                <a href="/settings" className="profile-item">
                   <span>⚙️</span>Settings
                 </a>
                 <a
-                  href="login.html"
+                  href="/login"
                   className="profile-item profile-logout"
                   id="profileLogout"
                 >
