@@ -3,6 +3,7 @@ const Candidate = require("../models/Candidate");
 const Job = require("../models/Job");
 const User = require("../models/User");
 const Company = require("../models/Company");
+const ApplicationResume = require("../models/ApplicationResume");
 const resumeService = require("./resumeService");
 const applicationWorkflowService = require("./applicationWorkflowService");
 
@@ -101,6 +102,8 @@ async function applyToJob(userId, jobId, options = {}) {
 
   if (!options.resumeFile) return application;
 
+  await saveApplicationResume(application.id, options.resumeFile);
+
   try {
     const resumeProcessing = await resumeService.processResumeFile(
       options.resumeFile,
@@ -134,6 +137,93 @@ async function applyToJob(userId, jobId, options = {}) {
 
   return application;
 }
+// Keep the uploaded file so the recruiter can download it later.
+// A storage failure is logged but does not undo the application.
+async function saveApplicationResume(applicationId, file) {
+  try {
+    const { sha256 } = resumeService.validateResumeFile(file);
+    const safeName =
+      String(file.originalname || "resume")
+        .replace(/[\\/\r\n"]/g, "_")
+        .slice(0, 255) || "resume";
+
+    await ApplicationResume.create({
+      application_id: applicationId,
+      file_name: safeName,
+      mime_type: String(file.mimetype || "application/octet-stream").slice(0, 120),
+      size_bytes: file.size || file.buffer.length,
+      sha256: sha256 || null,
+      data: file.buffer,
+    });
+  } catch (error) {
+    console.error(
+      `Could not store the resume for application ${applicationId}:`,
+      error.message
+    );
+  }
+}
+
+async function attachResumeInfo(applications) {
+  const ids = applications.map((application) => application.id);
+  if (!ids.length) return applications;
+
+  const files = await ApplicationResume.findAll({
+    where: { application_id: ids },
+    attributes: ["application_id", "file_name", "mime_type", "size_bytes", "createdAt"],
+  });
+  const byApplication = new Map(files.map((file) => [file.application_id, file]));
+
+  applications.forEach((application) => {
+    const file = byApplication.get(application.id);
+    application.setDataValue(
+      "resume_file",
+      file
+        ? {
+            fileName: file.file_name,
+            mimeType: file.mime_type,
+            sizeBytes: file.size_bytes,
+            uploadedAt: file.createdAt,
+          }
+        : null
+    );
+  });
+
+  return applications;
+}
+
+async function getApplicationResume(userId, applicationId) {
+  const user = await User.findByPk(userId);
+
+  if (!user || !user.company_id) {
+    const error = new Error("Recruiter account must be linked to a company.");
+    error.status = 403;
+    throw error;
+  }
+
+  const application = await Application.findOne({
+    where: { id: applicationId, company_id: user.company_id },
+    attributes: ["id"],
+  });
+
+  if (!application) {
+    const error = new Error("Application not found.");
+    error.status = 404;
+    throw error;
+  }
+
+  const file = await ApplicationResume.findOne({
+    where: { application_id: application.id },
+  });
+
+  if (!file) {
+    const error = new Error("No resume was attached to this application.");
+    error.status = 404;
+    throw error;
+  }
+
+  return file;
+}
+
 async function listCompanyApplications(userId) {
   const user = await User.findByPk(userId);
 
@@ -143,7 +233,7 @@ async function listCompanyApplications(userId) {
     throw error;
   }
 
-  return Application.findAll({
+  const applications = await Application.findAll({
     where: { company_id: user.company_id },
     include: [
       {
@@ -170,6 +260,8 @@ async function listCompanyApplications(userId) {
     ],
     order: [["created_at", "DESC"]],
   });
+
+  return attachResumeInfo(applications);
 }
 async function updateApplicationStatus(userId, applicationId, status, notes) {
   const [result] = await applicationWorkflowService.updateApplicationDecisions(
@@ -211,4 +303,5 @@ module.exports = {
   listCompanyApplications,
   updateApplicationStatus,
   listMyApplications,
+  getApplicationResume,
 };

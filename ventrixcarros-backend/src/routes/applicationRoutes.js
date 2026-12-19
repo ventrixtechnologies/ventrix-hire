@@ -168,6 +168,13 @@ router.patch(
   applicationController.updateApplicationStatus
 );
 router.get(
+  "/:applicationId/resume",
+  authenticateToken,
+  allowRoles("recruiter"),
+  requireActiveSubscription,
+  applicationController.downloadApplicationResume
+);
+router.get(
   "/mine",
   authenticateToken,
   allowRoles("candidate"),
