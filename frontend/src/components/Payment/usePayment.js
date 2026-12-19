@@ -191,6 +191,35 @@ function submitToPayu(action, params) {
   form.submit();
 }
 
+// Razorpay Standard Checkout script, loaded only when it is needed
+const RAZORPAY_SCRIPT_URL = "https://checkout.razorpay.com/v1/checkout.js";
+let razorpayScriptPromise = null;
+
+function loadRazorpayScript() {
+  if (window.Razorpay) return Promise.resolve(true);
+
+  if (!razorpayScriptPromise) {
+    razorpayScriptPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = RAZORPAY_SCRIPT_URL;
+      script.async = true;
+      script.onload = () => resolve(true);
+      script.onerror = () => {
+        razorpayScriptPromise = null;
+        script.remove();
+        reject(
+          new Error(
+            "Could not load Razorpay checkout. Check your connection and try again.",
+          ),
+        );
+      };
+      document.body.appendChild(script);
+    });
+  }
+
+  return razorpayScriptPromise;
+}
+
 /* ==========================================
    THE HOOK
 ========================================== */
@@ -205,6 +234,8 @@ export default function usePayment() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [processingText, setProcessingText] = useState("");
   const [pendingTxn, setPendingTxn] = useState(null); // PayU still confirming this transaction
+  const [provider, setProvider] = useState(null); // "razorpay" or "payu", from the backend
+  const [paymentMethod, setPaymentMethod] = useState("upi");
 
   const isProcessingRef = useRef(false);
   const pendingTxnRef = useRef(null);
@@ -337,7 +368,124 @@ export default function usePayment() {
     submitToPayu(payu.action, payu.params);
   };
 
+  const startRazorpayCheckout = async (token, isOnboarding, values) => {
+    if (!plan) {
+      throw new Error(
+        "The subscription plan has not loaded. Refresh this page and try again.",
+      );
+    }
+
+    if (!isOnboarding) {
+      await ensureCompany(token, values);
+    }
+
+    const [order] = await Promise.all([
+      apiRequest("/payments/razorpay/create-order", {
+        method: "POST",
+        headers: authHeaders(token, { "Content-Type": "application/json" }),
+        body: JSON.stringify({ planId: Number(plan.id) }),
+      }),
+      loadRazorpayScript(),
+    ]);
+
+    if (!order || !order.order_id || !order.key_id) {
+      throw new Error(
+        "The backend did not return the required Razorpay order details.",
+      );
+    }
+
+    const verifyPayment = async (response) => {
+      setBusy(true, "Confirming your payment...");
+
+      try {
+        const data = await apiRequest("/payments/razorpay/verify", {
+          method: "POST",
+          headers: authHeaders(token, { "Content-Type": "application/json" }),
+          body: JSON.stringify({
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature,
+          }),
+        });
+        finishSuccess(data.message);
+      } catch (error) {
+        showStatus(
+          (error.message || "We could not confirm your payment.") +
+            " If money was taken from your account, do not pay again. Contact support with payment ID " +
+            response.razorpay_payment_id +
+            ".",
+          "error",
+        );
+        setBusy(false);
+      }
+    };
+
+    // Shown again if the customer closes the window after a failed attempt
+    let lastFailure = "";
+
+    const checkout = new window.Razorpay({
+      key: order.key_id,
+      amount: order.amount,
+      currency: order.currency,
+      order_id: order.order_id,
+      name: "VentrixCarros",
+      description: (order.plan_name || plan.name) + " subscription",
+      prefill: {
+        name: values.contactName,
+        email: values.email,
+        contact: values.phone,
+        method: paymentMethod,
+      },
+      notes: {
+        company: values.companyName,
+      },
+      theme: { color: "#4f46e5" },
+      handler: verifyPayment,
+      modal: {
+        // The customer closed the payment window without paying
+        ondismiss: () => {
+          if (lastFailure) {
+            showStatus(lastFailure + " You can try again or use another method.", "error");
+          } else {
+            showStatus("Payment cancelled. You can try again when ready.", "info");
+          }
+          setBusy(false);
+        },
+      },
+    });
+
+    // Razorpay keeps its window open after a failure so the customer can retry
+    checkout.on("payment.failed", (response) => {
+      lastFailure =
+        (response && response.error && response.error.description) ||
+        "The payment failed.";
+      showStatus(lastFailure + " You can try again or use another method.", "error");
+    });
+
+    setBusy(true, "Waiting for payment...");
+    checkout.open();
+  };
+
   /* ---------- effects ---------- */
+
+  // Ask the backend which checkout to use
+  useEffect(() => {
+    let cancelled = false;
+
+    apiRequest("/payments/config")
+      .then((data) => {
+        if (!cancelled) {
+          setProvider(data.provider === "razorpay" ? "razorpay" : "payu");
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setProvider("payu");
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Load the plan
   useEffect(() => {
@@ -483,7 +631,11 @@ export default function usePayment() {
     setBusy(true, "Preparing secure checkout...");
 
     try {
-      await startPayuCheckout(token, authorization.onboarding, values);
+      if (provider === "razorpay") {
+        await startRazorpayCheckout(token, authorization.onboarding, values);
+      } else {
+        await startPayuCheckout(token, authorization.onboarding, values);
+      }
     } catch (error) {
       showStatus(
         error.message || "Could not start payment. Please try again.",
@@ -522,7 +674,7 @@ export default function usePayment() {
   if (isProcessing) buttonLabel = processingText;
   else if (pendingTxn) buttonLabel = "Check payment status";
   else if (planError) buttonLabel = "Plan unavailable";
-  else if (!plan) buttonLabel = "Loading plan...";
+  else if (!plan || !provider) buttonLabel = "Loading plan...";
   else
     buttonLabel = hasToken
       ? "Pay " + price + " securely"
@@ -532,9 +684,12 @@ export default function usePayment() {
     form,
     handleChange,
     handleSubmit,
+    paymentMethod,
+    setPaymentMethod,
+    provider,
     summary,
     status,
     buttonLabel,
-    isButtonDisabled: isProcessing || (!plan && !pendingTxn),
+    isButtonDisabled: isProcessing || ((!plan || !provider) && !pendingTxn),
   };
 }

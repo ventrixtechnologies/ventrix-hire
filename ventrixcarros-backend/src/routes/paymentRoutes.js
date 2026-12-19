@@ -17,13 +17,17 @@ router.post(
   payuController.handleCallback,
 );
 
-// Unchanged
-router.get("/history", authMiddleware, paymentController.getBillingHistory);
+// Tells the payment page which checkout to show (no secrets)
+router.get("/config", paymentController.getConfig);
 
-/* Old Razorpay routes, removed:
-router.post("/create-order", authMiddleware, paymentController.createOrder);
-router.post("/verify", authMiddleware, paymentController.verifyPayment);
+// Razorpay Standard Checkout
+router.post("/razorpay/create-order", authMiddleware, paymentController.createRazorpayOrder);
+router.post("/razorpay/verify", authMiddleware, paymentController.verifyRazorpayPayment);
+
+// Razorpay calls this server to server. It is checked with RAZORPAY_WEBHOOK_SECRET,
+// and app.js keeps the raw body for any path that starts with /api/payments/webhook.
 router.post("/webhook", paymentController.handleRazorpayWebhook);
-*/
+
+router.get("/history", authMiddleware, paymentController.getBillingHistory);
 
 module.exports = router;

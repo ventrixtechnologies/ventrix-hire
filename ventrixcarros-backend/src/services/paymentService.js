@@ -44,11 +44,14 @@ async function createSubscriptionOrder(userId, planId) {
     Number(plan.price) * 100
   );
 
+  // Razorpay's minimum order amount is 100 paise (Rs 1)
   if (
     !Number.isSafeInteger(amountInPaise) ||
-    amountInPaise <= 0
+    amountInPaise < 100
   ) {
-    throw new Error("The plan price is invalid.");
+    const error = new Error("The plan price is invalid.");
+    error.status = 400;
+    throw error;
   }
 
   if (!razorpay) {
