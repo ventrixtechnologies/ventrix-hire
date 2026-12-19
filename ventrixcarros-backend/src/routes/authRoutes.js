@@ -75,6 +75,8 @@ router.post(
 
 router.get("/google", authController.beginGoogleAuth);
 router.get("/google/callback", authController.completeGoogleAuth);
+router.get("/linkedin", authController.beginLinkedInAuth);
+router.get("/linkedin/callback", authController.completeLinkedInAuth);
 
 router.post(
   "/register/resend-otp",

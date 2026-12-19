@@ -1,6 +1,7 @@
 const authService = require("../services/authService");
 const accountExportService = require("../services/accountExportService");
 const googleOAuthService = require("../services/googleOAuthService");
+const linkedinOAuthService = require("../services/linkedinOAuthService");
 
 function getFrontendPage(page, fragmentParams) {
   const frontendUrl = process.env.FRONTEND_URL;
@@ -22,7 +23,41 @@ function getFrontendPage(page, fragmentParams) {
   return destination.toString();
 }
 
-function redirectGoogleError(res, page, message) {
+// The React app uses routes such as /login; the older HTML app uses login.html.
+function usesHtmlPages() {
+  const app = String(process.env.FRONTEND_APP || "").toLowerCase();
+  if (app) return app === "html";
+  return Boolean(process.env.FRONTEND_PAGE_PATH);
+}
+
+function pageFor(name) {
+  return usesHtmlPages() ? `${name}.html` : name;
+}
+
+function destinationFor(name) {
+  return usesHtmlPages() ? `${name}.html` : `/${name}`;
+}
+
+// Google and LinkedIn share one flow; only the provider service differs.
+const OAUTH_PROVIDERS = {
+  google: {
+    label: "Google",
+    cookie: "ventrix_google_oauth_state",
+    callbackPath: "/api/auth/google/callback",
+    service: googleOAuthService,
+    verify: (code) => googleOAuthService.verifyGoogleCode(code),
+  },
+  linkedin: {
+    label: "LinkedIn",
+    cookie: "ventrix_linkedin_oauth_state",
+    callbackPath: "/api/auth/linkedin/callback",
+    service: linkedinOAuthService,
+    verify: (code) => linkedinOAuthService.verifyLinkedInCode(code),
+  },
+};
+
+// The fragment keys keep the google_ prefix because the frontends already read them.
+function redirectOAuthError(res, page, message) {
   try {
     res.redirect(getFrontendPage(page, { google_error: message }));
   } catch (error) {
@@ -43,93 +78,107 @@ function readCookie(req, name) {
   return cookie ? decodeURIComponent(cookie.slice(name.length + 1)) : "";
 }
 
-function setOAuthStateCookie(res, req, state) {
+function setOAuthStateCookie(res, req, provider, state) {
   const secure = req.secure || req.headers["x-forwarded-proto"] === "https";
   res.setHeader(
     "Set-Cookie",
-    `ventrix_google_oauth_state=${encodeURIComponent(state)}; Path=/api/auth/google/callback; HttpOnly; SameSite=Lax; Max-Age=600${secure ? "; Secure" : ""}`
+    `${provider.cookie}=${encodeURIComponent(state)}; Path=${provider.callbackPath}; HttpOnly; SameSite=Lax; Max-Age=600${secure ? "; Secure" : ""}`
   );
 }
 
-function clearOAuthStateCookie(res, req) {
+function clearOAuthStateCookie(res, req, provider) {
   const secure = req.secure || req.headers["x-forwarded-proto"] === "https";
   res.setHeader(
     "Set-Cookie",
-    `ventrix_google_oauth_state=; Path=/api/auth/google/callback; HttpOnly; SameSite=Lax; Max-Age=0${secure ? "; Secure" : ""}`
+    `${provider.cookie}=; Path=${provider.callbackPath}; HttpOnly; SameSite=Lax; Max-Age=0${secure ? "; Secure" : ""}`
   );
 }
 
-function beginGoogleAuth(req, res) {
-  const intent = req.query.intent === "signup" ? "signup" : "login";
-  const page = intent === "signup" ? "signup.html" : "login.html";
-  const companyName =
-    typeof req.query.companyName === "string"
-      ? req.query.companyName.trim().slice(0, 150)
-      : "";
+function beginOAuth(providerKey) {
+  const provider = OAUTH_PROVIDERS[providerKey];
 
-  try {
-    const authorization = googleOAuthService.createAuthorizationRequest(
-      intent,
-      companyName
-    );
-    setOAuthStateCookie(res, req, authorization.state);
-    res.redirect(authorization.url);
-  } catch (error) {
-    redirectGoogleError(res, page, error.message);
-  }
+  return function beginProviderAuth(req, res) {
+    const intent = req.query.intent === "signup" ? "signup" : "login";
+    const page = pageFor(intent);
+    const companyName =
+      typeof req.query.companyName === "string"
+        ? req.query.companyName.trim().slice(0, 150)
+        : "";
+
+    try {
+      const authorization = provider.service.createAuthorizationRequest(
+        intent,
+        companyName
+      );
+      setOAuthStateCookie(res, req, provider, authorization.state);
+      res.redirect(authorization.url);
+    } catch (error) {
+      redirectOAuthError(res, page, error.message);
+    }
+  };
 }
 
-async function completeGoogleAuth(req, res) {
-  clearOAuthStateCookie(res, req);
-  let page = "signup.html";
+function completeOAuth(providerKey) {
+  const provider = OAUTH_PROVIDERS[providerKey];
 
-  try {
-    const state = String(req.query.state || "");
-    const stateCookie = readCookie(req, "ventrix_google_oauth_state");
-    const context = googleOAuthService.validateState(state, stateCookie);
-    page = context.intent === "signup" ? "signup.html" : "login.html";
+  return async function completeProviderAuth(req, res) {
+    clearOAuthStateCookie(res, req, provider);
+    let page = pageFor("signup");
 
-    if (req.query.error) {
-      throw new Error("Google sign-in was cancelled or denied.");
+    try {
+      const state = String(req.query.state || "");
+      const stateCookie = readCookie(req, provider.cookie);
+      const context = provider.service.validateState(state, stateCookie);
+      page = pageFor(context.intent === "signup" ? "signup" : "login");
+
+      if (req.query.error) {
+        throw new Error(`${provider.label} sign-in was cancelled or denied.`);
+      }
+
+      const code = String(req.query.code || "");
+      if (!code) {
+        const error = new Error(`${provider.label} did not return an authorization code.`);
+        error.status = 401;
+        throw error;
+      }
+
+      const profile = await provider.verify(code);
+      const result = await authService.loginWithGoogle({
+        ...profile,
+        intent: context.intent,
+        companyName: context.companyName,
+        providerLabel: provider.label,
+      });
+
+      const destination = result.isNewUser
+        ? destinationFor("company-profile")
+        : result.user.role === "admin"
+          ? destinationFor("admin-dashboard")
+          : result.user.role === "telecaller"
+            ? destinationFor("telecaller-support")
+            : destinationFor("dashboard");
+
+      res.redirect(
+        getFrontendPage(page, {
+          google_token: result.token,
+          google_user: JSON.stringify(result.user),
+          google_next: destination,
+        })
+      );
+    } catch (error) {
+      redirectOAuthError(
+        res,
+        page,
+        error.message || `${provider.label} sign-in could not be completed.`
+      );
     }
-
-    const code = String(req.query.code || "");
-    if (!code) {
-      const error = new Error("Google did not return an authorization code.");
-      error.status = 401;
-      throw error;
-    }
-
-    const profile = await googleOAuthService.verifyGoogleCode(code);
-    const result = await authService.loginWithGoogle({
-      ...profile,
-      intent: context.intent,
-      companyName: context.companyName,
-    });
-
-    const destination = result.isNewUser
-      ? "company-profile.html"
-      : result.user.role === "admin"
-        ? "admin-dashboard.html"
-        : result.user.role === "telecaller"
-          ? "telecaller-support.html"
-          : "dashboard.html";
-
-    res.redirect(
-      getFrontendPage(page, {
-        google_token: result.token,
-        google_user: JSON.stringify(result.user),
-        google_next: destination,
-      })
-    );
-  } catch (error) {
-    redirectGoogleError(
-      res,
-      page,
-      error.message || "Google sign-in could not be completed."
-    );
-  }
+  };
 }
+
+const beginGoogleAuth = beginOAuth("google");
+const completeGoogleAuth = completeOAuth("google");
+const beginLinkedInAuth = beginOAuth("linkedin");
+const completeLinkedInAuth = completeOAuth("linkedin");
 
 async function register(req, res, next) {
   try {
@@ -227,6 +276,8 @@ module.exports = {
   getFrontendPage,
   beginGoogleAuth,
   completeGoogleAuth,
+  beginLinkedInAuth,
+  completeLinkedInAuth,
   resendSignupOtp,
   login,
   verifyOtp,

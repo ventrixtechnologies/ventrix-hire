@@ -317,13 +317,13 @@ async function login({ email, password }) {
   };
 }
 
-async function loginWithGoogle({ email, name, intent, companyName }) {
+async function loginWithGoogle({ email, name, intent, companyName, providerLabel = "Google" }) {
   const normalizedEmail = email.trim().toLowerCase();
   const normalizedName = name.trim().slice(0, 100);
   const normalizedCompanyName = String(companyName || "").trim();
 
   if (!normalizedEmail || !normalizedName) {
-    const error = new Error("Google did not provide the required account details.");
+    const error = new Error(`${providerLabel} did not provide the required account details.`);
     error.status = 401;
     throw error;
   }
@@ -359,7 +359,7 @@ async function loginWithGoogle({ email, name, intent, companyName }) {
 
     if (intent !== "signup") {
       const error = new Error(
-        "No VentrixCarros account uses this Google email. Create an account first."
+        `No VentrixCarros account uses this ${providerLabel} email. Create an account first.`
       );
       error.status = 404;
       throw error;
@@ -367,7 +367,7 @@ async function loginWithGoogle({ email, name, intent, companyName }) {
 
     if (!normalizedCompanyName) {
       const error = new Error(
-        "Enter your company name in the signup form before continuing with Google."
+        `Enter your company name in the signup form before continuing with ${providerLabel}.`
       );
       error.status = 400;
       throw error;
@@ -386,7 +386,7 @@ async function loginWithGoogle({ email, name, intent, companyName }) {
     });
     if (existingCompany) {
       const error = new Error(
-        "A company account with this Google email already exists. Contact support."
+        `A company account with this ${providerLabel} email already exists. Contact support.`
       );
       error.status = 409;
       throw error;
