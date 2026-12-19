@@ -17,6 +17,7 @@ import CompanyProfileDB from "./Pages/CompanyProfileDB";
 import SettingDB from "./Pages/SettingDB";
 import CustomerSupportDB from "./Pages/CustomerSupportDB";
 import SubscriptionExpiredPage from "./Pages/SubscriptionExpiredPage";
+import LegacyHtmlRedirect from "./Pages/LegacyHtmlRedirect";
 function App() {
   return (
     <>
@@ -44,6 +45,7 @@ function App() {
             path="/subscription-expired"
             element={<SubscriptionExpiredPage />}
           />
+          <Route path="*" element={<LegacyHtmlRedirect />} />
         </Routes>
       </BrowserRouter>
     </>
