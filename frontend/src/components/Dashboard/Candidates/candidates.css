@@ -1,0 +1,683 @@
+/* =========================================
+   CANDIDATES PAGE - MODERN UI
+========================================= */
+
+body {
+    color: var(--deep-navy);
+}
+
+.candidates-page {
+    --card-radius: 20px;
+    --soft-shadow: 0 10px 35px rgba(5, 10, 48, 0.055);
+}
+
+/* Main content */
+.candidates-page .page-wrap {
+    padding: 34px 0 65px;
+}
+
+.candidates-page .page-heading {
+    font-size: clamp(24px, 3vw, 30px);
+    letter-spacing: -1.2px;
+    font-weight: 800;
+}
+
+.candidates-page .page-sub {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Statistics cards */
+.candidates-page .stats-grid {
+    gap: 18px;
+}
+
+.candidates-page .stat-card {
+    position: relative;
+    padding: 22px;
+    overflow: hidden;
+    border: 1px solid #e9edf7;
+    border-radius: var(--card-radius);
+    background: linear-gradient(145deg, #ffffff, #f9fbff);
+    box-shadow: var(--soft-shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.candidates-page .stat-card::after {
+    position: absolute;
+    top: -35px;
+    right: -35px;
+    width: 100px;
+    height: 100px;
+    content: "";
+    border-radius: 50%;
+    background: rgba(44, 131, 248, .055);
+}
+
+.candidates-page .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(5, 10, 48, .09);
+}
+
+.candidates-page .stat-label {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .8px;
+}
+
+.candidates-page .stat-value {
+    position: relative;
+    z-index: 1;
+    margin: 5px 0;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+/* Filters */
+.candidates-page .filters {
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid #e9edf7;
+    border-radius: 18px;
+    box-shadow: var(--soft-shadow);
+}
+
+.candidates-page .filter-select {
+    min-height: 43px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 12px;
+    transition: .2s ease;
+}
+
+.candidates-page .filter-reset {
+    min-height: 43px;
+}
+
+/* Status tabs */
+.candidates-page .status-tabs {
+    gap: 10px;
+}
+
+.candidates-page .status-tab {
+    padding: 9px 17px;
+    border-radius: 11px;
+    font-size: 12px;
+    transition: .2s ease;
+}
+
+.candidates-page .status-tab.active {
+    color: #fff;
+    background: linear-gradient(135deg, var(--electric-blue), var(--royal-blue));
+    border-color: transparent;
+    box-shadow: 0 7px 18px rgba(44, 131, 248, .2);
+}
+
+.candidates-page .status-tab:hover:not(.active) {
+    transform: translateY(-2px);
+}
+
+/* AI Recommendations */
+.candidates-page .ai-recommendations {
+    padding: 25px;
+    border: 1px solid #e8edfa;
+    border-radius: 22px;
+    box-shadow: var(--soft-shadow);
+}
+
+.candidates-page .ai-recommendations-title {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.candidates-page .ai-recommendation-group {
+    padding: 17px;
+    background: #f8faff;
+    border: 1px solid #e8edf7;
+    border-radius: 17px;
+    transition: .25s ease;
+}
+
+.candidates-page .ai-recommendation-group:hover {
+    border-color: rgba(44, 131, 248, .35);
+    background: #fff;
+}
+
+.candidates-page .ai-recommendation-group-head h3 {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.candidates-page .ai-recommendation-card {
+    padding: 15px;
+    border: 1px solid #edf0f7;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(5, 10, 48, .025);
+    transition: .2s ease;
+}
+
+.candidates-page .ai-recommendation-card:hover {
+    border-color: rgba(44, 131, 248, .35);
+    transform: translateY(-2px);
+}
+
+/* Candidate grid */
+.candidates-page .candidate-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.candidates-page .candidate-card {
+    padding: 22px;
+    border: 1px solid #e9edf7;
+    border-radius: 21px;
+    box-shadow: var(--soft-shadow);
+    transition: transform .25s ease, border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.candidates-page .candidate-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(44, 131, 248, .5);
+    box-shadow: 0 20px 45px rgba(44, 131, 248, .11);
+}
+
+.candidates-page .candidate-avatar {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+    border-radius: 18px;
+    font-size: 19px;
+}
+
+.candidates-page .candidate-name {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.candidates-page .candidate-role {
+    font-size: 12px;
+}
+
+.candidates-page .candidate-meta {
+    padding: 14px;
+    gap: 9px;
+    border-radius: 14px;
+    background: #f7f9ff;
+}
+
+.candidates-page .meta-row {
+    font-size: 11px;
+}
+
+.candidates-page .meta-row strong {
+    font-weight: 700;
+}
+
+.candidates-page .skill-tag {
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 10px;
+}
+
+.candidates-page .card-actions {
+    gap: 9px;
+}
+
+.candidates-page .card-actions .btn {
+    min-height: 39px;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+/* Empty state */
+.candidates-page .empty-state {
+    padding: 55px 20px;
+    border: 1px dashed #cbd6eb;
+    border-radius: 20px;
+    background: #fff;
+}
+
+.candidates-page .empty-state::before {
+    display: block;
+    margin-bottom: 12px;
+    content: "👥";
+    font-size: 38px;
+}
+
+/* Search */
+.candidates-page .search-wrap {
+    max-width: 420px;
+}
+
+.candidates-page .search-input {
+    min-height: 44px;
+    border-radius: 12px;
+    background: #fff;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .candidates-page .candidate-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .candidates-page .ai-recommendation-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+
+    .candidates-page .candidate-grid,
+    .candidates-page .stats-grid,
+    .candidates-page .ai-recommendation-groups {
+        grid-template-columns: 1fr;
+    }
+
+    .candidates-page .page-wrap {
+        padding-top: 22px;
+    }
+
+    .candidates-page .ai-recommendations {
+        padding: 17px;
+    }
+
+    .candidates-page .filters {
+        padding: 14px;
+    }
+
+    .candidates-page .filter-select {
+        width: 100%;
+    }
+
+    .candidates-page .filter-reset {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   CANDIDATE DETAILS - PREMIUM PROFILE UI
+========================================= */
+
+.candidate-details-page {
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 60px;
+    color: var(--deep-navy);
+}
+
+/* Profile header */
+.candidate-details-page .profile-header {
+    position: relative;
+    padding: 30px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    border: 1px solid #e7edf8;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(44, 131, 248, .10), transparent 35%),
+        #fff;
+    box-shadow: 0 12px 40px rgba(5, 10, 48, .055);
+}
+
+.candidate-details-page .profile-summary {
+    gap: 20px;
+}
+
+.candidate-details-page .large-avatar {
+    width: 88px;
+    height: 88px;
+    flex-basis: 88px;
+    border: 5px solid #eef4ff;
+    border-radius: 25px;
+    font-size: 27px;
+    box-shadow: 0 10px 25px rgba(44, 131, 248, .2);
+}
+
+.candidate-details-page .profile-name {
+    margin-bottom: 6px;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.candidate-details-page .profile-meta {
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.candidate-details-page .profile-actions {
+    gap: 10px;
+}
+
+.candidate-details-page .profile-actions .btn {
+    min-height: 42px;
+    padding: 10px 17px;
+    border-radius: 11px;
+}
+
+/* Main content */
+.candidate-details-page .content-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, .85fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.candidate-details-page .panel {
+    padding: 23px;
+    margin-bottom: 20px;
+    border: 1px solid #e8edf6;
+    border-radius: 21px;
+    background: #fff;
+    box-shadow: 0 10px 32px rgba(5, 10, 48, .045);
+    transition: box-shadow .25s ease;
+}
+
+.candidate-details-page .panel:hover {
+    box-shadow: 0 15px 40px rgba(5, 10, 48, .07);
+}
+
+.candidate-details-page .panel-head {
+    padding-bottom: 15px;
+    margin-bottom: 19px;
+    border-bottom: 1px solid #edf0f7;
+}
+
+.candidate-details-page .panel-title {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -.3px;
+}
+
+.candidate-details-page .panel-sub {
+    margin-top: 3px;
+    font-size: 11px;
+}
+
+/* Contact and personal detail cards */
+.candidate-details-page .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.candidate-details-page .detail-item {
+    position: relative;
+    min-width: 0;
+    min-height: 94px;
+    padding: 17px;
+    overflow: hidden;
+    border: 1px solid #e9edf6;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #fff, #f9fbff);
+    transition: all .25s ease;
+}
+
+.candidate-details-page .detail-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(44, 131, 248, .45);
+    box-shadow: 0 9px 22px rgba(44, 131, 248, .07);
+}
+
+.candidate-details-page .detail-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 9px;
+    color: #8490a5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.candidate-details-page .detail-value {
+    display: block;
+    min-height: 22px;
+    color: #172344;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Show placeholder when there is no data */
+.candidate-details-page .detail-value:empty::before {
+    content: "Not provided";
+    color: #aab4c5;
+    font-size: 12px;
+    font-weight: 500;
+    font-style: italic;
+}
+
+/* Skills */
+.candidate-details-page .tag-list {
+    gap: 9px;
+}
+
+.candidate-details-page .tag {
+    padding: 8px 12px;
+    border-radius: 9px;
+    background: #f0f5ff;
+    border: 1px solid #dce8ff;
+    font-size: 11px;
+    transition: .2s ease;
+}
+
+.candidate-details-page .tag:hover {
+    color: #fff;
+    background: var(--electric-blue);
+    border-color: var(--electric-blue);
+}
+
+/* AI score */
+.candidate-details-page .score-box {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #dce8ff;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #f1f6ff, #fff);
+}
+
+.candidate-details-page .score-circle {
+    width: 105px;
+    height: 105px;
+    border: 1px solid #e4ecfa;
+    box-shadow: 0 5px 15px rgba(44, 131, 248, .07);
+}
+
+.candidate-details-page .score-number {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.candidate-details-page .score-copy strong {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.candidate-details-page .score-copy span {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.candidate-details-page .score-points {
+    gap: 11px;
+}
+
+.candidate-details-page .score-point {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Recommendation */
+.candidate-details-page .recommendation {
+    padding: 17px;
+    border: 1px solid #dce8ff;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f0f6ff, #fff);
+}
+
+.candidate-details-page .recommendation-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+    border-radius: 13px;
+}
+
+.candidate-details-page .recommendation strong {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.candidate-details-page .recommendation span {
+    display: block;
+    line-height: 1.7;
+}
+
+/* Timeline */
+.candidate-details-page .timeline {
+    gap: 20px;
+}
+
+.candidate-details-page .timeline-item {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 12px;
+}
+
+.candidate-details-page .timeline-dot {
+    width: 30px;
+    height: 30px;
+    border: 4px solid #edf4ff;
+    font-size: 11px;
+}
+
+.candidate-details-page .timeline-item:not(:last-child)::before {
+    top: 30px;
+    left: 14px;
+    background: #dce8fa;
+}
+
+.candidate-details-page .timeline-title {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.candidate-details-page .timeline-meta,
+.candidate-details-page .timeline-copy {
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Notes */
+.candidate-details-page .note-textarea {
+    min-height: 115px;
+    padding: 14px;
+    border: 1px solid #e2e8f2;
+    border-radius: 13px;
+    background: #fafbff;
+    font-size: 13px;
+    transition: .2s ease;
+}
+
+.candidate-details-page .note-textarea:focus {
+    background: #fff;
+    border-color: var(--electric-blue);
+    box-shadow: 0 0 0 4px rgba(44, 131, 248, .09);
+}
+
+/* Email workflow */
+.candidate-details-page .rejection-workflow-status {
+    padding: 12px 14px;
+    border: 1px solid #e7edf7;
+    border-radius: 12px;
+    background: #f8faff;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.candidate-details-page .rejection-workflow-actions .btn,
+.candidate-details-page .rejection-email-actions .btn {
+    min-height: 39px;
+    border-radius: 10px;
+}
+
+/* Dialog */
+.candidate-details-page .rejection-email-dialog {
+    border-radius: 20px;
+    border-color: #e6ebf5;
+}
+
+.candidate-details-page .rejection-email-dialog input,
+.candidate-details-page .rejection-email-dialog textarea {
+    border-radius: 11px;
+    background: #fafbff;
+}
+
+.candidate-details-page .rejection-email-dialog input:focus,
+.candidate-details-page .rejection-email-dialog textarea:focus {
+    outline: none;
+    border-color: var(--electric-blue);
+    box-shadow: 0 0 0 4px rgba(44, 131, 248, .09);
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .candidate-details-page .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .candidate-details-page .container {
+        width: calc(100% - 30px);
+    }
+
+    .candidate-details-page .profile-header {
+        padding: 19px;
+    }
+
+    .candidate-details-page .profile-name {
+        font-size: 21px;
+    }
+
+    .candidate-details-page .large-avatar {
+        width: 68px;
+        height: 68px;
+        flex-basis: 68px;
+        border-radius: 20px;
+        font-size: 21px;
+    }
+
+    .candidate-details-page .panel {
+        padding: 17px;
+    }
+
+    .candidate-details-page .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .candidate-details-page .detail-item {
+        min-height: 85px;
+    }
+
+    .candidate-details-page .score-box {
+        grid-template-columns: 1fr;
+        justify-items: start;
+    }
+
+    .candidate-details-page .profile-actions {
+        width: 100%;
+    }
+
+    .candidate-details-page .profile-actions .btn {
+        flex: 1 1 130px;
+    }
+}

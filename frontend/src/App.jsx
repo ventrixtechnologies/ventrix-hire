@@ -1,0 +1,51 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Signup from "./Pages/Signup";
+import Login from "./Pages/Login";
+import Home from "./Pages/Home";
+import Payment from "./Pages/Payment";
+import Dashboard from "./Pages/Dashboard";
+import AiRecruitmentDB from "./Pages/AiRecruitmentDB";
+import CandidatesDB from "./Pages/CandidatesDB";
+import JobsDB from "./Pages/JobsDB";
+import ApplicationDB from "./Pages/ApplicationDB";
+import ShortlistedDB from "./Pages/ShortlistedDB";
+import InterviewDB from "./Pages/InterviewDB";
+import AnalyticsDB from "./Pages/AnalyticsDB";
+import SubscriptionDB from "./Pages/SubscriptionDB";
+import CompanyProfileDB from "./Pages/CompanyProfileDB";
+import SettingDB from "./Pages/SettingDB";
+import CustomerSupportDB from "./Pages/CustomerSupportDB";
+import SubscriptionExpiredPage from "./Pages/SubscriptionExpiredPage";
+function App() {
+  return (
+    <>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/payment" element={<Payment />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/ai-recruitment" element={<AiRecruitmentDB />} />
+          <Route path="/airecruitment" element={<AiRecruitmentDB />} />
+          <Route path="/jobs" element={<JobsDB />} />
+          <Route path="/candidates" element={<CandidatesDB />} />
+          <Route path="/applications" element={<ApplicationDB />} />
+          <Route path="/shortlisted" element={<ShortlistedDB />} />
+          <Route path="/interviews" element={<InterviewDB />} />
+          <Route path="/analytics" element={<AnalyticsDB />} />
+          <Route path="/subscription" element={<SubscriptionDB />} />
+          <Route path="/company-profile" element={<CompanyProfileDB />} />
+          <Route path="/settings" element={<SettingDB />} />
+          <Route path="/customer-support" element={<CustomerSupportDB />} />
+          <Route
+            path="/subscription-expired"
+            element={<SubscriptionExpiredPage />}
+          />
+        </Routes>
+      </BrowserRouter>
+    </>
+  );
+}
+
+export default App;
