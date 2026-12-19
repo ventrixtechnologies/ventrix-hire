@@ -37,7 +37,8 @@ const allowedOrigins = [
   "http://127.0.0.1:5500",
   "http://localhost:5500",
   "https://ventrixhire.netlify.app",
-  process.env.FRONTEND_URL,
+  // A trailing "/" in FRONTEND_URL would never match the browser's Origin header
+  String(process.env.FRONTEND_URL || "").trim().replace(/\/+$/, ""),
 ].filter(Boolean);
 
 const corsMiddleware = cors({
