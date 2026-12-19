@@ -1,6 +1,6 @@
 import DashboardSidebar from "../components/Dashboard/CompanyDashboard/DashboardSidebar";
 import ShortlistedTopbar from "../components/Dashboard/Shortlisted/ShortlistedTopbar";
-import ShortlistedContent from "../components/Dashboard/Shortlisted/shortlistedContent";
+import ShortlistedContent from "../components/Dashboard/Shortlisted/ShortlistedContent";
 import "../components/Dashboard/Shortlisted/shortlisted.css";
 function ShortlistedDB() {
   return (

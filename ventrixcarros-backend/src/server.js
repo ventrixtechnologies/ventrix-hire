@@ -321,6 +321,9 @@ async function start() {
   try {
     await sequelize.authenticate();
     await sequelize.sync();
+    // The email outbox model is loaded lazily, so sync() above does not see it.
+    // Create its table if it is missing (fresh databases, e.g. Docker).
+    await require("./models/ApplicationEmailEvent").sync();
     console.log("MySQL connection established.");
     // Enable automatic expiry only when explicitly configured
     if (process.env.ENABLE_SUBSCRIPTION_EXPIRY === "true") {

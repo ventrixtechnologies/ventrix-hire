@@ -128,7 +128,7 @@ function isFallbackEligibleStatus(status) {
   return [429, 500, 502, 503, 504].includes(status);
 }
 
-const MAX_RETRY_ATTEMPTS = 1;
+const MAX_RETRY_ATTEMPTS = 3;
 const INITIAL_RETRY_DELAY_MS = 250;
 const MAX_RETRY_DELAY_MS = 2000;
 

@@ -1,6 +1,6 @@
-import JobsContent from "../components/Dashboard/Jobs/jobsContent";
-import JobsSidebar from "../components/Dashboard/Jobs/jobsSidebar";
-import JobsTopbar from "../components/Dashboard/Jobs/jobsTopbar";
+import JobsContent from "../components/Dashboard/Jobs/JobsContent";
+import JobsSidebar from "../components/Dashboard/Jobs/JobsSidebar";
+import JobsTopbar from "../components/Dashboard/Jobs/JobsTopbar";
 function JobsDB() {
   return (
     <>
