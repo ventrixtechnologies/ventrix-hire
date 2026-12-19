@@ -62,6 +62,25 @@ async function getCurrentSubscription(userId) {
   });
 }
 
+// Cancel the company's current subscription straight away.
+// Access to subscriber-only features stops at once; there is no refund here.
+async function cancelCurrentSubscription(userId) {
+  const subscription = await getCurrentSubscription(userId);
+
+  if (!subscription) {
+    const error = new Error("There is no active subscription to cancel.");
+    error.status = 404;
+    throw error;
+  }
+
+  await subscription.update({
+    status: "cancelled",
+    ends_at: new Date(),
+  });
+
+  return subscription;
+}
+
 // Automatically expire subscriptions and queue notifications
 async function expireSubscriptions() {
   const now = new Date();
@@ -171,5 +190,6 @@ async function expireSubscriptions() {
 
 module.exports = {
   getCurrentSubscription,
+  cancelCurrentSubscription,
   expireSubscriptions,
 };

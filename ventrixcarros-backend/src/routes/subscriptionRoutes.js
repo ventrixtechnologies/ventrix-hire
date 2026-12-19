@@ -12,4 +12,11 @@ router.get(
   subscriptionController.getCurrentSubscription
 );
 
+router.post(
+  "/cancel",
+  authenticateToken,
+  allowRoles("recruiter", "company_admin"),
+  subscriptionController.cancelCurrentSubscription
+);
+
 module.exports = router;

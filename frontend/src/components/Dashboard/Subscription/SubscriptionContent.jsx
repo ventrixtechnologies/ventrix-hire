@@ -72,6 +72,34 @@ function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, (character) => map[character]);
 }
 
+// Razorpay's checkout script, loaded the first time someone pays
+let razorpayScriptPromise = null;
+
+function loadRazorpayScript() {
+  if (window.Razorpay) return Promise.resolve();
+
+  if (!razorpayScriptPromise) {
+    razorpayScriptPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.async = true;
+      script.onload = () => resolve();
+      script.onerror = () => {
+        razorpayScriptPromise = null;
+        script.remove();
+        reject(
+          new Error(
+            "Razorpay Checkout did not load. Check your internet connection and try again.",
+          ),
+        );
+      };
+      document.body.appendChild(script);
+    });
+  }
+
+  return razorpayScriptPromise;
+}
+
 function SubscriptionContent() {
   const navigate = useNavigate();
 
@@ -86,6 +114,9 @@ function SubscriptionContent() {
 
   const [paymentLoading, setPaymentLoading] = useState(false);
   const [processingPlanId, setProcessingPlanId] = useState(null);
+
+  const [confirmCancel, setConfirmCancel] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
 
   const token = localStorage.getItem("ventrixcarrosToken");
 
@@ -254,13 +285,6 @@ function SubscriptionContent() {
   // =========================================
 
   const subscribeToPlan = async (planId) => {
-    if (!window.Razorpay) {
-      showPageMessage(
-        "Razorpay Checkout did not load. Check your internet connection and refresh this page.",
-      );
-      return;
-    }
-
     if (paymentLoading) return;
 
     setPaymentLoading(true);
@@ -268,16 +292,25 @@ function SubscriptionContent() {
     setPageMessage(null);
 
     try {
-      const result = await apiRequest("/payments/create-order", {
-        method: "POST",
-        body: JSON.stringify({
-          planId: Number(planId),
+      const [result] = await Promise.all([
+        apiRequest("/payments/razorpay/create-order", {
+          method: "POST",
+          body: JSON.stringify({
+            planId: Number(planId),
+          }),
         }),
-      });
+        loadRazorpayScript(),
+      ]);
 
-      const order = result.order;
+      const order = {
+        orderId: result.order_id,
+        keyId: result.key_id,
+        amount: result.amount,
+        currency: result.currency,
+        planName: result.plan_name,
+      };
 
-      if (!order?.orderId || !order?.keyId) {
+      if (!order.orderId || !order.keyId) {
         throw new Error(
           "The backend did not return the Razorpay order details.",
         );
@@ -298,9 +331,13 @@ function SubscriptionContent() {
           );
 
           try {
-            await apiRequest("/payments/verify", {
+            await apiRequest("/payments/razorpay/verify", {
               method: "POST",
-              body: JSON.stringify(paymentResponse),
+              body: JSON.stringify({
+                razorpay_order_id: paymentResponse.razorpay_order_id,
+                razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                razorpay_signature: paymentResponse.razorpay_signature,
+              }),
             });
 
             sessionStorage.removeItem("ventrixcarrosOnboardingStep");
@@ -383,6 +420,32 @@ function SubscriptionContent() {
 
       setPaymentLoading(false);
       setProcessingPlanId(null);
+    }
+  };
+
+  // =========================================
+  // CANCEL SUBSCRIPTION
+  // =========================================
+
+  const cancelSubscription = async () => {
+    if (cancelling) return;
+
+    setCancelling(true);
+    setPageMessage(null);
+
+    try {
+      const data = await apiRequest("/subscriptions/cancel", { method: "POST" });
+
+      setCurrentSubscription(null);
+      setConfirmCancel(false);
+      showPageMessage(
+        data.message || "Your subscription has been cancelled.",
+        "success",
+      );
+    } catch (error) {
+      showPageMessage(error.message || "Could not cancel the subscription.");
+    } finally {
+      setCancelling(false);
     }
   };
 
@@ -688,8 +751,49 @@ function SubscriptionContent() {
                     <a className="btn btn-outline" href="#availablePlans">
                       Choose a plan
                     </a>
+
+                    {isSubscriptionActive && !confirmCancel && (
+                      <button
+                        className="btn btn-outline btn-cancel-plan"
+                        type="button"
+                        disabled={paymentLoading}
+                        onClick={() => setConfirmCancel(true)}
+                      >
+                        Cancel plan
+                      </button>
+                    )}
                   </div>
                 </div>
+
+                {isSubscriptionActive && confirmCancel && (
+                  <div className="cancel-plan-confirm" role="alert">
+                    <p>
+                      Cancel your {currentPlan?.name} plan now? You will lose
+                      access to posting jobs and other subscriber features
+                      straight away. This does not refund your payment.
+                    </p>
+
+                    <div className="actions-right">
+                      <button
+                        className="btn btn-outline"
+                        type="button"
+                        disabled={cancelling}
+                        onClick={() => setConfirmCancel(false)}
+                      >
+                        Keep plan
+                      </button>
+
+                      <button
+                        className="btn btn-danger"
+                        type="button"
+                        disabled={cancelling}
+                        onClick={cancelSubscription}
+                      >
+                        {cancelling ? "Cancelling..." : "Yes, cancel plan"}
+                      </button>
+                    </div>
+                  </div>
+                )}
 
                 {/* USAGE */}
 
