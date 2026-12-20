@@ -8,7 +8,7 @@ function LoginNavbar() {
           <div className="login_brand-mark">
             <img
               src={ventrixlogomark}
-              alt="VentrixCarros Logo"
+              alt="VentrixHire Logo"
               className="brand-logo"
             />
           </div>

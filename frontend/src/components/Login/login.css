@@ -359,23 +359,31 @@ html {
     font-weight: 600;
 }
 
-.benefits-row {
+.login-page .benefits-row {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    width: min(680px, calc(100% - 40px));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
     margin-top: 22px;
     text-align: left;
 }
 
-.benefit-mini {
+.login-page .benefit-mini {
     display: flex;
+    min-width: 0;
+    min-height: 78px;
     gap: 10px;
-    align-items: flex-start;
+    align-items: center;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
 }
 
-.benefit-mini-icon {
+.login-page .benefit-mini-icon {
     width: 34px;
     height: 34px;
+    flex: 0 0 34px;
     border-radius: 12px;
     display: grid;
     place-items: center;
@@ -383,19 +391,25 @@ html {
     color: var(--white);
     background: linear-gradient(135deg, var(--electric-blue), var(--royal-blue));
     box-shadow: 0 8px 20px rgba(44, 131, 248, 0.25);
-    flex: 0 0 34px;
 }
 
-.benefit-mini-text strong {
+.login-page .benefit-mini-text {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.login-page .benefit-mini-text strong {
     display: block;
     font-size: 13px;
     color: var(--deep-navy);
     margin-bottom: 2px;
 }
 
-.benefit-mini-text span {
+.login-page .benefit-mini-text span {
     font-size: 12px;
     color: var(--muted);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
 .trusted-strip {
@@ -520,7 +534,8 @@ html {
         font-size: 12px;
     }
 
-    .benefits-row {
+    .login-page .benefits-row {
+        width: calc(100% - 24px);
         grid-template-columns: 1fr;
         gap: 16px;
     }

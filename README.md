@@ -1,6 +1,6 @@
-# VentrixCarros
+# VentrixHire
 
-VentrixCarros is a company recruitment platform. The frontend is plain HTML, CSS, and JavaScript. The API uses Node.js, Express, Sequelize, and MySQL. Optional integrations include Resend for verification email, Razorpay for subscriptions, and OpenAI for recruiting assistance.
+VentrixHire is a company recruitment platform. The frontend is plain HTML, CSS, and JavaScript. The API uses Node.js, Express, Sequelize, and MySQL. Optional integrations include Resend for verification email, Razorpay for subscriptions, and OpenAI for recruiting assistance.
 
 ## Requirements
 
@@ -59,7 +59,7 @@ npm test
 The current tests cover authentication and role checks, signup OTP outcomes, company-scoped job and application access, subscription job limits, and rejection of invalid payment and webhook signatures. They use test data and do not call external providers.
 ## Environment variables
 
-See `ventrixcarros-backend/.env.example` for the variable names. `FRONTEND_URL` must exactly match the frontend origin so the API CORS policy accepts browser requests. For a hosted test deployment, set the frontend API URL to the deployed API address and set `FRONTEND_URL` to the public frontend origin in the backend host's private environment settings. Do not put API keys in frontend files.
+See `ventrixcarros-backend/.env.example` for the variable names. `FRONTEND_URL` must exactly match the frontend origin (without a trailing slash) so the API CORS policy accepts browser requests. For Google sign-in, the API hostname in `VITE_API_BASE_URL` must also match the hostname in `GOOGLE_CALLBACK_URL`; browsers scope the OAuth state cookie to that host. For a hosted test deployment, set the frontend API URL to the deployed API address and set `FRONTEND_URL` to the public frontend origin in the backend host's private environment settings. Do not put API keys in frontend files.
 
 ## Main areas
 

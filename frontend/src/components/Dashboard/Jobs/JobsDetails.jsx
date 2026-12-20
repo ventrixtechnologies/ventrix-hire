@@ -110,7 +110,7 @@ function JobsDetails() {
 
         setCurrentJob(job);
 
-        document.title = `${job.title || "Job Details"} — VentrixCarros`;
+        document.title = `${job.title || "Job Details"} — VentrixHire`;
       } catch (error) {
         setErrorMessage(error.message || "Could not load the job.");
       } finally {
@@ -245,7 +245,7 @@ function JobsDetails() {
 
       setCurrentJob(updatedJob);
 
-      document.title = `${updatedJob.title || "Job Details"} — VentrixCarros`;
+      document.title = `${updatedJob.title || "Job Details"} — VentrixHire`;
 
       alert("Job details updated.");
     } catch (error) {

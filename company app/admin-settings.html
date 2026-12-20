@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Settings — VentrixCarros Admin</title>
+  <title>Settings — VentrixHire Admin</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -481,7 +481,7 @@
   <aside class="sidebar">
     <div class="sidebar-brand">
       <div class="brand-mark">
-  <img src="ventrix-logo-mark.png" alt="VentrixCarros Logo">
+  <img src="ventrix-logo-mark.png" alt="VentrixHire Logo">
 </div>
       <div>
         <span>VENTRIXCARROS</span>
@@ -673,7 +673,7 @@
                 <strong>Platform name</strong>
                 <span>Name displayed across the admin console.</span>
               </div>
-              <input id="platformNameInput" class="select-field" value="VentrixCarros" />
+              <input id="platformNameInput" class="select-field" value="VentrixHire" />
             </div>
 
             <div class="setting-row">
@@ -923,8 +923,8 @@ function applySettingsLanguage(language) {
 
   document.documentElement.lang = useHindi ? "hi" : "en";
   document.title = useHindi
-    ? "गतिविधि सेटिंग्स — VentrixCarros एडमिन"
-    : "Settings — VentrixCarros Admin";
+    ? "गतिविधि सेटिंग्स — VentrixHire एडमिन"
+    : "Settings — VentrixHire Admin";
 }
 
   async function settingsRequest(method = "GET", body) {
@@ -956,7 +956,7 @@ function applySettingsLanguage(language) {
       const settings = data.settings || {};
 
       document.getElementById("platformNameInput").value =
-        settings.platformName || "VentrixCarros";
+        settings.platformName || "VentrixHire";
       document.getElementById("defaultLanguageSelect").value =
         settings.defaultLanguage || "English";
       document.getElementById("timezoneSelect").value =

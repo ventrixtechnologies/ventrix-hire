@@ -97,7 +97,7 @@ def fix_sidebar(content):
 
 
 print("\n======================================")
-print(" VentrixCarros Navigation Fix")
+print(" VentrixHire Navigation Fix")
 print("======================================\n")
 
 total_changes = 0

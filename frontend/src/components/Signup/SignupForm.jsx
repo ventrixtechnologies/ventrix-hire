@@ -42,7 +42,33 @@ function SignupForm() {
     // Google authentication redirect
     const handleGoogleAuthRedirect = () => {
       const result = new URLSearchParams(window.location.hash.slice(1));
+      const otpRequired = result.get("google_otp_required") === "true";
       const token = result.get("google_token");
+
+      if (otpRequired) {
+        let user = {};
+
+        try {
+          user = JSON.parse(result.get("google_signup_user") || "{}");
+        } catch {
+          user = {};
+        }
+
+        sessionStorage.setItem(
+          "ventrixcarrosPendingSignup",
+          JSON.stringify({
+            companyName: result.get("google_company_name") || "",
+            name: user.name || "",
+            email: user.email || "",
+          }),
+        );
+        window.history.replaceState(
+          null,
+          "",
+          window.location.pathname + window.location.search,
+        );
+        return;
+      }
 
       if (token) {
         let user = {};
@@ -55,6 +81,10 @@ function SignupForm() {
 
         localStorage.setItem("ventrixcarrosToken", token);
         localStorage.setItem("ventrixcarrosUser", JSON.stringify(user));
+        const paymentToken = result.get("google_payment_token");
+        if (paymentToken) {
+          sessionStorage.setItem("ventrixcarrosPaymentToken", paymentToken);
+        }
 
         sessionStorage.removeItem("ventrixcarrosOnboardingStep");
         sessionStorage.removeItem("ventrixcarrosReturnAfterLogin");
@@ -62,6 +92,7 @@ function SignupForm() {
 
         const allowedDestinations = [
           "company-profile",
+          "payment",
           "dashboard",
           "admin-dashboard",
           "telecaller-support",
@@ -147,6 +178,11 @@ function SignupForm() {
       "click",
       () => {
         const companyName = get("companyName").value.trim();
+        sessionStorage.setItem(
+          "ventrixcarrosPendingSignup",
+          JSON.stringify({ companyName }),
+        );
+        sessionStorage.removeItem("ventrixcarrosPaymentToken");
 
         const query = new URLSearchParams({
           intent: "signup",
@@ -517,7 +553,7 @@ function SignupForm() {
           <img
             className="signup-brand-logo"
             src={ventrixlogomark}
-            alt="VentrixCarros Logo"
+            alt="VentrixHire Logo"
           />
         </div>
 
@@ -532,14 +568,14 @@ function SignupForm() {
           style={{ textAlign: "center" }}
           className="signup-sub reveal-up delay-2"
         >
-          Get started with VentrixCarros in minutes
+          Get started with VentrixHire in minutes
         </p>
 
         {/* Value Proposition */}
         <div className="value-prop fade-in delay-3">
-          <h2>Why companies use VentrixCarros</h2>
+          <h2>Why companies use VentrixHire</h2>
           <p>
-            VentrixCarros brings jobs, candidates, applications, interviews, and
+            VentrixHire brings jobs, candidates, applications, interviews, and
             hiring insights into one clean dashboard. Recruiters save time on
             manual screening, collaborate faster, and make data-driven hiring
             decisions — from first application to final offer.

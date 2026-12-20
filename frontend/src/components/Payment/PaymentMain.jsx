@@ -71,7 +71,7 @@ function PaymentMain() {
           <h1 className="page-heading">Complete your payment</h1>
 
           <p className="page-sub">
-            Subscribe to VentrixCarros and unlock AI-powered recruitment tools
+            Subscribe to VentrixHire and unlock AI-powered recruitment tools
             for your company.
           </p>
         </section>

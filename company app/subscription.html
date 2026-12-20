@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Subscription — VentrixCarros</title>
+  <title>Subscription — VentrixHire</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -779,7 +779,7 @@
   <!-- Sidebar -->
   <aside class="sidebar">
     <div class="sidebar-brand">
-      <img src="./ventrix-logo-mark.png" alt="VentrixCarros Logo">
+      <img src="./ventrix-logo-mark.png" alt="VentrixHire Logo">
       <span>VENTRIXCARROS</span>
     </div>
 
@@ -961,7 +961,7 @@
       <div class="profile-header">
         <div class="profile-avatar">VC</div>
         <div>
-          <strong>VentrixCarros</strong>
+          <strong>VentrixHire</strong>
           <span>Company Account</span>
         </div>
       </div>
@@ -1484,7 +1484,7 @@ function downloadInvoice(paymentId) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>VentrixCarros Invoice</title>
+  <title>VentrixHire Invoice</title>
   <style>
     body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; color: #172033; }
     h1 { color: #274cdc; }
@@ -1494,7 +1494,7 @@ function downloadInvoice(paymentId) {
 </head>
 <body>
   <button onclick="window.print()">Print / Save as PDF</button>
-  <h1>VentrixCarros Invoice</h1>
+  <h1>VentrixHire Invoice</h1>
   <p>Invoice number: ${escapeHTML(invoiceNumber)}</p>
   <p>Issued: ${escapeHTML(formatDate((invoice && invoice.issued_at) || payment.created_at))}</p>
   <div class="row"><span>Company</span><strong>${escapeHTML(companyName)}</strong></div>
@@ -1547,7 +1547,7 @@ function downloadInvoice(paymentId) {
       key: order.keyId,
       amount: order.amount,
       currency: order.currency,
-      name: "VentrixCarros",
+      name: "VentrixHire",
       description: `${order.planName} subscription`,
       order_id: order.orderId,
 

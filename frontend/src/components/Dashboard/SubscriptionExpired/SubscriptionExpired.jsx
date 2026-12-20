@@ -162,7 +162,7 @@ function SubscriptionExpired() {
 
           <p className="description" id="lockDescription">
             Your subscription is inactive or expired. Renew your subscription to
-            continue using VentrixCarros recruitment services.
+            continue using VentrixHire recruitment services.
           </p>
 
           <div className="information">
@@ -196,7 +196,7 @@ function SubscriptionExpired() {
         </section>
 
         <div className="footer">
-          <span>VentrixCarros</span>
+          <span>VentrixHire</span>
           <span>—</span>
           AI Recruitment Platform
         </div>

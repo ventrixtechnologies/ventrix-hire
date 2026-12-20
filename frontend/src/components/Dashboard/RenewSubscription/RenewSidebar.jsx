@@ -24,7 +24,7 @@ function RenewSidebar() {
       <div className="sidebar-brand">
         <img
           src={ventrixLogo}
-          alt="VentrixCarros Logo"
+          alt="VentrixHire Logo"
         />
       </div>
 

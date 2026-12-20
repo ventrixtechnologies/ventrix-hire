@@ -107,8 +107,21 @@ async function completeGoogleAuth(req, res) {
       companyName: context.companyName,
     });
 
+    if (result.requiresOtp) {
+      page = "signup";
+      res.redirect(
+        getFrontendPage(page, {
+          google_otp_required: "true",
+          google_signup_user: JSON.stringify(result.user),
+          google_company_name:
+            result.companyName || context.companyName || profile.name,
+        })
+      );
+      return;
+    }
+
     const destination = result.isNewUser
-      ? "company-profile"
+      ? "payment"
       : result.user.role === "admin"
         ? "admin-dashboard"
         : result.user.role === "telecaller"
@@ -120,6 +133,9 @@ async function completeGoogleAuth(req, res) {
         google_token: result.token,
         google_user: JSON.stringify(result.user),
         google_next: destination,
+        ...(result.paymentToken
+          ? { google_payment_token: result.paymentToken }
+          : {}),
       })
     );
   } catch (error) {

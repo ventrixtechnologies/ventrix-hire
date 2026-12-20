@@ -13,6 +13,7 @@ const sequelize = require("../src/config/database");
 const User = require("../src/models/User");
 const Company = require("../src/models/Company");
 const SignupOtp = require("../src/models/SignupOtp");
+const emailService = require("../src/services/emailService");
 const authService = require("../src/services/authService");
 const googleOAuthService = require("../src/services/googleOAuthService");
 const authController = require("../src/controllers/authController");
@@ -23,6 +24,17 @@ function replace(target, key, value, t) {
   t.after(() => {
     target[key] = original;
   });
+}
+
+function stubOtpDelivery(t) {
+  let deliveredCode;
+  replace(SignupOtp, "update", async () => {}, t);
+  replace(SignupOtp, "create", async (values) => ({ id: 1, ...values }), t);
+  replace(emailService, "sendOtpEmail", async (email, code) => {
+    assert.match(email, /@/);
+    deliveredCode = code;
+  }, t);
+  return () => deliveredCode;
 }
 
 test("Google authorization requests use signed state and required OAuth scopes", () => {
@@ -90,7 +102,8 @@ test("OAuth redirects resolve to React routes under the configured frontend path
   }
 });
 
-test("new Google signup creates a recruiter and company and issues the normal JWT", async (t) => {
+test("new Google signup creates an account and requires OTP before payment", async (t) => {
+  const getDeliveredCode = stubOtpDelivery(t);
   replace(sequelize, "transaction", async (callback) =>
     callback({ LOCK: { UPDATE: "UPDATE" } }), t);
   replace(User, "findOne", async () => null, t);
@@ -126,10 +139,92 @@ test("new Google signup creates a recruiter and company and issues the normal JW
   assert.equal(createdUser.company_id, 26);
   assert.notEqual(createdUser.password_hash, undefined);
   assert.notEqual(createdUser.password_hash, "");
-  const token = jwt.verify(result.token, secret);
-  assert.equal(token.sub, 64);
-  assert.equal(token.role, "recruiter");
+  assert.equal(result.requiresOtp, true);
+  assert.equal(result.token, undefined);
+  assert.equal(result.paymentToken, undefined);
+  assert.match(getDeliveredCode(), /^\d{6}$/);
   assert.equal(result.user.company_id, 26);
+});
+
+test("first-time Google login creates an account and sends an OTP", async (t) => {
+  const getDeliveredCode = stubOtpDelivery(t);
+  replace(sequelize, "transaction", async (callback) =>
+    callback({ LOCK: { UPDATE: "UPDATE" } }), t);
+  replace(User, "findOne", async () => null, t);
+  replace(Company, "findOne", async () => null, t);
+
+  let createdCompany;
+  replace(Company, "create", async (values) => {
+    createdCompany = values;
+    return { id: 37, ...values };
+  }, t);
+  replace(User, "create", async (values) => ({
+    id: 74,
+    ...values,
+  }), t);
+
+  const result = await authService.loginWithGoogle({
+    email: "first.time@example.com",
+    name: "First Time User",
+    intent: "login",
+  });
+
+  assert.equal(createdCompany.name, "First Time User");
+  assert.equal(result.requiresOtp, true);
+  assert.equal(result.companyName, "First Time User");
+  assert.equal(result.user.id, 74);
+  assert.match(getDeliveredCode(), /^\d{6}$/);
+});
+
+test("new Google users are sent to OTP verification before payment", async (t) => {
+  const originalFrontendUrl = process.env.FRONTEND_URL;
+  process.env.FRONTEND_URL = "http://localhost:5173";
+  t.after(() => {
+    if (originalFrontendUrl === undefined) {
+      delete process.env.FRONTEND_URL;
+    } else {
+      process.env.FRONTEND_URL = originalFrontendUrl;
+    }
+  });
+
+  replace(googleOAuthService, "validateState", () => ({
+    intent: "login",
+    companyName: "",
+  }), t);
+  replace(googleOAuthService, "verifyGoogleCode", async () => ({
+    email: "new@example.com",
+    name: "New User",
+  }), t);
+  replace(authService, "loginWithGoogle", async () => ({
+    requiresOtp: true,
+    isNewUser: true,
+    companyName: "New User",
+    user: { id: 64, name: "New User", email: "new@example.com", role: "recruiter" },
+  }), t);
+
+  let redirectUrl;
+  const response = {
+    setHeader() {},
+    redirect(url) {
+      redirectUrl = url;
+    },
+  };
+
+  await authController.completeGoogleAuth(
+    {
+      headers: { cookie: "" },
+      query: { state: "valid-state", code: "google-code" },
+      secure: false,
+    },
+    response
+  );
+
+  const destination = new URL(redirectUrl);
+  const params = new URLSearchParams(destination.hash.slice(1));
+  assert.equal(destination.pathname, "/signup");
+  assert.equal(params.get("google_otp_required"), "true");
+  assert.equal(params.get("google_company_name"), "New User");
+  assert.equal(params.get("google_next"), null);
 });
 
 test("existing Google email logs in without creating another account", async (t) => {
@@ -144,10 +239,6 @@ test("existing Google email logs in without creating another account", async (t)
   }), t);
 
   replace(SignupOtp, "findOne", async () => null, t);
-  let otpUpdate;
-  replace(SignupOtp, "update", async (values, options) => {
-    otpUpdate = { values, options };
-  }, t);
   replace(Company, "create", async () => {
     throw new Error("Existing users must not create another company.");
   }, t);
@@ -162,8 +253,8 @@ test("existing Google email logs in without creating another account", async (t)
   });
 
   assert.equal(result.isNewUser, false);
+  assert.equal(result.paymentToken, undefined);
   assert.equal(result.user.id, 9);
-  assert.equal(otpUpdate.values.verified_at instanceof Date, true);
   const token = jwt.verify(result.token, secret);
   assert.equal(token.sub, 9);
   assert.equal(token.role, "recruiter");

@@ -184,15 +184,15 @@ function LoginForm() {
             <img
               className="form-logo"
               src={ventrixlogomark}
-              alt="VentrixCarros Logo"
+              alt="VentrixHire Logo"
             />
           </div>
-          <h1 className="login-title">Log in to VentrixCarros</h1>
+          <h1 className="login-title">Log in to VentrixHire</h1>
           <p className="login-sub">Access your company hiring dashboard</p>
           <div className="value-prop">
-            <h2>Why companies use VentrixCarros</h2>
+            <h2>Why companies use VentrixHire</h2>
             <p>
-              VentrixCarros brings jobs, candidates, applications, interviews,
+              VentrixHire brings jobs, candidates, applications, interviews,
               and hiring insights into one clean dashboard. Recruiters save time
               on manual screening, collaborate faster, and make data-driven
               hiring decisions — from first application to final offer.

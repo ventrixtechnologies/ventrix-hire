@@ -13,7 +13,7 @@ const PlatformSetting = sequelize.define(
       type: DataTypes.JSON,
       allowNull: false,
       defaultValue: {
-        platformName: "VentrixCarros",
+        platformName: "VentrixHire",
         defaultLanguage: "English",
         timezone: "Asia/Kolkata",
         notifications: {

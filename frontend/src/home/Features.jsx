@@ -78,7 +78,7 @@ function Features() {
               key={feature.id}
               variants={imageVariants}
               src={feature.image}
-              alt={`VentrixCarros feature ${feature.id}`}
+              alt={`VentrixHire feature ${feature.id}`}
               className="feature-image"
               loading="lazy"
             />

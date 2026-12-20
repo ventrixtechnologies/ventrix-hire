@@ -535,7 +535,7 @@ async function getLogs(req, res, next) {
   }
 }
 const DEFAULT_ADMIN_SETTINGS = {
-  platformName: "VentrixCarros",
+  platformName: "VentrixHire",
   defaultLanguage: "English",
   timezone: "Asia/Kolkata",
   notifications: {

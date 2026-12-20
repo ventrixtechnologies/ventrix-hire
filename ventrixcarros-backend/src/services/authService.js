@@ -320,7 +320,9 @@ async function login({ email, password }) {
 async function loginWithGoogle({ email, name, intent, companyName }) {
   const normalizedEmail = email.trim().toLowerCase();
   const normalizedName = name.trim().slice(0, 100);
-  const normalizedCompanyName = String(companyName || "").trim();
+  const normalizedCompanyName =
+    String(companyName || "").trim() ||
+    (intent === "login" ? normalizedName : "");
 
   if (!normalizedEmail || !normalizedName) {
     const error = new Error("Google did not provide the required account details.");
@@ -330,6 +332,7 @@ async function loginWithGoogle({ email, name, intent, companyName }) {
 
   let user;
   let isNewUser = false;
+  let resolvedCompanyName = normalizedCompanyName;
 
   await sequelize.transaction(async (transaction) => {
     user = await User.findOne({
@@ -346,23 +349,11 @@ async function loginWithGoogle({ email, name, intent, companyName }) {
       });
       isNewUser = Boolean(pendingSignup);
 
-      const now = new Date();
-      await SignupOtp.update(
-        { used_at: now, verified_at: now },
-        {
-          where: { user_id: user.id, verified_at: null },
-          transaction,
-        }
-      );
+      if (isNewUser && user.company_id) {
+        const company = await Company.findByPk(user.company_id, { transaction });
+        resolvedCompanyName = company?.name || resolvedCompanyName;
+      }
       return;
-    }
-
-    if (intent !== "signup") {
-      const error = new Error(
-        "No VentrixCarros account uses this Google email. Create an account first."
-      );
-      error.status = 404;
-      throw error;
     }
 
     if (!normalizedCompanyName) {
@@ -413,6 +404,22 @@ async function loginWithGoogle({ email, name, intent, companyName }) {
     );
     isNewUser = true;
   });
+
+  if (isNewUser) {
+    await sendOtp(user, SignupOtp);
+    return {
+      requiresOtp: true,
+      isNewUser: true,
+      companyName: resolvedCompanyName,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        company_id: user.company_id,
+      },
+    };
+  }
 
   const token = jwt.sign(
     { sub: user.id, role: user.role },

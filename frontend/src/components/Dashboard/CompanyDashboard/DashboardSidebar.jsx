@@ -32,7 +32,7 @@ function Sidebar() {
       <div className="sidebar-brand">
         <img
           src={ventrixLogo}
-          alt="VentrixCarros Logo"
+          alt="VentrixHire Logo"
         />
       </div>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Payment — VentrixCarros</title>
+  <title>Payment — VentrixHire</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -483,7 +483,7 @@
     <div class="container navbar-inner">
       <div class="brand">
         <div class="brand-mark">
-  <img src="./ventrix-logo-mark.png" alt="VentrixCarros logo" />
+  <img src="./ventrix-logo-mark.png" alt="VentrixHire logo" />
 </div>
 
         <div>
@@ -512,7 +512,7 @@
         </h1>
 
         <p class="page-sub">
-          Subscribe to VentrixCarros and unlock AI-powered recruitment tools for your company.
+          Subscribe to VentrixHire and unlock AI-powered recruitment tools for your company.
         </p>
       </section>
 
@@ -1065,7 +1065,7 @@
     async function loadCheckoutLogo() {
   const response = await fetch("./ventrix-logo-mark.png");
   if (!response.ok) {
-    throw new Error("Could not load the VentrixCarros logo.");
+    throw new Error("Could not load the VentrixHire logo.");
   }
 
   const blob = await response.blob();
@@ -1120,7 +1120,7 @@
   key: order.keyId,
   amount: order.amount,
   currency: order.currency,
-  name: "VentrixCarros",
+  name: "VentrixHire",
   image: checkoutLogo,
   description: order.planName + " monthly subscription",
   order_id: order.orderId,

@@ -362,7 +362,7 @@ function SubscriptionContent() {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VentrixCarros Invoice</title>
+  <title>VentrixHire Invoice</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -395,7 +395,7 @@ function SubscriptionContent() {
 </head>
 <body>
   <button onclick="window.print()">Print / Save as PDF</button>
-  <h1>VentrixCarros Invoice</h1>
+  <h1>VentrixHire Invoice</h1>
   <p>Invoice number: ${escapeHTML(invoiceNumber)}</p>
   <p>Issued: ${escapeHTML(
     formatDate(invoice.issued_at || payment.created_at),
@@ -477,7 +477,7 @@ function SubscriptionContent() {
                 type="button"
                 onClick={() =>
                   showPageMessage(
-                    "Please contact your VentrixCarros administrator for support.",
+                    "Please contact your VentrixHire administrator for support.",
                     "success",
                   )
                 }

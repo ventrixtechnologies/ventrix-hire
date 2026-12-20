@@ -107,10 +107,10 @@ function SupportContent() {
       <div className="container">
         {/* Page Header */}
         <div className="page-head">
-          <a href="/" aria-label="VentrixCarros home">
+          <a href="/" aria-label="VentrixHire home">
             <img
               src={ventrixLogo}
-              alt="VentrixCarros Logo"
+              alt="VentrixHire Logo"
               className="support-logo"
             />
           </a>
