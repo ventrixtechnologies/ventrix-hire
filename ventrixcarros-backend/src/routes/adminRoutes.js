@@ -1,6 +1,5 @@
 const express = require("express");
-const authenticateToken = require("../middleware/auth");
-const adminOnly = require("../middleware/adminOnly");
+const adminServiceAuth = require("../middleware/adminServiceAuth");
 const adminController = require("../controllers/adminController");
 const adminSupportController = require("../controllers/adminSupportController");
 const supportController = require("../controllers/supportController");
@@ -19,13 +18,15 @@ function logAdminMutations(req, res, next) {
 
   res.on("finish", async () => {
     try {
-      const admin = await User.findByPk(req.user.id, {
-        attributes: ["name"],
-      });
+      const admin = req.user.serviceActor
+        ? null
+        : await User.findByPk(req.user.id, { attributes: ["name"] });
 
       await ActivityLog.create({
-        admin_id: req.user.id,
-        admin_name: admin?.name || "Admin",
+        admin_id: req.user.id || null,
+        admin_name: req.user.serviceActor
+          ? `Admin panel: ${req.user.serviceActor}`
+          : admin?.name || "Admin",
         action: `${req.method} ${req.baseUrl}${req.route?.path || req.path}`,
         target: Object.values(req.params || {}).join(", ") || "Platform",
         ip_address: req.ip || null,
@@ -41,7 +42,7 @@ function logAdminMutations(req, res, next) {
 const router = express.Router();
 
 
-router.use(authenticateToken, adminOnly, logAdminMutations);
+router.use(adminServiceAuth, logAdminMutations);
 router.get(
   "/active-recruiters",
   recruiterActivityController.getActiveRecruiters
