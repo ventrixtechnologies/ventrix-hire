@@ -20,10 +20,11 @@ const containerVariants = {
 };
 
 const imageVariants = {
-  hidden: { opacity: 0, y: 45 },
+  hidden: { opacity: 0, y: 45, scale: 0.96 },
   visible: {
     opacity: 1,
     y: 0,
+    scale: 1,
     transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
   },
 };
@@ -81,6 +82,11 @@ function Features() {
               alt={`VentrixHire feature ${feature.id}`}
               className="feature-image"
               loading="lazy"
+              whileHover={{
+                y: -10,
+                scale: 1.025,
+                transition: { duration: 0.25, ease: "easeOut" },
+              }}
             />
           ))}
         </motion.div>
