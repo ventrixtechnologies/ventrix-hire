@@ -1,32 +1,116 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-const INITIAL_NOTIFICATIONS = [
-  {
-    id: "new-application",
-    icon: "👤",
-    title: "New application received",
-    message: "Rahul Sharma applied for Frontend Developer.",
-    time: "10 minutes ago",
-    unread: true,
-  },
-  {
-    id: "interview-scheduled",
-    icon: "🎤",
-    title: "Interview scheduled",
-    message: "Interview with Priya Nair is scheduled.",
-    time: "1 hour ago",
-    unread: false,
-  },
-  {
-    id: "candidate-shortlisted",
-    icon: "⭐",
-    title: "Candidate shortlisted",
-    message: "Arjun Mehta was shortlisted.",
-    time: "2 hours ago",
-    unread: false,
-  },
-];
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ||
+  window.APP_CONFIG?.API_BASE_URL ||
+  ""
+).replace(/\/+$/, "");
+
+const SEEN_KEY = "ventrixcarrosNotificationsSeenAt";
+const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+const REFRESH_MS = 60 * 1000;
+
+function timeAgo(date) {
+  const seconds = Math.max(0, Math.round((Date.now() - date.getTime()) / 1000));
+  if (seconds < 60) return "Just now";
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return `${minutes} minute${minutes === 1 ? "" : "s"} ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+  const days = Math.round(hours / 24);
+  return `${days} day${days === 1 ? "" : "s"} ago`;
+}
+
+function toDate(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+async function fetchList(path, key) {
+  const token = localStorage.getItem("ventrixcarrosToken");
+  if (!token || !API_BASE_URL) return [];
+  try {
+    const response = await fetch(`${API_BASE_URL}${path}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!response.ok) return [];
+    const data = await response.json().catch(() => ({}));
+    return Array.isArray(data[key]) ? data[key] : [];
+  } catch {
+    return [];
+  }
+}
+
+// Real activity from the company's applications and interviews.
+async function loadNotifications() {
+  const [applications, interviews] = await Promise.all([
+    fetchList("/applications", "applications"),
+    fetchList("/interviews", "interviews"),
+  ]);
+  const oldest = Date.now() - MAX_AGE_MS;
+  const items = [];
+
+  applications.forEach((application) => {
+    const name = application.candidate?.name || "A candidate";
+    const job = application.job?.title || "a job";
+    const created = toDate(application.createdAt || application.created_at);
+    const updated = toDate(application.updatedAt || application.updated_at) || created;
+
+    if (created && created.getTime() >= oldest) {
+      items.push({
+        id: `application-${application.id}`,
+        icon: "👤",
+        title: "New application received",
+        message: `${name} applied for ${job}.`,
+        date: created,
+        link: `/candidates?applicationId=${application.id}`,
+      });
+    }
+
+    const statusChange = {
+      shortlisted: { icon: "⭐", title: "Candidate shortlisted", text: `${name} was shortlisted for ${job}.` },
+      withdrawn: { icon: "↩", title: "Application withdrawn", text: `${name} withdrew from ${job}.` },
+      hired: { icon: "🎉", title: "Candidate hired", text: `${name} was hired for ${job}.` },
+    }[application.status];
+
+    if (
+      statusChange &&
+      updated &&
+      updated.getTime() >= oldest &&
+      (!created || updated.getTime() - created.getTime() > 1000)
+    ) {
+      items.push({
+        id: `status-${application.id}-${application.status}`,
+        icon: statusChange.icon,
+        title: statusChange.title,
+        message: statusChange.text,
+        date: updated,
+        link: `/candidates?applicationId=${application.id}`,
+      });
+    }
+  });
+
+  interviews.forEach((interview) => {
+    if (interview.status !== "scheduled") return;
+    const created = toDate(interview.created_at || interview.createdAt);
+    if (!created || created.getTime() < oldest) return;
+    const name = interview.candidate?.name || "a candidate";
+    const when = [interview.interview_date, String(interview.interview_time || "").slice(0, 5)]
+      .filter(Boolean)
+      .join(" at ");
+    items.push({
+      id: `interview-${interview.id}`,
+      icon: "🎤",
+      title: "Interview scheduled",
+      message: `Interview with ${name}${when ? ` on ${when}` : ""}.`,
+      date: created,
+      link: "/interviews",
+    });
+  });
+
+  return items.sort((first, second) => second.date - first.date).slice(0, 15);
+}
 
 function getPopoverPosition(trigger) {
   const bounds = trigger.getBoundingClientRect();
@@ -44,7 +128,15 @@ function getPopoverPosition(trigger) {
 
 function NotificationsDropdown() {
   const [isOpen, setIsOpen] = useState(false);
-  const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS);
+  const [items, setItems] = useState([]);
+  const [seenAt, setSeenAt] = useState(
+    () => Number(localStorage.getItem(SEEN_KEY)) || 0,
+  );
+  const notifications = items.map((item) => ({
+    ...item,
+    time: timeAgo(item.date),
+    unread: item.date.getTime() > seenAt,
+  }));
   const [popoverPosition, setPopoverPosition] = useState(null);
   const menuRef = useRef(null);
   const popoverRef = useRef(null);
@@ -101,13 +193,24 @@ function NotificationsDropdown() {
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    let cancelled = false;
+    const refresh = () =>
+      loadNotifications().then((loaded) => {
+        if (!cancelled) setItems(loaded);
+      });
+    refresh();
+    const timer = window.setInterval(refresh, REFRESH_MS);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, []);
+
   const markAllAsRead = () => {
-    setNotifications((currentNotifications) =>
-      currentNotifications.map((notification) => ({
-        ...notification,
-        unread: false,
-      })),
-    );
+    const now = Date.now();
+    localStorage.setItem(SEEN_KEY, String(now));
+    setSeenAt(now);
   };
 
   return (
@@ -168,10 +271,12 @@ function NotificationsDropdown() {
             {notifications.length > 0 ? (
               <div className="notifications-list" role="list">
                 {notifications.map((notification) => (
-                  <article
+                  <a
                     className={`notifications-item${notification.unread ? " notifications-item--unread" : ""}`}
                     key={notification.id}
                     role="listitem"
+                    href={notification.link}
+                    style={{ textDecoration: "none", color: "inherit" }}
                   >
                     <span className="notifications-icon" aria-hidden="true">
                       {notification.icon}
@@ -181,11 +286,11 @@ function NotificationsDropdown() {
                       <span>{notification.message}</span>
                       <small>{notification.time}</small>
                     </div>
-                  </article>
+                  </a>
                 ))}
               </div>
             ) : (
-              <p className="notifications-empty">No new notifications</p>
+              <p className="notifications-empty">No recent activity yet</p>
             )}
           </section>,
           document.body,

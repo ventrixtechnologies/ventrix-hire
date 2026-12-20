@@ -428,7 +428,7 @@ export default function usePayment() {
       amount: order.amount,
       currency: order.currency,
       order_id: order.order_id,
-      name: "VentrixCarros",
+      name: "Ventrix Hire",
       description: (order.plan_name || plan.name) + " subscription",
       prefill: {
         name: values.contactName,

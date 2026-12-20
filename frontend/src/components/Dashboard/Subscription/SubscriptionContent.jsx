@@ -335,7 +335,7 @@ function SubscriptionContent() {
         key: order.keyId,
         amount: order.amount,
         currency: order.currency,
-        name: "VentrixCarros",
+        name: "Ventrix Hire",
         description: `${order.planName} subscription`,
         order_id: order.orderId,
 
