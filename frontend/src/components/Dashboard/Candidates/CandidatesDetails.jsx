@@ -753,7 +753,10 @@ function CondidatesDetailes() {
         ? "✓ Shortlisted"
         : "⭐ Shortlist";
 
-      setDetailValue("Application date", formatDate(application.created_at));
+      setDetailValue(
+        "Application date",
+        formatDate(application.created_at || application.createdAt),
+      );
 
       setDetailValue("Expected salary", candidate.expected_salary);
 
@@ -762,13 +765,21 @@ function CondidatesDetailes() {
       setDetailValue("Source", "Company application");
 
       renderApplicationStatus(application);
-      renderSkills(candidate.skills);
+      // Fall back to what was read from the resume when the profile is blank.
+      const resumeData = screeningDetails.resumeProcessing?.extractedData || {};
+      const profileSkills = Array.isArray(candidate.skills) ? candidate.skills : [];
+      renderSkills(profileSkills.length ? profileSkills : resumeData.skills);
 
       const timeline = document.querySelector(".timeline");
+      const resumeExperience = Array.isArray(resumeData.experience)
+        ? resumeData.experience.filter(Boolean).join("\n")
+        : "";
 
+      timeline.style.whiteSpace = "pre-line";
       timeline.textContent =
         candidate.experience ||
-        "Detailed work history is not available in the candidate profile.";
+        resumeExperience ||
+        "Not in the candidate profile yet. Download the resume to see their work history.";
 
       const recommendation = document.querySelector(".recommendation");
 
@@ -786,36 +797,70 @@ function CondidatesDetailes() {
         "Review the candidate’s job-related qualifications. The recruiter makes the final decision.";
 
       const resumeUrl = candidate.resume_url;
-
+      const resumeFile = application.resume_file || null;
       const resumeButton = document.getElementById("resumeButton");
 
-      document.getElementById("resumeName").textContent = resumeUrl
-        ? "Resume linked in candidate profile"
-        : "No resume linked to candidate profile";
+      // A resume uploaded with the application is stored by Hire and downloaded here.
+      if (resumeFile) {
+        const sizeKb = Math.max(1, Math.round(Number(resumeFile.sizeBytes || 0) / 1024));
+        document.getElementById("resumeName").textContent =
+          `${resumeFile.fileName} (${sizeKb} KB)`;
+        document.getElementById("resumeUploadedAt").textContent =
+          "Uploaded " + formatDate(resumeFile.uploadedAt);
+      } else {
+        document.getElementById("resumeName").textContent = resumeUrl
+          ? "Resume linked in candidate profile"
+          : "No resume attached to this application";
+        document.getElementById("resumeUploadedAt").textContent =
+          "Upload date not available";
+      }
 
-      document.getElementById("resumeUploadedAt").textContent =
-        "Upload date not available";
+      resumeButton.disabled = !(resumeFile || resumeUrl);
+      resumeButton.textContent = resumeFile
+        ? "⬇ Download resume"
+        : resumeUrl
+          ? "👁 View resume"
+          : "Resume unavailable";
 
-      resumeButton.disabled = !resumeUrl;
-
-      resumeButton.textContent = resumeUrl
-        ? "👁 View resume"
-        : "Resume unavailable";
-
-      resumeButton.onclick = () => {
-        if (!resumeUrl) return;
-
-        try {
-          const parsedUrl = new URL(resumeUrl, window.location.origin);
-
-          if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+      resumeButton.onclick = async () => {
+        if (!resumeFile) {
+          if (!resumeUrl) return;
+          try {
+            const parsedUrl = new URL(resumeUrl, window.location.origin);
+            if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+              showMessage("The resume URL is invalid.");
+              return;
+            }
+            window.open(parsedUrl.href, "_blank", "noopener,noreferrer");
+          } catch {
             showMessage("The resume URL is invalid.");
-            return;
           }
+          return;
+        }
 
-          window.open(parsedUrl.href, "_blank", "noopener,noreferrer");
-        } catch {
-          showMessage("The resume URL is invalid.");
+        resumeButton.disabled = true;
+        try {
+          const response = await fetch(
+            `${API_BASE_URL}/applications/${encodeURIComponent(application.id)}/resume`,
+            { headers: { Authorization: "Bearer " + authToken } },
+          );
+          if (!response.ok) {
+            const data = await response.json().catch(() => ({}));
+            throw new Error(data.message || "Could not download the resume.");
+          }
+          const blob = await response.blob();
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = resumeFile.fileName || "resume";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (error) {
+          showMessage(error.message || "Could not download the resume.");
+        } finally {
+          resumeButton.disabled = false;
         }
       };
 

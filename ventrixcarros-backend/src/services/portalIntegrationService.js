@@ -20,6 +20,27 @@ function cleanText(value, max) {
   return trimmed ? trimmed.slice(0, max) : null;
 }
 
+// Skills arrive as a JSON array string (multipart form) or a comma list.
+function parseSkills(value) {
+  let list = value;
+  if (typeof value === "string") {
+    try {
+      list = JSON.parse(value);
+    } catch {
+      list = value.split(",");
+    }
+  }
+  if (!Array.isArray(list)) return [];
+  return [
+    ...new Set(
+      list
+        .filter((skill) => typeof skill === "string")
+        .map((skill) => skill.trim().slice(0, 100))
+        .filter(Boolean)
+    ),
+  ].slice(0, 50);
+}
+
 function normalizeEmail(value) {
   const email = typeof value === "string" ? value.trim().toLowerCase() : "";
   if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -103,9 +124,11 @@ async function findOrCreateCandidate(details) {
     current_role: cleanText(details.currentRole, 120),
   };
 
+  const skills = parseSkills(details.skills);
+
   const [candidate, created] = await Candidate.findOrCreate({
     where: { user_id: user.id },
-    defaults: { user_id: user.id, skills: [], ...profileFields },
+    defaults: { user_id: user.id, skills, ...profileFields },
   });
 
   if (!created) {
@@ -114,6 +137,7 @@ async function findOrCreateCandidate(details) {
     for (const [key, value] of Object.entries(profileFields)) {
       if (value) updates[key] = value;
     }
+    if (skills.length) updates.skills = skills;
     if (Object.keys(updates).length) await candidate.update(updates);
   }
 

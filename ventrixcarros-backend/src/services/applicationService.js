@@ -132,6 +132,7 @@ async function applyToJob(userId, jobId, options = {}) {
         resumeProcessing,
       },
     });
+    await fillProfileFromResume(candidate, resumeProcessing?.extractedData);
   } catch (error) {
     console.error(
       `Resume processing failed for application ${application.id} (status ${error.status || "unknown"}).`
@@ -154,6 +155,25 @@ async function applyToJob(userId, jobId, options = {}) {
 
   return application;
 }
+// Fill only the empty profile fields with what the resume says, so HR sees
+// skills and experience even when the candidate left their profile blank.
+async function fillProfileFromResume(candidate, extracted) {
+  if (!candidate || !extracted) return;
+  try {
+    const updates = {};
+    const currentSkills = Array.isArray(candidate.skills) ? candidate.skills : [];
+    if (!currentSkills.length && Array.isArray(extracted.skills) && extracted.skills.length) {
+      updates.skills = extracted.skills.slice(0, 50);
+    }
+    if (!candidate.phone && extracted.phone) updates.phone = String(extracted.phone).slice(0, 30);
+    if (Object.keys(updates).length && typeof candidate.update === "function") {
+      await candidate.update(updates);
+    }
+  } catch (error) {
+    console.error("Could not fill the candidate profile from the resume:", error.message);
+  }
+}
+
 // Keep the uploaded file so the recruiter can download it later.
 // A storage failure is logged but does not undo the application.
 async function saveApplicationResume(applicationId, file) {

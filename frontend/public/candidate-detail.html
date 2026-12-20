@@ -1500,18 +1500,32 @@
       ? "✓ Shortlisted"
       : "⭐ Shortlist after recruiter review";
 
-    setDetailValue("Application date", formatDate(application.created_at));
+    setDetailValue(
+      "Application date",
+      formatDate(application.created_at || application.createdAt)
+    );
     setDetailValue("Expected salary", candidate.expected_salary);
     setDetailValue("Availability", "Not provided");
     setDetailValue("Owner", "Not available");
     renderApplicationStatus(application);
     setDetailValue("Source", "Company application");
 
-    renderSkills(candidate.skills);
+    // Fall back to what was read from the resume when the profile is blank.
+    const resumeData =
+      (screeningDetails.resumeProcessing &&
+        screeningDetails.resumeProcessing.extractedData) ||
+      {};
+    const profileSkills = Array.isArray(candidate.skills) ? candidate.skills : [];
+    renderSkills(profileSkills.length ? profileSkills : resumeData.skills);
 
     const timeline = document.querySelector(".timeline");
+    const resumeExperience = Array.isArray(resumeData.experience)
+      ? resumeData.experience.filter(Boolean).join("\n")
+      : "";
+    timeline.style.whiteSpace = "pre-line";
     timeline.textContent = candidate.experience ||
-      "Detailed work history is not available in the candidate profile.";
+      resumeExperience ||
+      "Not in the candidate profile yet. Download the resume to see their work history.";
 
     const recommendation = document.querySelector(".recommendation");
     recommendation.querySelector("strong").textContent =
