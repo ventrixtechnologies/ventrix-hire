@@ -372,9 +372,10 @@ function AiAssistant() {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls="aiAssistantPanel"
+        aria-label="AI Assistant"
       >
         <Sparkles aria-hidden="true" size={18} />
-        <span>AI Assistant</span>
+        <span className="ai-assist-fab-text">AI Assistant</span>
       </button>
 
       {open && <div className="ai-assist-backdrop" onClick={() => setOpen(false)} />}

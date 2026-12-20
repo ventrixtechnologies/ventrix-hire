@@ -394,8 +394,33 @@
         border-bottom: 1px solid var(--line);
       }
 
+      /* The menu becomes one swipeable row, like the other dashboard pages. */
+      .sidebar {
+        padding: 12px 12px 8px;
+      }
+
+      .sidebar .brand {
+        margin-bottom: 8px;
+      }
+
       .nav-list {
-        grid-template-columns: repeat(2, 1fr);
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 6px;
+      }
+
+      .nav-list .nav-item {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      .nav-section {
+        display: contents;
+      }
+
+      .nav-section-title {
+        display: none;
       }
 
       .content-grid {
@@ -408,7 +433,6 @@
         width: min(100% - 24px, 1280px);
       }
 
-      .nav-list,
       .metric-grid {
         grid-template-columns: 1fr;
       }
