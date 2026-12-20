@@ -23,6 +23,8 @@ import JobPosting from "./Pages/JobPosting";
 import RenewSubscription from "./Pages/RenewSubscription";
 // Old links such as /jobs.html open the matching page.
 import LegacyHtmlRedirect from "./Pages/LegacyHtmlRedirect";
+// Floating AI assistant shown on every recruiter dashboard page.
+import AiAssistant from "./components/AiAssistant/AiAssistant";
 
 function App() {
   return (
@@ -63,6 +65,7 @@ function App() {
         <Route path="/renew-subscription" element={<RenewSubscription />} />
         <Route path="*" element={<LegacyHtmlRedirect />} />
       </Routes>
+      <AiAssistant />
     </BrowserRouter>
   );
 }

@@ -45,8 +45,11 @@ async function applyToJob(userId, jobId, options = {}) {
     },
   });
 
-  if (existingApplication) {
-    const error = new Error("You have already applied to this job.");
+  // A candidate can apply again only after withdrawing the earlier application.
+  if (existingApplication && existingApplication.status !== "withdrawn") {
+    const error = new Error(
+      "You have already applied to this job. Withdraw that application first if you want to apply again."
+    );
     error.status = 409;
     throw error;
   }
@@ -83,21 +86,35 @@ async function applyToJob(userId, jobId, options = {}) {
   };
 
   let application;
-  try {
-    application = await Application.create({
-      job_id: job.id,
-      candidate_id: candidate.id,
-      company_id: job.company_id,
+  if (existingApplication) {
+    // Reuse the withdrawn row (job and candidate are unique together) and start it fresh.
+    application = await existingApplication.update({
       status: "submitted",
+      ai_score: null,
       screening_details: screeningDetails,
+      shortlist_email_sent_at: null,
+      shortlist_email_status: "not_sent",
     });
-  } catch (error) {
-    if (isDuplicateApplicationError(error)) {
-      const duplicateError = new Error("You have already applied to this job.");
-      duplicateError.status = 409;
-      throw duplicateError;
+    if (!options.resumeFile) {
+      await ApplicationResume.destroy({ where: { application_id: application.id } });
     }
-    throw error;
+  } else {
+    try {
+      application = await Application.create({
+        job_id: job.id,
+        candidate_id: candidate.id,
+        company_id: job.company_id,
+        status: "submitted",
+        screening_details: screeningDetails,
+      });
+    } catch (error) {
+      if (isDuplicateApplicationError(error)) {
+        const duplicateError = new Error("You have already applied to this job.");
+        duplicateError.status = 409;
+        throw duplicateError;
+      }
+      throw error;
+    }
   }
 
   if (!options.resumeFile) return application;
@@ -147,6 +164,8 @@ async function saveApplicationResume(applicationId, file) {
         .replace(/[\\/\r\n"]/g, "_")
         .slice(0, 255) || "resume";
 
+    // A new application replaces any resume kept from a withdrawn one.
+    await ApplicationResume.destroy({ where: { application_id: applicationId } });
     await ApplicationResume.create({
       application_id: applicationId,
       file_name: safeName,

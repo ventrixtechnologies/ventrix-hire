@@ -190,3 +190,55 @@ test("duplicate applications do not trigger another resume processing run", asyn
   );
   assert.equal(processingCalls, 0);
 });
+
+test("a withdrawn application can be submitted again and starts fresh", async (t) => {
+  const ApplicationResume = require("../src/models/ApplicationResume");
+  replace(User, "findByPk", async () => ({
+    id: 4,
+    role: "candidate",
+    email: "candidate@example.com",
+  }), t);
+  replace(Candidate, "findOne", async () => ({ id: 9, user_id: 4 }), t);
+  replace(Job, "findByPk", async () => ({
+    id: 3,
+    company_id: 12,
+    status: "active",
+  }), t);
+  const withdrawn = {
+    id: 21,
+    status: "withdrawn",
+    ai_score: 77,
+    async update(values) {
+      Object.assign(this, values);
+      return this;
+    },
+  };
+  replace(Application, "findOne", async () => withdrawn, t);
+  replace(Application, "create", async () => {
+    throw new Error("A new row must not be created.");
+  }, t);
+  let removedResumes = 0;
+  replace(ApplicationResume, "destroy", async () => {
+    removedResumes += 1;
+  }, t);
+
+  const result = await applicationService.applyToJob(4, 3);
+
+  assert.equal(result.id, 21);
+  assert.equal(result.status, "submitted");
+  assert.equal(result.ai_score, null);
+  assert.equal(result.screening_details.resumeProcessing.status, "manual_review");
+  assert.equal(removedResumes, 1);
+});
+
+test("an active application still blocks a second one", async (t) => {
+  replace(User, "findByPk", async () => ({ id: 4, role: "candidate" }), t);
+  replace(Candidate, "findOne", async () => ({ id: 9, user_id: 4 }), t);
+  replace(Job, "findByPk", async () => ({ id: 3, company_id: 12, status: "active" }), t);
+  replace(Application, "findOne", async () => ({ id: 21, status: "reviewing" }), t);
+
+  await assert.rejects(
+    applicationService.applyToJob(4, 3),
+    (error) => error.status === 409 && /Withdraw/.test(error.message)
+  );
+});
