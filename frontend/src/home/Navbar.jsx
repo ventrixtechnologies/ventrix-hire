@@ -65,7 +65,7 @@ function Navbar() {
             <Link to="/" onClick={closeMenu}>
               <img
                 src={ventrixLogo}
-                alt="VentrixCarros Logo"
+                alt="VentrixHire Logo"
                 className="brand-logo"
               />
             </Link>

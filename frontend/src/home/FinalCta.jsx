@@ -2,16 +2,20 @@ import { useNavigate } from "react-router-dom";
 function FinalCta() {
   const navigate = useNavigate();
   return (
-    <section class="final-cta">
-      <div class="container">
+    <section className="final-cta">
+      <div className="container">
         <h2>Start hiring smarter today</h2>
         <p>
           Create your company account, activate your subscription, and manage
           your complete hiring workflow with AI.
         </p>
-        <p onClick={() => navigate("/signup")} class="btn btn-primary">
+        <button
+          type="button"
+          onClick={() => navigate("/signup")}
+          className="get-started-btn"
+        >
           Get started now
-        </p>
+        </button>
       </div>
     </section>
   );

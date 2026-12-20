@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Search } from "lucide-react";
 import { useInterviews } from "./useInterviews";
 import "./interview.css";
 
@@ -29,6 +30,7 @@ function InterviewContent() {
   const [formMessage, setFormMessage] = useState("");
   const [formError, setFormError] = useState(false);
   const [emailDialogOpen, setEmailDialogOpen] = useState(false);
+  const emailDialogRef = useRef(null);
   const [emailStatus, setEmailStatus] = useState("");
   const [emailError, setEmailError] = useState(false);
 
@@ -48,6 +50,14 @@ function InterviewContent() {
     subject: "",
     body: "",
   });
+
+  useEffect(() => {
+    const dialog = emailDialogRef.current;
+
+    if (emailDialogOpen && dialog && !dialog.open) {
+      dialog.showModal();
+    }
+  }, [emailDialogOpen]);
 
   const updateForm = (name, value) => {
     setFormValues((current) => ({ ...current, [name]: value }));
@@ -380,7 +390,7 @@ function InterviewContent() {
 
         <section className="interview-toolbar reveal-up">
           <div className="interview-search">
-            <span aria-hidden="true">⌕</span>
+            <Search className="search-icon" aria-hidden="true" size={18} />
             <input
               type="search"
               placeholder="Search candidate, job, or interviewer..."
@@ -708,9 +718,13 @@ function InterviewContent() {
 
         {emailDialogOpen && (
           <dialog
-            open
+            ref={emailDialogRef}
             className="email-generator-dialog"
             aria-labelledby="emailGeneratorTitle"
+            onCancel={(event) => {
+              event.preventDefault();
+              setEmailDialogOpen(false);
+            }}
           >
             <section className="panel email-generator-panel">
               <div className="panel-head">

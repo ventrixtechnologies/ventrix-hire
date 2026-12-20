@@ -3,18 +3,21 @@
 ========================================= */
 
 .company-page {
-    --company-navy: #050a30;
-    --company-blue: #2c83f8;
-    --company-royal: #274cdc;
-    --company-muted: #64748b;
-    --company-border: #e5eaf5;
-    --company-bg: #f7f9ff;
+    --company-navy: #17233f;
+    --company-blue: #4263eb;
+    --company-royal: #5b4bdb;
+    --company-muted: #64728a;
+    --company-border: #e2e8f2;
+    --company-bg: #f5f7fc;
 
     min-width: 0;
     color: var(--company-navy);
+    background:
+        radial-gradient(850px 460px at 90% -8%, rgba(91, 75, 219, 0.07), transparent 68%),
+        linear-gradient(180deg, #f9faff 0%, var(--company-bg) 100%);
 }
 
-.company-page .page-wrap {
+.company-page.page-wrap {
     width: 100%;
     padding: 30px;
 }
@@ -221,13 +224,15 @@
     padding: 23px;
     background: #fff;
     border: 1px solid var(--company-border);
-    border-radius: 17px;
-    box-shadow: 0 5px 20px rgba(5, 10, 48, 0.035);
-    transition: box-shadow 0.2s ease;
+    border-radius: 20px;
+    box-shadow: 0 8px 26px rgba(23, 35, 63, 0.045);
+    transition: box-shadow 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
 }
 
 .company-page .panel:hover {
-    box-shadow: 0 9px 26px rgba(5, 10, 48, 0.055);
+    border-color: #d5def2;
+    box-shadow: 0 13px 32px rgba(23, 35, 63, 0.075);
+    transform: translateY(-2px);
 }
 
 .company-page .panel-head {
@@ -710,6 +715,20 @@
     cursor: pointer;
 }
 
+.company-page .btn svg,
+.company-page .company-message svg,
+.company-page .ai-icon svg,
+.company-page .preview-close svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    stroke-width: 2;
+}
+
+.company-page .ai-icon svg {
+    color: var(--company-blue);
+}
+
 .company-page .preview-company-brand {
     display: flex;
     align-items: center;
@@ -848,7 +867,7 @@
 }
 
 @media (max-width: 700px) {
-    .company-page .page-wrap {
+    .company-page.page-wrap {
         padding: 22px 15px 40px;
     }
 
@@ -884,7 +903,7 @@
 }
 
 @media (max-width: 460px) {
-    .company-page .page-wrap {
+    .company-page.page-wrap {
         padding-right: 12px;
         padding-left: 12px;
     }

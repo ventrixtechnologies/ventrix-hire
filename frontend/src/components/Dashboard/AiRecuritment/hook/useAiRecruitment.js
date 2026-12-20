@@ -1,12 +1,16 @@
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 /* API helpers                                                         */
-const getApiBase = () =>
-  (
-    import.meta.env.VITE_API_BASE_URL ||
-    window.APP_CONFIG?.API_BASE_URL ||
-    ""
-  ).replace(/\/+$/, "");
+const getApiBase = () => {
+  const baseUrl = import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL;
+
+  if (typeof baseUrl !== "string" || !baseUrl.trim()) {
+    throw new Error("VITE_API_BASE_URL is missing from the frontend environment.");
+  }
+
+  return baseUrl.trim().replace(/\/+$/, "");
+};
 const getToken = () => localStorage.getItem("ventrixcarrosToken");
 
 async function readApiResponse(response) {
@@ -364,6 +368,8 @@ const JOB_TEMPLATE = {
  * Call it once inside <AiRecruitmentContent />.
  */
 export default function useAiRecruitment() {
+  const navigate = useNavigate();
+
   useEffect(() => {
     let cancelled = false;
     const cleanups = [];
@@ -609,8 +615,7 @@ export default function useAiRecruitment() {
           `Screening complete: ${summary.screened} application${summary.screened === 1 ? "" : "s"}. Opening Candidates…`,
         );
         screeningProgress.hidden = true;
-        window.location.href =
-          "/candidates?jobId=" + encodeURIComponent(jobId);
+        navigate(`/candidates?jobId=${encodeURIComponent(jobId)}`);
       } catch (error) {
         setScreeningStatus(
           error.message || "Screening failed. Please try again.",
@@ -912,5 +917,5 @@ export default function useAiRecruitment() {
       cancelled = true;
       cleanups.forEach((fn) => fn());
     };
-  }, []);
+  }, [navigate]);
 }

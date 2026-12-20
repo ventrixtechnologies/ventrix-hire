@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useJobs, formatJobType } from "./hook/useJobs";
+import { Link } from "react-router-dom";
 
 function CompanyLogo({ logo, companyName }) {
   const [imageError, setImageError] = useState(false);
@@ -123,14 +124,13 @@ function JobRow({ job, onChangeStatus, updatingJobId }) {
 
       <td>
         <div className="job-actions">
-          <a
-            href={`job-detail.html?id=${encodeURIComponent(jobId || "")}`}
+          <Link
+            to={`/job-details/${encodeURIComponent(jobId || "")}`}
             className="action-btn view-btn"
             title="View job details"
-            aria-label="View job details"
           >
-            <span>View</span>
-          </a>
+            View
+          </Link>
 
           <button
             type="button"
@@ -229,10 +229,7 @@ function JobsContent() {
         {/* Page Header */}
         <section className="page-head">
           <div className="page-heading-content">
-            <span className="page-eyebrow">
-              <span className="eyebrow-dot" />
-              RECRUITMENT MANAGEMENT
-            </span>
+            <span className="page-eyebrow" />
 
             <h1 className="page-heading">Manage Jobs</h1>
 
@@ -253,10 +250,10 @@ function JobsContent() {
               Refresh
             </button>
 
-            <a href="/job-posting" className="btn btn-primary">
+            <Link to={"/job-posting"} className="btn btn-primary">
               <span>＋</span>
               Post New Job
-            </a>
+            </Link>
           </div>
         </section>
 
@@ -428,9 +425,9 @@ function JobsContent() {
                   Clear Filters
                 </button>
               ) : (
-                <a href="/job-posting" className="btn btn-primary">
+                <Link to={"/job-posting"} className="btn btn-primary">
                   + Post Your First Job
-                </a>
+                </Link>
               )}
             </div>
           ) : (
@@ -487,13 +484,13 @@ function JobsContent() {
               recruitment process.
             </p>
 
-            <a
-              href="/ai-recruitment#job-description-generator"
+            <Link
+              to="/ai-recruitment#job-description-generator"
               className="btn btn-ai"
             >
               Explore AI Recruitment
               <span>→</span>
-            </a>
+            </Link>
           </div>
 
           <div className="jobs-ai-banner-visual" aria-hidden="true">

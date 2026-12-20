@@ -1,9 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Search } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 
 function ShortlistedContent() {
-  const API_BASE_URL =
-    import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL;
+  const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL || "").replace(/\/+$/, "");
+
   const token = localStorage.getItem("ventrixcarrosToken");
+  const navigate = useNavigate();
 
   const [shortlistEntries, setShortlistEntries] = useState([]);
   const [applications, setApplications] = useState([]);
@@ -19,8 +22,8 @@ function ShortlistedContent() {
   const logOut = useCallback(() => {
     localStorage.removeItem("ventrixcarrosToken");
     localStorage.removeItem("ventrixcarrosUser");
-    window.location.href = "/login";
-  }, []);
+    navigate("/login", { replace: true });
+  }, [navigate]);
 
   // Candidate details
   const getCandidate = (entry) => entry.candidate || entry.Candidate || {};
@@ -165,6 +168,7 @@ function ShortlistedContent() {
       );
     } catch (err) {
       console.error("Loading shortlist failed:", err);
+
       setError(
         err.message ||
           "Could not load your shortlist. Please refresh the page.",
@@ -222,8 +226,11 @@ function ShortlistedContent() {
 
     return {
       total: shortlistEntries.length,
+
       highMatch: scores.filter((score) => score !== null && score >= 85).length,
+
       jobsRepresented: new Set(jobIds).size,
+
       missingScore: scores.filter((score) => score === null).length,
     };
   }, [shortlistEntries, getScore]);
@@ -286,11 +293,6 @@ function ShortlistedContent() {
     window.location.href = `candidate-detail.html?applicationId=${encodeURIComponent(
       applicationId,
     )}`;
-  };
-
-  // Navigate to interviews
-  const goToInterviews = () => {
-    window.location.href = "/interviews";
   };
 
   // CSV cell formatting
@@ -376,13 +378,9 @@ function ShortlistedContent() {
           </div>
 
           <div className="head-actions">
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={goToInterviews}
-            >
+            <Link to="/interviews" className="btn btn-primary">
               🎤 Schedule interviews
-            </button>
+            </Link>
 
             <button
               type="button"
@@ -425,7 +423,7 @@ function ShortlistedContent() {
         {/* Filters */}
         <section className="filters reveal-up delay-2">
           <div className="search-wrap shortlist-search">
-            <span className="search-icon">⌕</span>
+            <Search className="search-icon" aria-hidden="true" size={18} />
 
             <input
               type="search"
@@ -501,6 +499,7 @@ function ShortlistedContent() {
             <div className="empty-state-icon">!</div>
             <h3>Unable to load shortlist</h3>
             <p>{error}</p>
+
             <button
               type="button"
               className="btn btn-primary btn-sm"
@@ -577,17 +576,18 @@ function ShortlistedContent() {
                     animationDelay: `${Math.min(index * 0.04, 0.4)}s`,
                   }}
                 >
-                  <span className="star-badge">★ Shortlisted</span>
-
                   <div className="candidate-top">
                     <div className="candidate-avatar">
                       {getInitials(candidate.name)}
                     </div>
 
-                    <div>
-                      <h3 className="candidate-name">
-                        {candidate.name || "Candidate"}
-                      </h3>
+                    <div className="candidate-summary">
+                      <div className="candidate-title-row">
+                        <h3 className="candidate-name">
+                          {candidate.name || "Candidate"}
+                        </h3>
+                        <span className="star-badge">★ Shortlisted</span>
+                      </div>
 
                       <p className="candidate-role">
                         {candidate.current_role ||
@@ -625,7 +625,9 @@ function ShortlistedContent() {
                       skills.map((skill, skillIndex) => (
                         <span
                           className="skill-tag"
-                          key={`${typeof skill === "string" ? skill : skill.name}-${skillIndex}`}
+                          key={`${
+                            typeof skill === "string" ? skill : skill.name
+                          }-${skillIndex}`}
                         >
                           {typeof skill === "string"
                             ? skill
@@ -647,13 +649,9 @@ function ShortlistedContent() {
                       View profile
                     </button>
 
-                    <button
-                      type="button"
-                      className="btn btn-primary btn-sm"
-                      onClick={goToInterviews}
-                    >
+                    <Link to="/interviews" className="btn btn-primary btn-sm">
                       Interview
-                    </button>
+                    </Link>
                   </div>
                 </article>
               );

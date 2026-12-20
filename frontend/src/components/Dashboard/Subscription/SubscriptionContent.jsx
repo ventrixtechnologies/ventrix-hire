@@ -1,10 +1,24 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  Check,
+  CircleAlert,
+  CreditCard,
+  Download,
+  Briefcase,
+  MessageCircle,
+  ShieldCheck,
+  Sparkles,
+  UsersRound,
+  X,
+} from "lucide-react";
 
-const API_BASE_URL =
+const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
   window.APP_CONFIG?.API_BASE_URL ||
-  "http://localhost:5000/api";
+  "http://localhost:5000/api"
+).replace(/\/+$/, "");
 
 function formatMoney(amount, currency = "INR") {
   const value = Number(amount);
@@ -102,6 +116,7 @@ function loadRazorpayScript() {
 
 function SubscriptionContent() {
   const navigate = useNavigate();
+  const shouldReduceMotion = useReducedMotion();
 
   const [availablePlans, setAvailablePlans] = useState([]);
   const [currentSubscription, setCurrentSubscription] = useState(null);
@@ -122,6 +137,10 @@ function SubscriptionContent() {
 
   const apiRequest = useCallback(
     async (path, options = {}) => {
+      if (!API_BASE_URL) {
+        throw new Error("VITE_API_BASE_URL is missing from the frontend environment.");
+      }
+
       const response = await fetch(`${API_BASE_URL}${path}`, {
         ...options,
         headers: {
@@ -279,10 +298,6 @@ function SubscriptionContent() {
   const subscriptionSubtitle = currentPlan
     ? "Subscription details from your backend."
     : "No active subscription found for your company.";
-
-  // =========================================
-  // RAZORPAY PAYMENT
-  // =========================================
 
   const subscribeToPlan = async (planId) => {
     if (paymentLoading) return;
@@ -539,7 +554,7 @@ function SubscriptionContent() {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VentrixCarros Invoice</title>
+  <title>VentrixHire Invoice</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -572,7 +587,7 @@ function SubscriptionContent() {
 </head>
 <body>
   <button onclick="window.print()">Print / Save as PDF</button>
-  <h1>VentrixCarros Invoice</h1>
+  <h1>VentrixHire Invoice</h1>
   <p>Invoice number: ${escapeHTML(invoiceNumber)}</p>
   <p>Issued: ${escapeHTML(
     formatDate(invoice.issued_at || payment.created_at),
@@ -617,7 +632,15 @@ function SubscriptionContent() {
   // =========================================
 
   return (
-    <main className="subscription-page">
+    <motion.main
+      className="subscription-page"
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: shouldReduceMotion ? 0 : 0.35,
+        ease: "easeOut",
+      }}
+    >
       <div className="page-wrap">
         <div className="container">
           {/* PAGE HEADER */}
@@ -637,7 +660,8 @@ function SubscriptionContent() {
                 type="button"
                 onClick={downloadLatestInvoice}
               >
-                📥 Download invoice
+                <Download aria-hidden="true" />
+                Download invoice
               </button>
 
               <button
@@ -645,12 +669,13 @@ function SubscriptionContent() {
                 type="button"
                 onClick={() =>
                   showPageMessage(
-                    "Please contact your VentrixCarros administrator for support.",
+                    "Please contact your VentrixHire administrator for support.",
                     "success",
                   )
                 }
               >
-                💬 Contact support
+                <MessageCircle aria-hidden="true" />
+                Contact support
               </button>
             </div>
           </div>
@@ -666,7 +691,13 @@ function SubscriptionContent() {
               }`}
               role="status"
             >
-              <span>{pageMessage.type === "success" ? "✓" : "!"}</span>
+              <span>
+                {pageMessage.type === "success" ? (
+                  <Check aria-hidden="true" />
+                ) : (
+                  <CircleAlert aria-hidden="true" />
+                )}
+              </span>
 
               <p>{pageMessage.message}</p>
 
@@ -675,7 +706,7 @@ function SubscriptionContent() {
                 onClick={() => setPageMessage(null)}
                 aria-label="Dismiss message"
               >
-                ×
+                <X aria-hidden="true" />
               </button>
             </div>
           )}
@@ -799,7 +830,12 @@ function SubscriptionContent() {
 
                 <div className="usage-row">
                   <div className="usage-card">
-                    <div className="usage-label">Active jobs</div>
+                    <div className="usage-top">
+                      <div className="usage-label">Active jobs</div>
+                      <span className="usage-icon">
+                        <Briefcase aria-hidden="true" />
+                      </span>
+                    </div>
 
                     <div className="usage-value">{activeJobs}</div>
 
@@ -807,7 +843,12 @@ function SubscriptionContent() {
                   </div>
 
                   <div className="usage-card">
-                    <div className="usage-label">AI screenings</div>
+                    <div className="usage-top">
+                      <div className="usage-label">AI screenings</div>
+                      <span className="usage-icon usage-icon-violet">
+                        <Sparkles aria-hidden="true" />
+                      </span>
+                    </div>
 
                     <div className="usage-value">—</div>
 
@@ -817,7 +858,12 @@ function SubscriptionContent() {
                   </div>
 
                   <div className="usage-card">
-                    <div className="usage-label">Team members</div>
+                    <div className="usage-top">
+                      <div className="usage-label">Team members</div>
+                      <span className="usage-icon usage-icon-teal">
+                        <UsersRound aria-hidden="true" />
+                      </span>
+                    </div>
 
                     <div className="usage-value">{teamLimitText}</div>
 
@@ -902,7 +948,9 @@ function SubscriptionContent() {
                                   className="plan-feature"
                                   key={`${plan.id}-${index}`}
                                 >
-                                  <span>✓</span>
+                                  <span>
+                                    <Check aria-hidden="true" />
+                                  </span>
                                   {feature}
                                 </div>
                               ))}
@@ -948,21 +996,20 @@ function SubscriptionContent() {
                   </div>
 
                   <span className="payment-secure-badge">
-                    <span>✓</span> Secure
+                    <ShieldCheck aria-hidden="true" /> Secure
                   </span>
                 </div>
 
                 <div className="payment-row">
                   <div className="payment-method-icon">
-                    <span>₹</span>
+                    <CreditCard aria-hidden="true" />
                   </div>
 
                   <div className="payment-info">
                     <strong>Secure payment checkout</strong>
 
                     <span>
-                      Choose your preferred payment method during Razorpay
-                      checkout.
+                      Choose your preferred payment method during Razorpay checkout.
                     </span>
                   </div>
                 </div>
@@ -1072,7 +1119,7 @@ function SubscriptionContent() {
           </div>
         </div>
       </div>
-    </main>
+    </motion.main>
   );
 }
 

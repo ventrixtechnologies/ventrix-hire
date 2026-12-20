@@ -3,17 +3,19 @@
 ========================================= */
 
 .subscription-page {
-    --sub-navy: #050a30;
-    --sub-blue: #2c83f8;
-    --sub-royal: #274cdc;
-    --sub-muted: #64748b;
-    --sub-border: #e5eaf5;
-    --sub-bg: #f6f8fd;
+    --sub-navy: #17233f;
+    --sub-blue: #4263eb;
+    --sub-royal: #5b4bdb;
+    --sub-muted: #64728a;
+    --sub-border: #e2e8f2;
+    --sub-bg: #f5f7fc;
     --sub-white: #ffffff;
 
     min-width: 0;
     min-height: 100vh;
-    background: var(--sub-bg);
+    background:
+        radial-gradient(850px 460px at 90% -8%, rgba(91, 75, 219, 0.08), transparent 68%),
+        linear-gradient(180deg, #f9faff 0%, var(--sub-bg) 100%);
     color: var(--sub-navy);
 }
 
@@ -250,16 +252,16 @@
     overflow: hidden;
     background: var(--sub-white);
     border: 1px solid var(--sub-border);
-    border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(5, 10, 48, 0.035);
+    border-radius: 20px;
+    box-shadow: 0 8px 26px rgba(23, 35, 63, 0.045);
     transition:
         box-shadow 0.25s ease,
         border-color 0.25s ease;
 }
 
 .subscription-page .panel:hover {
-    border-color: #d9e4fa;
-    box-shadow: 0 10px 28px rgba(5, 10, 48, 0.055);
+    border-color: #d5def2;
+    box-shadow: 0 13px 32px rgba(23, 35, 63, 0.075);
 }
 
 .subscription-page .panel-head {
@@ -389,6 +391,43 @@
     font-weight: 700;
 }
 
+.subscription-page .usage-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.subscription-page .usage-icon {
+    display: grid;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    color: #4263eb;
+    background: #edf1ff;
+    border: 1px solid #e0e6ff;
+    border-radius: 11px;
+}
+
+.subscription-page .usage-icon svg {
+    width: 17px;
+    height: 17px;
+    stroke-width: 1.9;
+}
+
+.subscription-page .usage-icon-violet {
+    color: #664dd5;
+    background: #f2efff;
+    border-color: #e7e1ff;
+}
+
+.subscription-page .usage-icon-teal {
+    color: #0e8c82;
+    background: #eaf9f6;
+    border-color: #d3f0e9;
+}
+
 .subscription-page .usage-value {
     margin-top: 11px;
     color: var(--sub-navy);
@@ -442,6 +481,20 @@
     transform: translateY(-4px);
     border-color: #a9c8ff;
     box-shadow: 0 12px 28px rgba(44, 131, 248, 0.09);
+}
+
+.subscription-page .btn svg,
+.subscription-page .subscription-message svg,
+.subscription-page .plan-feature svg,
+.subscription-page .payment-secure-badge svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    stroke-width: 2;
+}
+
+.subscription-page .page-title-large {
+    color: #17233f;
 }
 
 .subscription-page .available-plan-card.current-plan-card {

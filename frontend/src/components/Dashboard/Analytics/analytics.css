@@ -41,6 +41,10 @@
     margin-top: 18px;
 }
 
+.analytics-page .analytics-insights-grid {
+    align-items: start;
+}
+
 .analytics-page .analytics-grid>.panel,
 .analytics-page>.main-content>.page-wrap .panel {
     min-width: 0;

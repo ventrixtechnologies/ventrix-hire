@@ -4,7 +4,7 @@ import ventrixlogomark from "../../assets/ventrix-logo-mark.png";
 function LoginForm() {
   const navigate = useNavigate();
 
-  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+  const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL || "").replace(/\/+$/, "");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -38,9 +38,9 @@ function LoginForm() {
       destination = "/company-profile";
     } else if (onboardingStep === "subscription") {
       destination = "/subscription#availablePlans";
-    } else if (returnAfterLogin === "payment.html") {
+    } else if (returnAfterLogin === "/payment") {
       destination = "/payment";
-    } else if (user?.role === "recruiter" || user?.role === "company_admin") {
+    } else {
       shouldCheckSubscription = true;
     }
 
@@ -72,7 +72,7 @@ function LoginForm() {
         }
 
         if (!data.subscription) {
-          destination = "/subscription-expired";
+          destination = "/renew-subscription";
         }
       } catch (error) {
         showMessage(
@@ -192,15 +192,15 @@ function LoginForm() {
             <img
               className="form-logo"
               src={ventrixlogomark}
-              alt="VentrixCarros Logo"
+              alt="VentrixHire Logo"
             />
           </div>
-          <h1 className="login-title">Log in to VentrixCarros</h1>
+          <h1 className="login-title">Log in to VentrixHire</h1>
           <p className="login-sub">Access your company hiring dashboard</p>
           <div className="value-prop">
-            <h2>Why companies use VentrixCarros</h2>
+            <h2>Why companies use VentrixHire</h2>
             <p>
-              VentrixCarros brings jobs, candidates, applications, interviews,
+              VentrixHire brings jobs, candidates, applications, interviews,
               and hiring insights into one clean dashboard. Recruiters save time
               on manual screening, collaborate faster, and make data-driven
               hiring decisions — from first application to final offer.

@@ -1,16 +1,15 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
+import { Check, CircleAlert, Eye, Info, Save, X } from "lucide-react";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ||
-  window.APP_CONFIG?.API_BASE_URL ||
-  "http://localhost:5000/api";
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL || "").replace(/\/+$/, "");
 
 const DEFAULT_BRAND_COLORS = {
-  primary: "#2c83f8",
-  secondary: "#274cdc",
-  accent: "#1c19b8",
-  dark: "#050a30",
+  primary: "#4263eb",
+  secondary: "#5b4bdb",
+  accent: "#20b7a7",
+  dark: "#17233f",
 };
 
 const INITIAL_FORM = {
@@ -24,6 +23,7 @@ const INITIAL_FORM = {
 
 function CompanyContent() {
   const navigate = useNavigate();
+  const shouldReduceMotion = useReducedMotion();
   const token = localStorage.getItem("ventrixcarrosToken");
 
   const [company, setCompany] = useState(null);
@@ -57,6 +57,10 @@ function CompanyContent() {
 
   const apiRequest = useCallback(
     async (path, options = {}) => {
+      if (!API_BASE_URL) {
+        throw new Error("VITE_API_BASE_URL is missing from the frontend environment.");
+      }
+
       const response = await fetch(`${API_BASE_URL}${path}`, {
         ...options,
         headers: {
@@ -516,7 +520,15 @@ function CompanyContent() {
   // =========================================
 
   return (
-    <main className="page-wrap company-page">
+    <motion.main
+      className="page-wrap company-page"
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: shouldReduceMotion ? 0 : 0.35,
+        ease: "easeOut",
+      }}
+    >
       <div className="container">
         {/* PAGE HEADER */}
 
@@ -536,7 +548,8 @@ function CompanyContent() {
               onClick={openProfilePreview}
               disabled={!company}
             >
-              👁️ Preview public profile
+              <Eye aria-hidden="true" />
+              Preview public profile
             </button>
 
             <button
@@ -545,7 +558,14 @@ function CompanyContent() {
               form="companyForm"
               disabled={saving || loading}
             >
-              {saving ? "Saving..." : "💾 Save changes"}
+              {saving ? (
+                "Saving..."
+              ) : (
+                <>
+                  <Save aria-hidden="true" />
+                  Save changes
+                </>
+              )}
             </button>
           </div>
         </div>
@@ -559,7 +579,13 @@ function CompanyContent() {
             }`}
             role="status"
           >
-            <span>{message.type === "success" ? "✓" : "!"}</span>
+            <span>
+              {message.type === "success" ? (
+                <Check aria-hidden="true" />
+              ) : (
+                <CircleAlert aria-hidden="true" />
+              )}
+            </span>
             <p>{message.text}</p>
 
             <button
@@ -567,7 +593,7 @@ function CompanyContent() {
               onClick={() => setMessage(null)}
               aria-label="Dismiss message"
             >
-              ×
+              <X aria-hidden="true" />
             </button>
           </div>
         )}
@@ -931,7 +957,9 @@ function CompanyContent() {
               {/* INFORMATION NOTICE */}
 
               <div className="ai-suggest">
-                <div className="ai-icon">ℹ️</div>
+                <div className="ai-icon">
+                  <Info aria-hidden="true" />
+                </div>
 
                 <div className="ai-text">
                   <strong>Profile fields</strong>
@@ -1137,7 +1165,7 @@ function CompanyContent() {
                 onClick={() => setShowPreview(false)}
                 aria-label="Close preview"
               >
-                ×
+                <X aria-hidden="true" />
               </button>
             </div>
 
@@ -1203,7 +1231,7 @@ function CompanyContent() {
           </section>
         </div>
       )}
-    </main>
+    </motion.main>
   );
 }
 

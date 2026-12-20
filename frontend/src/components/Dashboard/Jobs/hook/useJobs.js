@@ -14,11 +14,7 @@ export function formatJobType(value) {
 const getToken = () => localStorage.getItem("ventrixcarrosToken");
 
 export function useJobs() {
-  const API_BASE_URL = (
-    import.meta.env.VITE_API_BASE_URL ||
-    window.APP_CONFIG?.API_BASE_URL ||
-    ""
-  ).replace(/\/+$/, "");
+  const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL || "").replace(/\/+$/, "");
 
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);

@@ -1,32 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { Search } from "lucide-react";
+import NotificationsDropdown from "../NotificationsDropdown";
+import ProfileDropdown from "../ProfileDropdown";
 
 function InterviewTopbar() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [showProfile, setShowProfile] = useState(false);
-  const [showNotifications, setShowNotifications] = useState(false);
-
-  // Logout
-  const handleLogout = () => {
-    localStorage.removeItem("ventrixcarrosToken");
-    localStorage.removeItem("ventrixcarrosUser");
-  };
 
   // Search
   const handleSearchChange = (event) => {
     setSearchQuery(event.target.value);
-  };
-
-  // Profile dropdown
-  const toggleProfile = () => {
-    setShowProfile((previous) => !previous);
-    setShowNotifications(false);
-  };
-
-  // Notification dropdown
-  const toggleNotifications = () => {
-    setShowNotifications((previous) => !previous);
-    setShowProfile(false);
   };
 
   return (
@@ -44,9 +27,7 @@ function InterviewTopbar() {
 
           {/* Search */}
           <div className="search-wrap">
-            <span className="search-icon" aria-hidden="true">
-              🔎
-            </span>
+            <Search className="search-icon" aria-hidden="true" size={18} />
 
             <input
               id="interviewSearch"
@@ -61,99 +42,11 @@ function InterviewTopbar() {
 
           {/* Right Section */}
           <div className="nav-right">
-            {/* Notifications */}
-            <button
-              className="icon-btn"
-              id="notificationButton"
-              type="button"
-              title="Notifications"
-              aria-label="Notifications"
-              aria-expanded={showNotifications}
-              onClick={toggleNotifications}
-            >
-              🔔
-            </button>
-
-            {/* Profile */}
-            <div className="profile-wrap">
-              <button
-                className="avatar-btn"
-                id="profileButton"
-                type="button"
-                title="Profile"
-                aria-label="Company profile"
-                aria-expanded={showProfile}
-                onClick={toggleProfile}
-              >
-                VC
-              </button>
-
-              {showProfile && (
-                <div className="profile-panel" id="profilePanel">
-                  <div className="profile-header">
-                    <div className="profile-avatar">VC</div>
-
-                    <div>
-                      <strong>VentrixCarros</strong>
-                      <span>Company Account</span>
-                    </div>
-                  </div>
-
-                  <div className="profile-divider"></div>
-
-                  <Link
-                    to="/company-profile"
-                    className="profile-item"
-                    onClick={() => setShowProfile(false)}
-                  >
-                    <span>🏢</span>
-                    Company Profile
-                  </Link>
-
-                  <Link
-                    to="/settings"
-                    className="profile-item"
-                    onClick={() => setShowProfile(false)}
-                  >
-                    <span>⚙️</span>
-                    Settings
-                  </Link>
-
-                  <Link
-                    to="/login"
-                    className="profile-item profile-logout"
-                    onClick={handleLogout}
-                  >
-                    <span>↪</span>
-                    Logout
-                  </Link>
-                </div>
-              )}
-            </div>
+            <NotificationsDropdown />
+            <ProfileDropdown />
           </div>
         </div>
       </header>
-
-      {/* Notification Panel */}
-      {showNotifications && (
-        <div className="notification-panel" id="notificationPanel">
-          <div className="notification-header">
-            <strong>Notifications</strong>
-
-            <button
-              id="markNotificationsRead"
-              type="button"
-              onClick={() => setShowNotifications(false)}
-            >
-              Mark all as read
-            </button>
-          </div>
-
-          <div className="notification-empty" style={{ display: "block" }}>
-            No notifications available yet
-          </div>
-        </div>
-      )}
     </>
   );
 }

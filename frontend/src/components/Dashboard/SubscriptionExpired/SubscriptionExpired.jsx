@@ -1,11 +1,15 @@
-import { useCallback, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "./subExpired.css";
+
 function SubscriptionExpired() {
   const navigate = useNavigate();
 
   const [statusMessage, setStatusMessage] = useState("");
   const [checking, setChecking] = useState(false);
+
+  // Ref guard: prevents overlapping requests without re-creating the callback
+  const checkingRef = useRef(false);
 
   const logout = useCallback(() => {
     localStorage.removeItem("ventrixcarrosToken");
@@ -22,19 +26,21 @@ function SubscriptionExpired() {
       return;
     }
 
-    const apiBaseUrl = (
-      import.meta.env.VITE_API_BASE_URL ||
-      window.APP_CONFIG?.API_BASE_URL ||
-      ""
-    ).replace(/\/+$/, "");
+    const configuredApiBaseUrl =
+      import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL;
+    const apiBaseUrl =
+      typeof configuredApiBaseUrl === "string"
+        ? configuredApiBaseUrl.trim().replace(/\/+$/, "")
+        : "";
 
     if (!apiBaseUrl) {
       setStatusMessage("API configuration is missing. Please try again later.");
       return;
     }
 
-    if (checking) return;
+    if (checkingRef.current) return;
 
+    checkingRef.current = true;
     setChecking(true);
 
     try {
@@ -89,9 +95,10 @@ function SubscriptionExpired() {
         "Unable to verify your subscription. Please check your connection and try again.",
       );
     } finally {
+      checkingRef.current = false;
       setChecking(false);
     }
-  }, [checking, logout, navigate]);
+  }, [logout, navigate]);
 
   useEffect(() => {
     checkSubscription();
@@ -128,7 +135,7 @@ function SubscriptionExpired() {
       <div className="container">
         <div className="brand">
           <span className="brand-icon">V</span>
-          VentrixCarros
+          VentrixHire
         </div>
 
         <section className="lock-card">
@@ -156,7 +163,7 @@ function SubscriptionExpired() {
 
           <p className="description" id="lockDescription">
             Your subscription is inactive or expired. Renew your subscription to
-            continue using VentrixCarros recruitment services.
+            continue using VentrixHire recruitment services.
           </p>
 
           <div className="information">
@@ -169,10 +176,10 @@ function SubscriptionExpired() {
             </p>
           </div>
 
-          <a href="/subscription" className="renew-button">
+          <Link to={"/renew-subscription"} className="renew-button">
             Renew Subscription
             <span>→</span>
-          </a>
+          </Link>
 
           <button type="button" className="logout-button" onClick={logout}>
             <span>↪</span>
@@ -190,7 +197,7 @@ function SubscriptionExpired() {
         </section>
 
         <div className="footer">
-          <span>VentrixCarros</span>
+          <span>VentrixHire</span>
           <span>—</span>
           AI Recruitment Platform
         </div>

@@ -1,0 +1,126 @@
+header.topbar .topbar-inner {
+  gap: 16px;
+}
+
+header.topbar .topbar-left {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+header.topbar .search-wrap {
+  position: relative;
+  display: block;
+  flex: 1 1 320px;
+  width: min(440px, 100%);
+  min-width: 180px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+header.topbar .search-input,
+.shortlist-search .search-input,
+.interviews-content .interview-search input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 16px 0 43px;
+  color: #17233c;
+  background: #f8faff;
+  border: 1px solid #e0e6f1;
+  border-radius: 999px;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+header.topbar .search-input::placeholder,
+.shortlist-search .search-input::placeholder,
+.interviews-content .interview-search input::placeholder {
+  color: #8996aa;
+  opacity: 1;
+}
+
+header.topbar .search-input:hover,
+.shortlist-search .search-input:hover,
+.interviews-content .interview-search input:hover {
+  border-color: #b7c8e2;
+}
+
+header.topbar .search-input:focus,
+.shortlist-search .search-input:focus,
+.interviews-content .interview-search input:focus {
+  background: #fff;
+  border-color: #2c83f8;
+  box-shadow: 0 0 0 3px rgba(44, 131, 248, 0.12);
+}
+
+header.topbar .search-icon,
+.shortlist-search .search-icon,
+.interviews-content .interview-search .search-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  color: #8996aa;
+  font-size: 18px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+header.topbar .search-wrap:focus-within .search-icon,
+.shortlist-search:focus-within .search-icon,
+.interviews-content .interview-search:focus-within .search-icon {
+  color: #2c83f8;
+}
+
+header.topbar .search-icon svg,
+.shortlist-search .search-icon svg,
+.interviews-content .interview-search .search-icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 900px) {
+  header.topbar .topbar-inner {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+
+  header.topbar .topbar-left {
+    flex: 1 1 auto;
+  }
+
+  header.topbar .nav-right {
+    margin-left: auto;
+  }
+
+  header.topbar .search-wrap {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  header.topbar .search-input,
+  .shortlist-search .search-input,
+  .interviews-content .interview-search input {
+    height: 42px;
+    min-height: 42px;
+    font-size: 16px;
+  }
+}

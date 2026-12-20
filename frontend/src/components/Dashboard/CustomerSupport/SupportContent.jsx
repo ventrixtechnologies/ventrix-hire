@@ -16,10 +16,7 @@ function SupportContent() {
   const [messageType, setMessageType] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const API_BASE_URL =
-    import.meta.env.VITE_API_BASE_URL ||
-    window.APP_CONFIG?.API_BASE_URL ||
-    "http://localhost:5000/api";
+  const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL || "").replace(/\/+$/, "");
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -42,6 +39,13 @@ function SupportContent() {
 
     setMessage("");
     setMessageType("");
+
+    if (!API_BASE_URL) {
+      setMessage("API configuration is missing.");
+      setMessageType("error");
+      return;
+    }
+
     setIsSubmitting(true);
 
     const queryData = {
@@ -103,10 +107,10 @@ function SupportContent() {
       <div className="container">
         {/* Page Header */}
         <div className="page-head">
-          <a href="/" aria-label="VentrixCarros home">
+          <a href="/" aria-label="VentrixHire home">
             <img
               src={ventrixLogo}
-              alt="VentrixCarros Logo"
+              alt="VentrixHire Logo"
               className="support-logo"
             />
           </a>

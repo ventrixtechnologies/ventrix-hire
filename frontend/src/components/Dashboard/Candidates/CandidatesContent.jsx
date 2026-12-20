@@ -3,10 +3,7 @@ import { Link } from "react-router-dom";
 
 function CandidatesContent() {
   useEffect(() => {
-    const API_BASE_URL =
-      window.APP_CONFIG?.API_BASE_URL ||
-      import.meta.env.VITE_API_BASE_URL ||
-      "";
+    const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL || "").replace(/\/+$/, "");
 
     const token = localStorage.getItem("ventrixcarrosToken");
 
@@ -329,7 +326,7 @@ function CandidatesContent() {
 
           <a
             class="btn btn-outline btn-sm"
-            href="candidate-detail.html?applicationId=${applicationId}"
+            href="/candidates?applicationId=${applicationId}"
           >
             View candidate
           </a>
@@ -760,6 +757,11 @@ function CandidatesContent() {
         return;
       }
 
+      if (!API_BASE_URL) {
+        showPageMessage("API configuration is missing.");
+        return;
+      }
+
       try {
         const [applicationResponse, shortlistResponse] = await Promise.all([
           fetch(`${API_BASE_URL}/applications`, {
@@ -1141,7 +1143,7 @@ function CandidatesContent() {
       if (viewButton) {
         event.stopPropagation();
 
-        window.location.href = `candidate-detail.html?applicationId=${encodeURIComponent(
+        window.location.href = `/candidates?applicationId=${encodeURIComponent(
           viewButton.dataset.applicationId,
         )}`;
 
@@ -1151,7 +1153,7 @@ function CandidatesContent() {
       const card = target.closest(".candidate-card");
 
       if (card && card.dataset.application) {
-        window.location.href = `candidate-detail.html?applicationId=${encodeURIComponent(
+        window.location.href = `/candidates?applicationId=${encodeURIComponent(
           card.dataset.application,
         )}`;
       }
@@ -1551,14 +1553,6 @@ function CandidatesContent() {
           </nav>
 
           <section className="filters reveal-up delay-2">
-            <input
-              id="candidateSearch"
-              type="search"
-              className="filter-select"
-              placeholder="Search candidates by name, email, or skills..."
-              aria-label="Search candidates"
-            />
-
             <select id="roleFilter" className="filter-select" defaultValue="">
               <option value="">All roles</option>
             </select>

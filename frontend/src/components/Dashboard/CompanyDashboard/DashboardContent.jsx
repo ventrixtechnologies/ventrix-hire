@@ -1,4 +1,20 @@
 import { motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowRight,
+  BarChart3,
+  BriefcaseBusiness,
+  CalendarCheck2,
+  Check,
+  Eye,
+  FileText,
+  Mail,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  UserRoundCheck,
+  UsersRound,
+  X,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 
 function DashboardContent({
@@ -19,6 +35,8 @@ function DashboardContent({
   const shortlisted = Number(metrics.shortlisted) || 0;
   const selected = Number(metrics.selected) || 0;
   const rejected = Number(metrics.rejected) || 0;
+  const interviewCount = Number(stats.interviews) || 0;
+  const shortlistedCount = Number(stats.shortlisted) || 0;
 
   const screeningPercentage =
     totalApplications > 0
@@ -30,28 +48,28 @@ function DashboardContent({
       label: "Active Jobs",
       value: stats.activeJobs ?? 0,
       description: "Currently active for your company",
-      icon: "briefcase-business",
+      icon: BriefcaseBusiness,
       className: "kpi-blue",
     },
     {
       label: "Applications",
       value: stats.applications ?? 0,
       description: "All applications received",
-      icon: "users",
+      icon: UsersRound,
       className: "kpi-purple",
     },
     {
       label: "Shortlisted",
       value: stats.shortlisted ?? 0,
       description: "Total candidates shortlisted",
-      icon: "user-check",
+      icon: UserRoundCheck,
       className: "kpi-green",
     },
     {
       label: "Interviews",
       value: stats.interviews ?? 0,
       description: "Scheduled interviews",
-      icon: "calendar-check",
+      icon: CalendarCheck2,
       className: "kpi-orange",
     },
   ];
@@ -60,37 +78,37 @@ function DashboardContent({
     {
       label: "Total Applications",
       value: totalApplications,
-      icon: "▤",
+      icon: FileText,
       className: "workflow-metric--applications",
     },
     {
       label: "AI Screened",
       value: aiScreened,
-      icon: "✦",
+      icon: Sparkles,
       className: "workflow-metric--screened",
     },
     {
       label: "Awaiting Review",
       value: awaitingReview,
-      icon: "◷",
+      icon: Eye,
       className: "workflow-metric--review",
     },
     {
       label: "Shortlisted",
       value: shortlisted,
-      icon: "★",
+      icon: Star,
       className: "workflow-metric--shortlisted",
     },
     {
       label: "Selected",
       value: selected,
-      icon: "✓",
+      icon: Check,
       className: "workflow-metric--selected",
     },
     {
       label: "Rejected",
       value: rejected,
-      icon: "×",
+      icon: X,
       className: "workflow-metric--rejected",
     },
   ];
@@ -156,38 +174,34 @@ function DashboardContent({
 
           <div className="quick-actions">
             <Link to="/analytics" className="btn btn-outline">
-              📊 Analytics
+              <BarChart3 aria-hidden="true" size={16} />
+              Analytics
             </Link>
           </div>
         </div>
 
         {/* KPI Cards */}
         <section className="kpi-grid" aria-label="Dashboard statistics">
-          {kpiCards.map((card) => (
-            <div className={`kpi-card ${card.className}`} key={card.label}>
+          {kpiCards.map(({ label, value, description, icon: Icon, className }) => (
+            <div className={`kpi-card ${className}`} key={label}>
               <div className="kpi-card-top">
-                <span className="kpi-label">{card.label}</span>
+                <span className="kpi-label">{label}</span>
                 <span className="kpi-icon" aria-hidden="true">
-                  {card.icon === "briefcase-business"
-                    ? "▣"
-                    : card.icon === "users"
-                      ? "♙"
-                      : card.icon === "user-check"
-                        ? "✓"
-                        : "◷"}
+                  <Icon size={20} strokeWidth={2} />
                 </span>
               </div>
 
               <div className="kpi-value">
-                {Number(card.value).toLocaleString()}
+                {Number(value).toLocaleString()}
               </div>
 
-              <div className="kpi-delta">{card.description}</div>
+              <div className="kpi-delta">{description}</div>
             </div>
           ))}
         </section>
 
         {/* Recruitment Pipeline */}
+        <div className="overview-workflow-grid">
         <section className="panel workflow-panel">
           <div className="panel-head workflow-head">
             <div>
@@ -235,7 +249,7 @@ function DashboardContent({
                     key={metric.label}
                   >
                     <span className="workflow-icon" aria-hidden="true">
-                      {metric.icon}
+                      <metric.icon size={18} strokeWidth={2} />
                     </span>
 
                     <div className="workflow-metric-copy">
@@ -288,7 +302,7 @@ function DashboardContent({
               <div className="pipeline-review">
                 <div className="pipeline-review-copy">
                   <span className="workflow-icon" aria-hidden="true">
-                    ◎
+                    <Eye size={18} aria-hidden="true" />
                   </span>
 
                   <div>
@@ -307,7 +321,8 @@ function DashboardContent({
                   className="btn btn-primary"
                   to="/candidates?status=pending"
                 >
-                  Review Candidates →
+                  Review Candidates
+                  <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </div>
             </>
@@ -319,6 +334,47 @@ function DashboardContent({
             </p>
           )}
         </section>
+        <aside className="next-up-panel">
+          <h2>Next up</h2>
+
+          <Link to="/interviews" className="next-up-item">
+            <span className="next-up-dot next-up-dot-orange" />
+            <span className="next-up-copy">
+              <strong>
+                {interviewCount} interview{interviewCount === 1 ? "" : "s"}{" "}
+                scheduled
+              </strong>
+              <span>
+                {interviewCount > 0
+                  ? "Review details and prepare"
+                  : "Your interview calendar is clear"}
+              </span>
+            </span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+
+          <Link to="/shortlisted" className="next-up-item">
+            <span className="next-up-dot next-up-dot-green" />
+            <span className="next-up-copy">
+              <strong>
+                {shortlistedCount} shortlisted candidate
+                {shortlistedCount === 1 ? "" : "s"}
+              </strong>
+              <span>
+                {shortlistedCount > 0
+                  ? "Ready to progress to interviews"
+                  : "Shortlist candidates for the next stage"}
+              </span>
+            </span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+
+          <Link to="/ai-recruitment" className="next-up-action">
+            Open AI Recruitment
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </aside>
+        </div>
 
         {/* Bottom Dashboard Grid */}
         <div className="main-grid">
@@ -336,7 +392,9 @@ function DashboardContent({
 
             <div className="insights-list">
               <div className="insight-card">
-                <div className="insight-icon">🎯</div>
+                <div className="insight-icon">
+                  <ShieldCheck aria-hidden="true" />
+                </div>
 
                 <div className="insight-text">
                   <strong>Recruiter approval stays in control</strong>
@@ -349,7 +407,9 @@ function DashboardContent({
               </div>
 
               <div className="insight-card">
-                <div className="insight-icon">⏱</div>
+                <div className="insight-icon">
+                  <FileText aria-hidden="true" />
+                </div>
 
                 <div className="insight-text">
                   <strong>Resume gaps need manual review</strong>
@@ -362,7 +422,9 @@ function DashboardContent({
               </div>
 
               <div className="insight-card">
-                <div className="insight-icon">🧭</div>
+                <div className="insight-icon">
+                  <Mail aria-hidden="true" />
+                </div>
 
                 <div className="insight-text">
                   <strong>Email delivery is consent-gated</strong>

@@ -4,7 +4,7 @@ function SignupFooter() {
     <>
       <footer className="footer">
         <div className="container footer-inner">
-          <p>© 2026 VentrixCarros. All rights reserved.</p>
+          <p>© 2026 VentrixHire. All rights reserved.</p>
           <div className="footer-links">
             <a href="#">Privacy Policy</a>
             <a href="#">Terms</a>

@@ -1,12 +1,13 @@
 import JobsContent from "../components/Dashboard/Jobs/JobsContent";
-import JobsSidebar from "../components/Dashboard/Jobs/JobsSidebar";
 import JobsTopbar from "../components/Dashboard/Jobs/JobsTopbar";
-import "../components/Dashboard/Jobs/jobs-page.css";
+import "../components/Dashboard/CompanyDashboard/dashboard.css";
+import "../components/Dashboard/Jobs/jobs.css";
+import DashboardSidebar from "../components/Dashboard/CompanyDashboard/DashboardSidebar";
 function JobsDB() {
   return (
     <>
       <div className="dashboard-layout">
-        <JobsSidebar />
+        <DashboardSidebar />
         <div className="main-content">
           <JobsTopbar />
           <JobsContent />

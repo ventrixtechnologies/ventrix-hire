@@ -56,8 +56,7 @@ function getApplicationKey(app) {
 }
 
 function AnalyticsContent() {
-  const API_BASE_URL =
-    import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL || "";
+  const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL || "").replace(/\/+$/, "");
 
   const token = localStorage.getItem("ventrixcarrosToken");
 
@@ -94,6 +93,12 @@ function AnalyticsContent() {
     const loadAnalytics = async () => {
       if (!token) {
         logout();
+        return;
+      }
+
+      if (!API_BASE_URL) {
+        setErrorMessage("API configuration is missing.");
+        setLoading(false);
         return;
       }
 
@@ -675,7 +680,7 @@ function AnalyticsContent() {
         </section>
 
         {/* AI Insights */}
-        <section className="analytics-grid">
+        <section className="analytics-grid analytics-insights-grid">
           {/* AI Score Coverage */}
           <div className="panel reveal-up delay-2">
             <div className="panel-head">

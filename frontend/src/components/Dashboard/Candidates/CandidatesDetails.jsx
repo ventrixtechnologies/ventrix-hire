@@ -1,15 +1,14 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import CandidateMessagesDialog from "./CandidateMessagesDialog";
 
 function CondidatesDetailes() {
   const navigate = useNavigate();
+  const [messagesOpen, setMessagesOpen] = useState(false);
+  const [messageCandidate, setMessageCandidate] = useState(null);
 
   useEffect(() => {
-    const API_BASE_URL = (
-      import.meta.env.VITE_API_BASE_URL ||
-      window.APP_CONFIG?.API_BASE_URL ||
-      ""
-    ).replace(/\/+$/, "");
+    const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL || "").replace(/\/+$/, "");
 
     const authToken = localStorage.getItem("ventrixcarrosToken");
 
@@ -597,6 +596,12 @@ function CondidatesDetailes() {
         Number.isFinite(score);
 
       currentApplication = application;
+      setMessageCandidate({
+        id: candidate.id,
+        name,
+        email: candidate.email || "",
+        job: { title: job.title || "" },
+      });
 
       document.title = `${name} — Candidate Details`;
 
@@ -1127,7 +1132,8 @@ function CondidatesDetailes() {
                   type="button"
                   className="btn btn-outline"
                   id="messageButton"
-                  onClick={() => navigate("/messages")}
+                  onClick={() => setMessagesOpen(true)}
+                  disabled={!messageCandidate?.id}
                 >
                   💬 Message
                 </button>
@@ -1608,6 +1614,13 @@ function CondidatesDetailes() {
           </div>
         </form>
       </dialog>
+
+      {messagesOpen && messageCandidate && (
+        <CandidateMessagesDialog
+          candidate={messageCandidate}
+          onClose={() => setMessagesOpen(false)}
+        />
+      )}
     </>
   );
 }

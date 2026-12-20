@@ -10,7 +10,7 @@ function SignupNavbar() {
           <div className="brand">
             <img
               src={ventrixlogomark}
-              alt="VentrixCarros Logo"
+              alt="VentrixHire Logo"
               className="signup_brand-logo"
             />
           </div>

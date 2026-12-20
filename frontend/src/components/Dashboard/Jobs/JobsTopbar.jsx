@@ -1,4 +1,6 @@
 
+import NotificationsDropdown from "../NotificationsDropdown";
+import ProfileDropdown from "../ProfileDropdown";
 
 function JobsTopbar() {
   return (
@@ -13,69 +15,11 @@ function JobsTopbar() {
           </div>
 
           <div className="nav-right">
-            <button
-              className="icon-btn"
-              id="notificationButton"
-              title="Notifications"
-            >
-              🔔
-            </button>
-
-            <div className="profile-wrap">
-              <button className="avatar-btn" id="profileButton" title="Profile">
-                VC
-              </button>
-
-              <div className="profile-panel" id="profilePanel">
-                <div className="profile-header">
-                  <div className="profile-avatar">VC</div>
-                  <div>
-                    <strong>VentrixCarros</strong>
-                    <span>Company Account</span>
-                  </div>
-                </div>
-
-                <div className="profile-divider"></div>
-
-                <a href="/company-profile" className="profile-item">
-                  <span>🏢</span> Company Profile
-                </a>
-
-                <a href="/settings" className="profile-item">
-                  <span>⚙️</span> Settings
-                </a>
-
-                <a href="/" className="profile-item profile-logout">
-                  <span>↪</span> Logout
-                </a>
-              </div>
-            </div>
+            <NotificationsDropdown />
+            <ProfileDropdown />
           </div>
         </div>
       </header>
-
-      <div className="notification-panel" id="notificationPanel">
-        <div className="notification-header">
-          <strong>Notifications</strong>
-          <button id="markNotificationsRead">Mark all as read</button>
-        </div>
-
-        <div className="notification-item unread">
-          <div className="notification-icon">👤</div>
-        </div>
-
-        <div className="notification-item">
-          <div className="notification-icon">🎤</div>
-        </div>
-
-        <div className="notification-item">
-          <div className="notification-icon">⭐</div>
-        </div>
-
-        <div className="notification-empty" id="notificationEmpty">
-          No new notifications
-        </div>
-      </div>
     </>
   );
 }

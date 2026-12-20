@@ -78,23 +78,10 @@ function AboutUs() {
               Transforming the Way Businesses Hire Talent
             </motion.p>
 
-            <motion.p className="about-lead" variants={textVariants}>
+            <motion.p variants={textVariants}>
               VentrixHire is a modern HR and recruitment platform focused on
               simplifying the hiring process for businesses, HR professionals,
               and recruitment teams.
-            </motion.p>
-
-            <motion.p variants={textVariants}>
-              We understand that finding the right talent is one of the most
-              important parts of building a successful organization. That's why
-              VentrixHire aims to make recruitment more organized, efficient,
-              and accessible through technology-driven solutions.
-            </motion.p>
-
-            <motion.p variants={textVariants}>
-              Our platform focuses on helping companies manage job openings,
-              candidate applications, recruitment activities, and hiring
-              processes from one place.
             </motion.p>
           </motion.div>
 

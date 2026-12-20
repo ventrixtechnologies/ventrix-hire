@@ -1,13 +1,14 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Signup from "./Pages/Signup";
 import Login from "./Pages/Login";
 import Home from "./Pages/Home";
 import Payment from "./Pages/Payment";
+
 import Dashboard from "./Pages/Dashboard";
 import AiRecruitmentDB from "./Pages/AiRecruitmentDB";
 import CandidatesDB from "./Pages/CandidatesDB";
 import JobsDB from "./Pages/JobsDB";
-import JobPostingDB from "./Pages/JobPostingDB";
 import ApplicationDB from "./Pages/ApplicationDB";
 import ShortlistedDB from "./Pages/ShortlistedDB";
 import InterviewDB from "./Pages/InterviewDB";
@@ -17,40 +18,52 @@ import CompanyProfileDB from "./Pages/CompanyProfileDB";
 import SettingDB from "./Pages/SettingDB";
 import CustomerSupportDB from "./Pages/CustomerSupportDB";
 import SubscriptionExpiredPage from "./Pages/SubscriptionExpiredPage";
+import JobDetailsDB from "./Pages/JobDetailsDB";
+import JobPosting from "./Pages/JobPosting";
+import RenewSubscription from "./Pages/RenewSubscription";
+// Old links such as /jobs.html open the matching page.
 import LegacyHtmlRedirect from "./Pages/LegacyHtmlRedirect";
-import TopbarMenus from "./components/TopbarMenus";
+
 function App() {
   return (
-    <>
-      <BrowserRouter>
-        <TopbarMenus />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/payment" element={<Payment />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/ai-recruitment" element={<AiRecruitmentDB />} />
-          <Route path="/airecruitment" element={<AiRecruitmentDB />} />
-          <Route path="/jobs" element={<JobsDB />} />
-          <Route path="/job-posting" element={<JobPostingDB />} />
-          <Route path="/candidates" element={<CandidatesDB />} />
-          <Route path="/applications" element={<ApplicationDB />} />
-          <Route path="/shortlisted" element={<ShortlistedDB />} />
-          <Route path="/interviews" element={<InterviewDB />} />
-          <Route path="/analytics" element={<AnalyticsDB />} />
-          <Route path="/subscription" element={<SubscriptionDB />} />
-          <Route path="/company-profile" element={<CompanyProfileDB />} />
-          <Route path="/settings" element={<SettingDB />} />
-          <Route path="/customer-support" element={<CustomerSupportDB />} />
-          <Route
-            path="/subscription-expired"
-            element={<SubscriptionExpiredPage />}
-          />
-          <Route path="*" element={<LegacyHtmlRedirect />} />
-        </Routes>
-      </BrowserRouter>
-    </>
+    <BrowserRouter>
+      <Routes>
+        {/* Public Pages */}
+        <Route path="/" element={<Home />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/payment" element={<Payment />} />
+
+        {/* Dashboard */}
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/ai-recruitment" element={<AiRecruitmentDB />} />
+        <Route path="/airecruitment" element={<AiRecruitmentDB />} />
+
+        {/* Jobs */}
+        <Route path="/jobs" element={<JobsDB />} />
+        <Route path="/job-posting" element={<JobPosting />} />
+        <Route path="/job-details/:id" element={<JobDetailsDB />} />
+
+        {/* Other Dashboard Pages */}
+        <Route path="/candidates" element={<CandidatesDB />} />
+        <Route path="/applications" element={<ApplicationDB />} />
+        <Route path="/shortlisted" element={<ShortlistedDB />} />
+        <Route path="/interviews" element={<InterviewDB />} />
+        <Route path="/analytics" element={<AnalyticsDB />} />
+        <Route path="/subscription" element={<SubscriptionDB />} />
+        <Route path="/company-profile" element={<CompanyProfileDB />} />
+        <Route path="/settings" element={<SettingDB />} />
+        <Route path="/customer-support" element={<CustomerSupportDB />} />
+
+        {/* Subscription */}
+        <Route
+          path="/subscription-expired"
+          element={<SubscriptionExpiredPage />}
+        />
+        <Route path="/renew-subscription" element={<RenewSubscription />} />
+        <Route path="*" element={<LegacyHtmlRedirect />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

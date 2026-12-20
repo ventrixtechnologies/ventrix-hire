@@ -1,10 +1,20 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  Bell,
+  CalendarDays,
+  Download,
+  Globe2,
+  Mail,
+  Puzzle,
+  Save,
+  ShieldCheck,
+  SlidersHorizontal,
+  Trash2,
+} from "lucide-react";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ||
-  window.APP_CONFIG?.API_BASE_URL ||
-  "http://localhost:5000/api";
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL || "").replace(/\/+$/, "");
 
 function downloadJSON(data, fileName) {
   const blob = new Blob([JSON.stringify(data, null, 2)], {
@@ -25,6 +35,7 @@ function downloadJSON(data, fileName) {
 
 function SettingContent() {
   const navigate = useNavigate();
+  const shouldReduceMotion = useReducedMotion();
 
   const [activeTab, setActiveTab] = useState("general");
 
@@ -57,10 +68,10 @@ function SettingContent() {
   const token = localStorage.getItem("ventrixcarrosToken");
 
   const tabs = [
-    { id: "general", label: "General" },
-    { id: "notifications", label: "Notifications" },
-    { id: "integrations", label: "Integrations" },
-    { id: "privacy", label: "Privacy & Security" },
+    { id: "general", label: "General", icon: SlidersHorizontal },
+    { id: "notifications", label: "Notifications", icon: Bell },
+    { id: "integrations", label: "Integrations", icon: Puzzle },
+    { id: "privacy", label: "Privacy & Security", icon: ShieldCheck },
   ];
 
   const notificationItems = [
@@ -88,25 +99,25 @@ function SettingContent() {
 
   const integrations = [
     {
-      icon: "📅",
+      icon: CalendarDays,
       name: "Google Calendar",
       description: "Sync interviews with your calendar",
       action: "Connect",
     },
     {
-      icon: "📨",
+      icon: Mail,
       name: "Email (SMTP)",
       description: "Send emails from your company domain",
       action: "Configure",
     },
     {
-      icon: "🧩",
+      icon: Puzzle,
       name: "ATS Integration",
       description: "Push hired candidates to your ATS",
       action: "Connect",
     },
     {
-      icon: "🌐",
+      icon: Globe2,
       name: "Job Boards",
       description: "Publish jobs to external boards automatically",
       action: "Manage",
@@ -130,6 +141,10 @@ function SettingContent() {
 
   const apiRequest = useCallback(
     async (path, method = "GET", body) => {
+      if (!API_BASE_URL) {
+        throw new Error("VITE_API_BASE_URL is missing from the frontend environment.");
+      }
+
       const response = await fetch(`${API_BASE_URL}${path}`, {
         method,
         headers: {
@@ -389,7 +404,15 @@ function SettingContent() {
   // =========================================
 
   return (
-    <main className="page-wrap settings-page">
+    <motion.main
+      className="page-wrap settings-page"
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: shouldReduceMotion ? 0 : 0.35,
+        ease: "easeOut",
+      }}
+    >
       <div className="container">
         {/* PAGE HEADER */}
 
@@ -410,7 +433,14 @@ function SettingContent() {
               onClick={downloadAccountData}
               disabled={exporting || loading}
             >
-              {exporting ? "Exporting..." : "📥 Export my data"}
+              {exporting ? (
+                "Exporting..."
+              ) : (
+                <>
+                  <Download aria-hidden="true" />
+                  Export my data
+                </>
+              )}
             </button>
 
             <button
@@ -419,7 +449,14 @@ function SettingContent() {
               onClick={saveProfile}
               disabled={savingProfile || loading}
             >
-              {savingProfile ? "Saving..." : "💾 Save changes"}
+              {savingProfile ? (
+                "Saving..."
+              ) : (
+                <>
+                  <Save aria-hidden="true" />
+                  Save changes
+                </>
+              )}
             </button>
           </div>
         </div>
@@ -427,19 +464,24 @@ function SettingContent() {
         {/* SETTINGS TABS */}
 
         <div className="tabs reveal-up delay-1" role="tablist">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className={`tab ${activeTab === tab.id ? "active" : ""}`}
-              onClick={() => setActiveTab(tab.id)}
-              aria-selected={activeTab === tab.id}
-              aria-controls={`${tab.id}-panel`}
-              role="tab"
-            >
-              {tab.label}
-            </button>
-          ))}
+          {tabs.map((tab) => {
+            const TabIcon = tab.icon;
+
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                className={`tab ${activeTab === tab.id ? "active" : ""}`}
+                onClick={() => setActiveTab(tab.id)}
+                aria-selected={activeTab === tab.id}
+                aria-controls={`${tab.id}-panel`}
+                role="tab"
+              >
+                <TabIcon aria-hidden="true" />
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* GENERAL SETTINGS */}
@@ -689,30 +731,36 @@ function SettingContent() {
               </div>
             </div>
 
-            {integrations.map((integration) => (
-              <div className="integration-row" key={integration.name}>
-                <div className="integration-info">
-                  <div className="integration-icon">{integration.icon}</div>
+            {integrations.map((integration) => {
+              const IntegrationIcon = integration.icon;
 
-                  <div className="integration-name">
-                    <strong>{integration.name}</strong>
-                    <span>{integration.description}</span>
+              return (
+                <div className="integration-row" key={integration.name}>
+                  <div className="integration-info">
+                    <div className="integration-icon">
+                      <IntegrationIcon aria-hidden="true" />
+                    </div>
+
+                    <div className="integration-name">
+                      <strong>{integration.name}</strong>
+                      <span>{integration.description}</span>
+                    </div>
                   </div>
-                </div>
 
-                <button
-                  className="btn btn-outline btn-sm"
-                  type="button"
-                  onClick={() =>
-                    window.alert(
-                      `${integration.name} integration is not configured yet.`,
-                    )
-                  }
-                >
-                  {integration.action}
-                </button>
-              </div>
-            ))}
+                  <button
+                    className="btn btn-outline btn-sm"
+                    type="button"
+                    onClick={() =>
+                      window.alert(
+                        `${integration.name} integration is not configured yet.`,
+                      )
+                    }
+                  >
+                    {integration.action}
+                  </button>
+                </div>
+              );
+            })}
           </section>
         )}
 
@@ -804,7 +852,14 @@ function SettingContent() {
                 onClick={downloadAccountData}
                 disabled={exporting}
               >
-                {exporting ? "Exporting..." : "📥 Download my data"}
+                {exporting ? (
+                  "Exporting..."
+                ) : (
+                  <>
+                    <Download aria-hidden="true" />
+                    Download my data
+                  </>
+                )}
               </button>
 
               <button
@@ -816,13 +871,14 @@ function SettingContent() {
                   )
                 }
               >
-                🗑️ Delete my account
+                <Trash2 aria-hidden="true" />
+                Delete my account
               </button>
             </div>
           </section>
         )}
       </div>
-    </main>
+    </motion.main>
   );
 }
 

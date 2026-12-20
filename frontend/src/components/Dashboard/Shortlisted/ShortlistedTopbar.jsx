@@ -1,4 +1,7 @@
 import React from "react";
+import { Search } from "lucide-react";
+import NotificationsDropdown from "../NotificationsDropdown";
+import ProfileDropdown from "../ProfileDropdown";
 
 function ShortlistedTopbar() {
   return (
@@ -13,72 +16,22 @@ function ShortlistedTopbar() {
           </div>
 
           <div className="search-wrap">
-            <span className="search-icon">🔎</span>
+            <Search className="search-icon" aria-hidden="true" size={18} />
             <input
               id="shortlistSearch"
               className="search-input"
               type="search"
               placeholder="Search shortlisted candidates..."
+              aria-label="Search shortlisted candidates"
             />
           </div>
 
           <div className="nav-right">
-            <button
-              className="icon-btn"
-              id="notificationButton"
-              title="Notifications"
-            >
-              🔔
-            </button>
-
-            <div className="profile-wrap">
-              <button className="avatar-btn" id="profileButton" title="Profile">
-                VC
-              </button>
-
-              <div className="profile-panel" id="profilePanel">
-                <div className="profile-header">
-                  <div className="profile-avatar">VC</div>
-                  <div>
-                    <strong>VentrixCarros</strong>
-                    <span>Company Account</span>
-                  </div>
-                </div>
-
-                <div className="profile-divider"></div>
-
-                <a href="/company-profile" className="profile-item">
-                  <span>🏢</span> Company Profile
-                </a>
-
-                <a href="/settings" className="profile-item">
-                  <span>⚙️</span> Settings
-                </a>
-
-                <a href="/" className="profile-item profile-logout">
-                  <span>↪</span> Logout
-                </a>
-              </div>
-            </div>
+            <NotificationsDropdown />
+            <ProfileDropdown />
           </div>
         </div>
       </header>
-
-      <div className="notification-panel" id="notificationPanel">
-        <div className="notification-header">
-          <strong>Notifications</strong>
-          <button id="markNotificationsRead" type="button">
-            Mark all as read
-          </button>
-        </div>
-        <div
-          className="notification-empty"
-          id="notificationEmpty"
-          style={{ display: "block" }}
-        >
-          No notifications available yet
-        </div>
-      </div>
     </>
   );
 }

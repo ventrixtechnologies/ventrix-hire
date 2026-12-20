@@ -1,14 +1,25 @@
 import React from "react";
+import { ArrowLeft, Search } from "lucide-react";
+import { useLocation } from "react-router-dom";
+import NotificationsDropdown from "../NotificationsDropdown";
+import ProfileDropdown from "../ProfileDropdown";
 
 function CompanyTopbar() {
+  const location = useLocation();
+  const backPath =
+    new URLSearchParams(location.search).get("from") === "renew-subscription"
+      ? "/renew-subscription"
+      : "/dashboard";
+
   return (
     <>
       <header className="topbar">
         <div className="container topbar-inner">
           {/* Left Section */}
           <div className="topbar-left">
-            <a href="/dashboard" className="back-btn">
-              ← Back
+            <a href={backPath} className="back-btn">
+              <ArrowLeft aria-hidden="true" size={16} />
+              Back
             </a>
 
             <div className="page-title">Company Profile</div>
@@ -16,11 +27,11 @@ function CompanyTopbar() {
 
           {/* Search */}
           <div className="search-wrap">
-            <span className="search-icon">🔎</span>
+            <Search className="search-icon" aria-hidden="true" size={18} />
 
             <input
               className="search-input"
-              type="text"
+              type="search"
               placeholder="Search settings, profile..."
               aria-label="Search settings and profile"
             />
@@ -28,72 +39,11 @@ function CompanyTopbar() {
 
           {/* Right Section */}
           <div className="nav-right">
-            <button
-              className="icon-btn"
-              id="notificationButton"
-              type="button"
-              title="Notifications"
-              aria-label="Notifications"
-            >
-              🔔
-            </button>
-
-            {/* Profile Dropdown */}
-            <div className="profile-wrap">
-              <button
-                className="avatar-btn"
-                id="profileButton"
-                type="button"
-                title="Company profile"
-                aria-label="Open company profile menu"
-              >
-                <span id="profileInitials">KH</span>
-              </button>
-
-              <div className="profile-panel" id="profilePanel">
-                <div className="profile-header">
-                  <div className="profile-avatar">
-                    <span id="profilePanelInitials">VC</span>
-                  </div>
-
-                  <div>
-                    <strong>VentrixCarros</strong>
-                    <span>Company Account</span>
-                  </div>
-                </div>
-
-                <div className="profile-divider"></div>
-
-                <a href="/company-profile" className="profile-item">
-                  <span>🏢</span>
-                  Company Profile
-                </a>
-
-                <a href="/settings" className="profile-item">
-                  <span>⚙️</span>
-                  Settings
-                </a>
-
-                <a href="/" className="profile-item profile-logout">
-                  <span>↪</span>
-                  Logout
-                </a>
-              </div>
-            </div>
+            <NotificationsDropdown />
+            <ProfileDropdown />
           </div>
         </div>
       </header>
-
-      {/* Notification Panel */}
-      <div className="notification-panel" id="notificationPanel">
-        <div className="notification-header">
-          <strong>Notifications</strong>
-        </div>
-
-        <div className="notification-empty" style={{ display: "block" }}>
-          No notifications available yet
-        </div>
-      </div>
     </>
   );
 }

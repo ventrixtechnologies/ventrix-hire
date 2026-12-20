@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 
 function JobsDetails() {
-  const API_BASE_URL =
-    import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL || "";
+  const { id: routeJobId } = useParams();
+  const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL || "").replace(/\/+$/, "");
 
   const [currentJob, setCurrentJob] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -16,7 +17,12 @@ function JobsDetails() {
   const getJobId = () => {
     const params = new URLSearchParams(window.location.search);
 
-    return params.get("id") || params.get("jobId") || params.get("job_id");
+    return (
+      routeJobId ||
+      params.get("id") ||
+      params.get("jobId") ||
+      params.get("job_id")
+    );
   };
 
   // Format date
@@ -43,6 +49,10 @@ function JobsDetails() {
 
   // API request helper
   const apiRequest = async (path, options = {}) => {
+    if (!API_BASE_URL) {
+      throw new Error("VITE_API_BASE_URL is missing from the frontend environment.");
+    }
+
     const response = await fetch(`${API_BASE_URL}${path}`, {
       method: options.method || "GET",
       headers: {
@@ -107,7 +117,7 @@ function JobsDetails() {
 
         setCurrentJob(job);
 
-        document.title = `${job.title || "Job Details"} — VentrixCarros`;
+        document.title = `${job.title || "Job Details"} — VentrixHire`;
       } catch (error) {
         setErrorMessage(error.message || "Could not load the job.");
       } finally {
@@ -116,7 +126,7 @@ function JobsDetails() {
     };
 
     loadJob();
-  }, []);
+  }, [routeJobId]);
 
   // Save job status
   const saveStatus = async () => {
@@ -242,7 +252,7 @@ function JobsDetails() {
 
       setCurrentJob(updatedJob);
 
-      document.title = `${updatedJob.title || "Job Details"} — VentrixCarros`;
+      document.title = `${updatedJob.title || "Job Details"} — VentrixHire`;
 
       alert("Job details updated.");
     } catch (error) {
@@ -255,7 +265,7 @@ function JobsDetails() {
   // Loading state
   if (loading) {
     return (
-      <main className="page-wrap">
+      <main className="page-wrap job-details-page">
         <div className="container">
           <div className="panel">
             <p className="notice">Loading job details...</p>
@@ -268,7 +278,7 @@ function JobsDetails() {
   // Error state
   if (!currentJob) {
     return (
-      <main className="page-wrap">
+      <main className="page-wrap job-details-page">
         <div className="container">
           {errorMessage && (
             <div className="error" role="alert">

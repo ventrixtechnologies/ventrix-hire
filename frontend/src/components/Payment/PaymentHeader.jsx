@@ -9,7 +9,7 @@ function PaymentHeader() {
          
             <img
               src={ventrixLogo}
-              alt="VentrixCarros logo"
+              alt="VentrixHire logo"
               className="brandlogo_payment"/>
             
           

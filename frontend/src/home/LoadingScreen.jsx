@@ -1,76 +1,72 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import ventrixLogo from "../assets/ventrix-logo-mark.png";
 
-function LoadingScreen() {
+export default function LoadingScreen({ onFinish }) {
   const [progress, setProgress] = useState(0);
-  const [status, setStatus] = useState("Initialising platform");
-  const [isComplete, setIsComplete] = useState(false);
-
-  const messages = [
-    "Initialising platform",
-    "Loading recruitment modules",
-    "Preparing AI screening",
-    "Connecting dashboard",
-    "Almost ready",
-  ];
+  const [isClosing, setIsClosing] = useState(false);
+  const finished = useRef(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setProgress((prev) => {
-        const nextProgress = Math.min(prev + Math.random() * 12 + 6, 100);
-
-        const messageIndex = Math.min(
-          Math.floor(nextProgress / 20),
-          messages.length - 1,
-        );
-
-        if (nextProgress >= 100) {
+      setProgress((current) => {
+        if (current >= 100) {
           clearInterval(interval);
-          setIsComplete(true);
-          setStatus("Welcome to VentrixCarros");
-        } else {
-          setStatus(messages[messageIndex]);
+          return 100;
         }
 
-        return nextProgress;
+        return Math.min(current + Math.floor(Math.random() * 4) + 1, 100);
       });
-    }, 260);
+    }, 100);
 
     return () => clearInterval(interval);
   }, []);
 
   useEffect(() => {
-    if (!isComplete) return;
+    if (progress < 100 || finished.current) return;
+
+    finished.current = true;
 
     const timeout = setTimeout(() => {
-      // Hide loading screen after completion
-      setIsComplete("hidden");
-    }, 700);
+      setIsClosing(true);
+
+      setTimeout(() => {
+        onFinish?.();
+      }, 450);
+    }, 500);
 
     return () => clearTimeout(timeout);
-  }, [isComplete]);
+  }, [progress, onFinish]);
 
   return (
-    <section
-      id="loadingScreen"
-      className={isComplete === "hidden" ? "hidden" : ""}
-    >
-      <div className="loader-box">
-        <div className="loader-logo">
-          <img src={ventrixLogo} alt="VentrixCarros Logo" />
+    <div className={`vx-loader ${isClosing ? "vx-loader-hide" : ""}`}>
+      <main className="vx-loader-content">
+        <div className="vx-loader-logo-wrap">
+          <img
+            className="vx-loader-logo"
+            src={ventrixLogo}
+            alt="VentrixHire"
+          />
         </div>
-        <div className="loader-brand">VENTRIXCARROS</div>
-        <div className="loader-subtext">Preparing your AI hiring workspace</div>
-        <div className="progress-track">
-          <div className="progress-fill" style={{ width: `${progress}%` }} />
+
+        <div className="vx-loader-progress">
+          <span className="vx-loader-status" role="status">
+            Loading
+          </span>
+          <div
+            className="vx-loader-progress-track"
+            role="progressbar"
+            aria-label="Page loading"
+            aria-valuenow={progress}
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div
+              className="vx-loader-progress-fill"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
         </div>
-        <div className="progress-meta">
-          <span>{status}</span>
-          <span>{Math.floor(progress)}%</span>
-        </div>
-      </div>
-    </section>
+      </main>
+    </div>
   );
 }
-
-export default LoadingScreen;

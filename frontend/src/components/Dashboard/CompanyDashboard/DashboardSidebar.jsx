@@ -32,8 +32,7 @@ function Sidebar() {
       <div className="sidebar-brand">
         <img
           src={ventrixLogo}
-          alt="VentrixCarros Logo"
-          style={{ width: "70%", height: "auto" }}
+          alt="VentrixHire Logo"
         />
       </div>
 

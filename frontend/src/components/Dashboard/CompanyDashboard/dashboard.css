@@ -1,5 +1,5 @@
 /* =========================================================
-   VentrixCarros Dashboard – Refined UI/UX stylesheet
+   VentrixHire Dashboard – Refined UI/UX stylesheet
    All existing class names are preserved, so no JSX changes
    are needed. Drop this file in place of the old CSS.
 ========================================================= */
@@ -158,6 +158,101 @@ button:disabled,
     width: 100%;
 }
 
+.account-experience {
+    --deep-navy: #17233f;
+    --navy: #243452;
+    --electric-blue: #4263eb;
+    --royal-blue: #5b4bdb;
+    --muted: #64728a;
+    --line: #e2e8f2;
+    --tint-blue: rgba(66, 99, 235, 0.07);
+    --tint-blue-strong: rgba(66, 99, 235, 0.13);
+
+    background:
+        radial-gradient(900px 500px at 95% -10%, rgba(89, 71, 220, 0.075), transparent 68%),
+        #f5f7fc;
+}
+
+.account-experience>.sidebar {
+    background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+    border-right-color: #e4e9f2;
+    box-shadow: 8px 0 30px rgba(22, 38, 68, 0.025);
+}
+
+.account-experience .sidebar-brand {
+    border-bottom-color: #e8edf5;
+}
+
+.account-experience .nav-section-title {
+    color: #78859b;
+}
+
+.account-experience .nav-item {
+    border-radius: 13px;
+    transition:
+        color var(--t-fast),
+        background var(--t-fast),
+        transform var(--t-fast),
+        box-shadow var(--t-fast);
+}
+
+.account-experience .nav-item:hover {
+    background: #f0f3ff;
+    color: #4658d8;
+    transform: translateX(2px);
+}
+
+.account-experience .nav-item.active {
+    background: linear-gradient(120deg, #eef2ff 0%, #e8f4ff 100%);
+    color: #4052d6;
+    box-shadow: inset 0 0 0 1px rgba(77, 93, 222, 0.08);
+}
+
+.account-experience .nav-item.active::before {
+    background: linear-gradient(180deg, #5b62ed, #3786f4);
+}
+
+.account-experience .avatar-btn,
+.account-experience .profile-avatar {
+    background: linear-gradient(135deg, #4263eb, #5b4bdb);
+    box-shadow: 0 8px 20px rgba(66, 99, 235, 0.22);
+}
+
+.account-experience .profile-panel {
+    border-color: #e2e8f2;
+    border-radius: 20px;
+    box-shadow: 0 18px 50px rgba(23, 35, 63, 0.14);
+}
+
+.account-experience .profile-item:hover {
+    background: linear-gradient(110deg, #f0f2ff, #eff7ff);
+    color: #4052d6;
+}
+
+.account-experience .profile-item svg {
+    flex: 0 0 22px;
+}
+
+.account-experience .topbar {
+    background: rgba(250, 252, 255, 0.86);
+    border-bottom-color: rgba(222, 229, 240, 0.9);
+    box-shadow: 0 8px 24px rgba(22, 38, 68, 0.025);
+}
+
+.account-experience .back-btn {
+    color: #596781;
+    transition:
+        color var(--t-fast),
+        background var(--t-fast),
+        transform var(--t-fast);
+}
+
+.account-experience .back-btn:hover {
+    color: #4052d6;
+    background: rgba(75, 96, 230, 0.08);
+    transform: translateX(-2px);
+}
+
 .main-content {
     margin-left: var(--sidebar-w);
     width: calc(100% - var(--sidebar-w));
@@ -190,6 +285,8 @@ button:disabled,
     position: fixed;
     top: 0;
     left: 0;
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
 }
 
 .sidebar::-webkit-scrollbar {
@@ -204,21 +301,32 @@ button:disabled,
 .sidebar-brand {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
     font-family: "Sora", sans-serif;
     font-weight: 800;
     letter-spacing: -0.5px;
     color: var(--deep-navy);
-    padding: 6px 10px;
+    min-height: 76px;
+    padding: 10px 8px 14px;
     margin-bottom: 18px;
+    border-bottom: 1px solid var(--line);
 }
 
 .sidebar-brand img {
-    width: 42px;
-    height: 42px;
+    width: 190px;
+    max-width: 100%;
+    max-height: 56px;
+    height: auto;
     object-fit: contain;
     display: block;
     flex-shrink: 0;
+}
+
+.dashboard-layout > .sidebar .sidebar-brand img {
+    width: min(190px, 100%);
+    max-height: 56px;
+    height: auto;
 }
 
 .brand-mark {
@@ -462,6 +570,164 @@ button:disabled,
 /* =========================================
    6. NOTIFICATION PANEL
 ========================================= */
+
+.notifications-menu {
+    position: relative;
+}
+
+.notifications-trigger {
+    position: relative;
+}
+
+.notifications-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    display: grid;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    place-items: center;
+    color: var(--white);
+    background: #e11d48;
+    border: 2px solid var(--white);
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.notifications-popover {
+    position: fixed;
+    top: 82px;
+    right: 12px;
+    z-index: 1200;
+    width: min(360px, calc(100vw - 32px));
+    max-height: min(520px, calc(100vh - 100px));
+    overflow-y: auto;
+    color: var(--deep-navy);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-pop);
+    animation: pop-in 0.18s var(--ease);
+    transform-origin: top right;
+}
+
+.notifications-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+}
+
+.notifications-header h2 {
+    margin: 0;
+    color: var(--deep-navy);
+    font-family: "Sora", sans-serif;
+    font-size: 15px;
+}
+
+.notifications-header button {
+    padding: 5px 8px;
+    color: var(--royal-blue);
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--t-fast);
+}
+
+.notifications-header button:hover:not(:disabled) {
+    background: var(--tint-blue);
+}
+
+.notifications-header button:disabled {
+    color: var(--muted);
+    cursor: default;
+}
+
+.notifications-item {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    transition: background var(--t-fast);
+}
+
+.notifications-item:last-child {
+    border-bottom: 0;
+}
+
+.notifications-item--unread {
+    padding-right: 36px;
+    background: rgba(44, 131, 248, 0.06);
+}
+
+.notifications-item--unread::after {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 8px;
+    height: 8px;
+    content: "";
+    background: var(--electric-blue);
+    border-radius: 50%;
+}
+
+.notifications-icon {
+    display: grid;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    background: rgba(44, 131, 248, 0.1);
+    border-radius: 11px;
+}
+
+.notifications-copy {
+    min-width: 0;
+}
+
+.notifications-copy strong,
+.notifications-copy span,
+.notifications-copy small {
+    display: block;
+}
+
+.notifications-copy strong {
+    margin-bottom: 2px;
+    color: var(--deep-navy);
+    font-size: 13px;
+}
+
+.notifications-copy span {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.notifications-copy small {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.notifications-empty {
+    padding: 32px 18px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
 
 .notification-panel {
     position: fixed;
@@ -827,11 +1093,57 @@ button:disabled,
     box-shadow: var(--shadow-hover);
 }
 
+.kpi-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
 .kpi-label {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     color: var(--muted);
-    margin-bottom: 8px;
+}
+
+.kpi-icon {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 14px;
+    transition: transform var(--t);
+}
+
+.kpi-card:hover .kpi-icon {
+    transform: scale(1.06);
+}
+
+.kpi-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.kpi-blue .kpi-icon {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.kpi-purple .kpi-icon {
+    color: #7c3aed;
+    background: #f5f3ff;
+}
+
+.kpi-green .kpi-icon {
+    color: #059669;
+    background: #ecfdf5;
+}
+
+.kpi-orange .kpi-icon {
+    color: #d97706;
+    background: #fff7ed;
 }
 
 .kpi-value {
@@ -2106,25 +2418,50 @@ button:disabled,
     }
 
     .sidebar-brand {
-        margin-bottom: 12px;
+        justify-content: center;
+        min-height: 0;
+        padding: 6px 8px 12px;
+        margin-bottom: 8px;
     }
 
-    .sidebar-brand img {
-        width: 36px;
-        height: 36px;
+    .dashboard-layout > .sidebar .sidebar-brand img {
+        width: min(174px, 100%);
+        max-height: 48px;
+        height: auto;
     }
 
     .nav-list,
     .dashboard-layout>.sidebar .nav-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        padding-bottom: 5px;
+        scrollbar-width: thin;
+    }
+
+    .dashboard-layout > .sidebar .nav-section {
+        display: contents;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .dashboard-layout > .sidebar .nav-section-title {
+        display: none;
     }
 
     .nav-item {
-        padding: 11px 10px;
-        font-size: 13px;
+        width: auto;
+        flex: 0 0 auto;
+        min-height: 40px;
+        padding: 9px 11px;
+        font-size: 12px;
         gap: 8px;
+        white-space: nowrap;
     }
 
     /* No left accent bar on mobile – the tint is enough */

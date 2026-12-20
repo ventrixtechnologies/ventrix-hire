@@ -754,12 +754,13 @@ button:disabled {
 /* Shortlisted badge */
 
 .star-badge {
-    position: absolute;
-    top: 18px;
-    right: 17px;
     display: inline-flex;
+    flex: 0 0 auto;
+    align-self: flex-start;
     align-items: center;
     gap: 5px;
+    width: fit-content;
+    max-width: 100%;
     padding: 5px 10px;
     color: #b77908;
     background: #fff8e8;
@@ -769,6 +770,7 @@ button:disabled {
     font-weight: 800;
     letter-spacing: 0.4px;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 /* Candidate profile header */
@@ -778,7 +780,6 @@ button:disabled {
     align-items: center;
     gap: 13px;
     min-width: 0;
-    padding-right: 75px;
     margin-bottom: 19px;
 }
 
@@ -802,7 +803,20 @@ button:disabled {
     min-width: 0;
 }
 
+.candidate-summary {
+    flex: 1;
+}
+
+.candidate-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+}
+
 .candidate-name {
+    flex: 1 1 auto;
+    min-width: 0;
     overflow: hidden;
     margin-bottom: 3px;
     color: var(--deep-navy);
@@ -1230,8 +1244,17 @@ select:focus-visible {
     }
 
     .candidate-top {
-        padding-right: 65px;
         gap: 10px;
+    }
+
+    .candidate-title-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+    }
+
+    .candidate-title-row .star-badge {
+        align-self: flex-start;
     }
 
     .candidate-avatar {
@@ -1247,8 +1270,6 @@ select:focus-visible {
     }
 
     .star-badge {
-        top: 14px;
-        right: 12px;
         padding: 4px 7px;
         font-size: 8px;
     }
