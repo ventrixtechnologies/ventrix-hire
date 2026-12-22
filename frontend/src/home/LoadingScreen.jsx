@@ -40,18 +40,31 @@ export default function LoadingScreen({ onFinish }) {
   return (
     <div className={`vx-loader ${isClosing ? "vx-loader-hide" : ""}`}>
       <main className="vx-loader-content">
+        {/* Animated Company Logo */}
         <div className="vx-loader-logo-wrap">
-          <img
-            className="vx-loader-logo"
-            src={ventrixLogo}
-            alt="VentrixHire"
-          />
+          <div className="vx-loader-logo-glow" />
+
+          <div className="vx-loader-logo-animation">
+            <img
+              className="vx-loader-logo"
+              src={ventrixLogo}
+              alt="VentrixHire"
+            />
+
+            <div className="vx-loader-logo-shine" />
+          </div>
         </div>
 
+        {/* Loading Progress */}
         <div className="vx-loader-progress">
-          <span className="vx-loader-status" role="status">
-            Loading
-          </span>
+          <div className="vx-loader-status-row">
+            <span className="vx-loader-status" role="status">
+              {progress < 100 ? "Preparing your experience" : "Ready"}
+            </span>
+
+            <span className="vx-loader-percentage">{progress}%</span>
+          </div>
+
           <div
             className="vx-loader-progress-track"
             role="progressbar"
@@ -64,6 +77,11 @@ export default function LoadingScreen({ onFinish }) {
               className="vx-loader-progress-fill"
               style={{ width: `${progress}%` }}
             />
+          </div>
+
+          <div className="vx-loader-footer">
+            <span>VENTRIXHIRE</span>
+            <span>BUILDING YOUR FUTURE</span>
           </div>
         </div>
       </main>
