@@ -26,6 +26,10 @@ const portalIntegrationRoutes = require("./routes/portalIntegrationRoutes");
 
 const app = express();
 
+// Render puts one proxy in front of the app. Without this, every visitor looks
+// like the same IP and the rate limiters block everyone together.
+app.set("trust proxy", 1);
+
 // Security
 app.use(trafficMonitor);
 app.use(helmet());
