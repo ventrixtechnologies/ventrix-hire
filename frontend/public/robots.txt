@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /payment
+Disallow: /verify-company
+
+Sitemap: https://www.ventrixhire.com/sitemap.xml
