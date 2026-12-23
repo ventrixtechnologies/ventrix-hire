@@ -87,6 +87,29 @@ router.post(
 );
 
 router.post(
+  "/forgot-password",
+  otpLimiter,
+  [body("email").trim().isEmail().withMessage("Enter a valid email.")],
+  rejectInvalidInput,
+  authController.forgotPassword
+);
+
+router.post(
+  "/reset-password",
+  otpLimiter,
+  [
+    body("email").trim().isEmail().withMessage("Enter a valid email."),
+    body("code").isString().matches(/^\d{6}$/).withMessage("Enter the 6-digit code."),
+    body("password")
+      .isString()
+      .isLength({ min: 8 })
+      .withMessage("Password must be at least 8 characters."),
+  ],
+  rejectInvalidInput,
+  authController.resetPassword
+);
+
+router.post(
   "/login",
   loginLimiter,
   [

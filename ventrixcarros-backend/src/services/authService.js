@@ -7,6 +7,7 @@ const User = require("../models/User");
 const Company = require("../models/Company");
 const LoginOtp = require("../models/LoginOtp");
 const SignupOtp = require("../models/SignupOtp");
+const PasswordResetOtp = require("../models/PasswordResetOtp");
 const emailService = require("./emailService");
 const { Op } = require("sequelize");
 const CompanyInvitation = require("../models/CompanyInvitation");
@@ -225,7 +226,7 @@ async function register({
   };
 }
 
-async function sendOtp(user, OtpModel) {
+async function sendOtp(user, OtpModel, minutes = 1) {
   await OtpModel.update(
     { used_at: new Date() },
     { where: { user_id: user.id, used_at: null } }
@@ -235,13 +236,13 @@ async function sendOtp(user, OtpModel) {
   const otpRecord = await OtpModel.create({
     user_id: user.id,
     code_hash: await bcrypt.hash(code, 10),
-    expires_at: new Date(Date.now() + 60 * 1000),
+    expires_at: new Date(Date.now() + minutes * 60 * 1000),
     attempts: 0,
     used_at: null,
   });
 
   try {
-    await emailService.sendOtpEmail(user.email, code);
+    await emailService.sendOtpEmail(user.email, code, minutes);
   } catch (error) {
     console.error("Resend email error:", error);
     await otpRecord.update({ used_at: new Date() });
@@ -302,6 +303,16 @@ async function login({ email, password }) {
     throw error;
   }
 
+  if (loginOtpRequired()) {
+    await sendOtp(user, LoginOtp, LOGIN_OTP_MINUTES);
+
+    return {
+      otpRequired: true,
+      email: user.email,
+      message: "We sent a 6-digit login code to your email.",
+    };
+  }
+
   return {
     token: jwt.sign(
       { sub: user.id, role: user.role },
@@ -315,6 +326,125 @@ async function login({ email, password }) {
       role: user.role,
     },
   };
+}
+
+const LOGIN_OTP_MINUTES = 5;
+const RESET_OTP_MINUTES = 10;
+
+// Password logins need an emailed code unless LOGIN_OTP_REQUIRED is "false".
+// Google and LinkedIn logins skip it because those providers already verify the email.
+function loginOtpRequired() {
+  return String(process.env.LOGIN_OTP_REQUIRED || "true").trim().toLowerCase() !== "false";
+}
+
+const RESET_REQUESTED_MESSAGE =
+  "If an account uses that email, we sent a password reset code to it.";
+
+async function requestPasswordReset({ email }) {
+  const user = await User.findOne({
+    where: { email: String(email || "").trim().toLowerCase() },
+  });
+
+  // Same answer whether or not the account exists, so the form can't be used to find accounts.
+  if (!user) {
+    return { message: RESET_REQUESTED_MESSAGE };
+  }
+
+  const recent = await PasswordResetOtp.findOne({
+    where: {
+      user_id: user.id,
+      created_at: { [Op.gt]: new Date(Date.now() - 60 * 1000) },
+    },
+  });
+  // At most one email a minute. Answer the same way so this doesn't reveal the account.
+  if (recent) {
+    return { message: RESET_REQUESTED_MESSAGE };
+  }
+
+  await PasswordResetOtp.update(
+    { used_at: new Date() },
+    { where: { user_id: user.id, used_at: null } }
+  );
+
+  const code = crypto.randomInt(100000, 1000000).toString();
+  const record = await PasswordResetOtp.create({
+    user_id: user.id,
+    code_hash: await bcrypt.hash(code, 10),
+    expires_at: new Date(Date.now() + RESET_OTP_MINUTES * 60 * 1000),
+    attempts: 0,
+    used_at: null,
+  });
+
+  try {
+    await emailService.sendPasswordResetEmail(user.email, code, RESET_OTP_MINUTES);
+  } catch (error) {
+    console.error("Password reset email error:", error);
+    await record.update({ used_at: new Date() });
+    const sendError = new Error("Could not send the reset code. Try again.");
+    sendError.status = 503;
+    throw sendError;
+  }
+
+  return { message: RESET_REQUESTED_MESSAGE };
+}
+
+async function resetPassword({ email, code, password }) {
+  const invalid = () => {
+    const error = new Error("The code is invalid or expired.");
+    error.status = 400;
+    return error;
+  };
+
+  if (!/^\d{6}$/.test(String(code || ""))) {
+    const error = new Error("Enter the 6-digit code from the email.");
+    error.status = 400;
+    throw error;
+  }
+
+  const user = await User.findOne({
+    where: { email: String(email || "").trim().toLowerCase() },
+  });
+  if (!user) throw invalid();
+
+  const record = await PasswordResetOtp.findOne({
+    where: { user_id: user.id, used_at: null },
+    order: [["created_at", "DESC"]],
+  });
+
+  if (!record || record.expires_at <= new Date()) {
+    if (record) await record.update({ used_at: new Date() });
+    throw invalid();
+  }
+
+  if (!(await bcrypt.compare(String(code), record.code_hash))) {
+    const attempts = record.attempts + 1;
+    await record.update({
+      attempts,
+      used_at: attempts >= 5 ? new Date() : null,
+    });
+    if (attempts >= 5) {
+      const error = new Error("Too many wrong codes. Ask for a new code.");
+      error.status = 429;
+      throw error;
+    }
+    throw invalid();
+  }
+
+  const now = new Date();
+  await sequelize.transaction(async (transaction) => {
+    await record.update({ used_at: now }, { transaction });
+    await user.update(
+      { password_hash: await bcrypt.hash(password, 10) },
+      { transaction }
+    );
+    // Any login code sent before the reset stops working.
+    await LoginOtp.update(
+      { used_at: now },
+      { where: { user_id: user.id, used_at: null }, transaction }
+    );
+  });
+
+  return { message: "Your password was changed. You can log in now." };
 }
 
 async function loginWithGoogle({ email, name, intent, companyName, providerLabel = "Google" }) {
@@ -558,5 +688,7 @@ module.exports = {
   login,
   loginWithGoogle,
   verifyLoginOtp,
+  requestPasswordReset,
+  resetPassword,
   getCurrentUser,
 };

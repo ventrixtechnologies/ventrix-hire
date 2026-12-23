@@ -1,5 +1,5 @@
 import { useCallback, useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import ventrixlogomark from "../../assets/ventrix-logo-mark.png";
 function LoginForm() {
   const navigate = useNavigate();
@@ -12,6 +12,9 @@ function LoginForm() {
   const [loading, setLoading] = useState(false);
   const [formMessage, setFormMessage] = useState("");
   const [messageType, setMessageType] = useState("error");
+  // After the password is accepted, the server emails a 6-digit code.
+  const [otpEmail, setOtpEmail] = useState("");
+  const [otpCode, setOtpCode] = useState("");
 
   const showMessage = useCallback((message, type = "error") => {
     setFormMessage(message);
@@ -159,22 +162,74 @@ function LoginForm() {
         throw new Error(data.message || "Unable to log in. Please try again.");
       }
 
-      if (!data.token) {
-        throw new Error(
-          "Login succeeded, but the server did not return a login token.",
-        );
+      if (data.otpRequired) {
+        setOtpEmail(data.email || email.trim().toLowerCase());
+        setOtpCode("");
+        showMessage(data.message || "We sent a 6-digit login code to your email.", "success");
+        return;
       }
 
-      localStorage.setItem("ventrixcarrosToken", data.token);
-      if (data.user) {
-        localStorage.setItem("ventrixcarrosUser", JSON.stringify(data.user));
-      }
-      await redirectUser(data.user, data.token);
+      await finishLogin(data);
     } catch (error) {
       showMessage(error.message || "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
+  };
+
+  const finishLogin = async (data) => {
+    if (!data.token) {
+      throw new Error(
+        "Login succeeded, but the server did not return a login token.",
+      );
+    }
+
+    localStorage.setItem("ventrixcarrosToken", data.token);
+    if (data.user) {
+      localStorage.setItem("ventrixcarrosUser", JSON.stringify(data.user));
+    }
+    await redirectUser(data.user, data.token);
+  };
+
+  const handleVerifyOtp = async (event) => {
+    event.preventDefault();
+    setFormMessage("");
+
+    if (!/^\d{6}$/.test(otpCode)) {
+      showMessage("Enter the 6-digit code from your email.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/verify-otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: otpEmail, code: otpCode }),
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(data.message || "The code is invalid or expired.");
+      }
+
+      await finishLogin(data);
+    } catch (error) {
+      showMessage(error.message || "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Sending the password again makes the server email a fresh code.
+  const handleResendOtp = (event) => {
+    void handleLogin(event);
+  };
+
+  const backToPassword = () => {
+    setOtpEmail("");
+    setOtpCode("");
+    setFormMessage("");
   };
 
   return (
@@ -210,6 +265,49 @@ function LoginForm() {
               {formMessage}
             </div>
 
+            {otpEmail ? (
+              <form onSubmit={handleVerifyOtp}>
+                <p className="form-note" style={{ marginTop: 0, marginBottom: 16 }}>
+                  Enter the 6-digit code we sent to <strong>{otpEmail}</strong>. It
+                  expires in 5 minutes.
+                </p>
+                <div className="form-group">
+                  <label className="form-label" htmlFor="loginOtp">
+                    Login code
+                  </label>
+                  <input
+                    className="form-input"
+                    id="loginOtp"
+                    name="loginOtp"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    placeholder="6-digit code"
+                    value={otpCode}
+                    onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                    autoFocus
+                    required
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="login_btn login_btn-primary login_btn-block"
+                  disabled={loading}
+                >
+                  {loading ? "Checking..." : "Verify and log in"}
+                </button>
+                <div className="form-actions" style={{ marginTop: 14 }}>
+                  <button type="button" className="forgot" onClick={backToPassword}
+                    style={{ background: "none", border: 0, padding: 0, cursor: "pointer" }}>
+                    Use a different account
+                  </button>
+                  <button type="button" className="forgot" onClick={handleResendOtp} disabled={loading}
+                    style={{ background: "none", border: 0, padding: 0, cursor: "pointer" }}>
+                    Send a new code
+                  </button>
+                </div>
+              </form>
+            ) : (
             <form onSubmit={handleLogin}>
               <div className="form-group">
                 <label className="form-label" htmlFor="email">
@@ -267,9 +365,9 @@ function LoginForm() {
                   Remember me
                 </label>
 
-                <a className="forgot" href="/forgot-password">
+                <Link className="forgot" to="/forgot-password">
                   Forgot password?
-                </a>
+                </Link>
               </div>
               <button
                 type="submit"
@@ -280,6 +378,7 @@ function LoginForm() {
                 {loading ? "Logging in..." : "Log in"}
               </button>
             </form>
+            )}
             <div className="login-divider">or</div>
             <button
               type="button"

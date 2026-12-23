@@ -93,7 +93,9 @@ async function sendEmail({
 }
 
 // OTP verification email
-async function sendOtpEmail(email, code) {
+async function sendOtpEmail(email, code, minutes = 1) {
+  const expiry = minutes === 1 ? "1 minute" : `${minutes} minutes`;
+
   await sendEmail({
     email,
 
@@ -101,7 +103,7 @@ async function sendOtpEmail(email, code) {
 
     text:
       `Your verification code is ${code}. ` +
-      `It expires in 1 minute.`,
+      `It expires in ${expiry}.`,
 
     html: `
       <p>Your VentrixCarros verification code is:</p>
@@ -110,7 +112,31 @@ async function sendOtpEmail(email, code) {
         ${escapeHTML(code)}
       </p>
 
-      <p>This code expires in 1 minute.</p>
+      <p>This code expires in ${escapeHTML(expiry)}.</p>
+    `,
+  });
+}
+
+async function sendPasswordResetEmail(email, code, minutes = 10) {
+  await sendEmail({
+    email,
+
+    subject: "Reset your VentrixHire password",
+
+    text:
+      `Your password reset code is ${code}. It expires in ${minutes} minutes.\n\n` +
+      `If you did not ask to reset your password, ignore this email. ` +
+      `Your password stays the same.`,
+
+    html: `
+      <p>Use this code to reset your VentrixHire password:</p>
+
+      <p style="font-size:24px;font-weight:bold;letter-spacing:4px">
+        ${escapeHTML(code)}
+      </p>
+
+      <p>This code expires in ${Number(minutes)} minutes.</p>
+      <p>If you did not ask to reset your password, ignore this email. Your password stays the same.</p>
     `,
   });
 }
@@ -890,6 +916,7 @@ async function sendRecruiterComposedEmail({
 // Export all email functions
 module.exports = {
   sendOtpEmail,
+  sendPasswordResetEmail,
   sendCompanyInviteEmail,
   sendRenewalReminderEmail,
   sendSubscriptionExpiredEmail,

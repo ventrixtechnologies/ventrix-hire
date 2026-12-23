@@ -217,6 +217,24 @@ async function login(req, res, next) {
   }
 }
 
+async function forgotPassword(req, res, next) {
+  try {
+    const result = await authService.requestPasswordReset(req.body);
+    res.json({ success: true, ...result });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function resetPassword(req, res, next) {
+  try {
+    const result = await authService.resetPassword(req.body);
+    res.json({ success: true, ...result });
+  } catch (error) {
+    next(error);
+  }
+}
+
 async function verifyOtp(req, res) {
   try {
     const result = await authService.verifyLoginOtp(req.body);
@@ -280,6 +298,8 @@ module.exports = {
   completeLinkedInAuth,
   resendSignupOtp,
   login,
+  forgotPassword,
+  resetPassword,
   verifyOtp,
   currentUser,
   exportAccountData,

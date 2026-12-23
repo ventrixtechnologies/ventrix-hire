@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Signup from "./Pages/Signup";
 import Login from "./Pages/Login";
+import ForgotPassword from "./Pages/ForgotPassword";
 import Home from "./Pages/Home";
 import Payment from "./Pages/Payment";
 
@@ -34,6 +35,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/payment" element={<Payment />} />
 
         {/* Dashboard */}

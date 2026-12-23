@@ -27,6 +27,7 @@ const Subscription = require("./models/Subscription");
 const Payment = require("./models/Payment");
 const Invoice = require("./models/Invoice");
 const LoginOtp = require("./models/LoginOtp");
+require("./models/PasswordResetOtp");
 const Message = require("./models/Message");
 const SupportTicket = require("./models/SupportTicket");
 const SupportQuery = require("./models/SupportQuery");
