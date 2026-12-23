@@ -26,6 +26,7 @@ router.post("/", paymentAuth, submitLimiter, async (req, res, next) => {
       stateCode: req.body?.stateCode,
       gstin: req.body?.gstin,
       udyamNumber: req.body?.udyamNumber,
+      logoData: req.body?.logoData,
     });
     res.json({
       success: true,

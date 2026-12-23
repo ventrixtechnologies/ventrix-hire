@@ -23,12 +23,35 @@ async function companyForUser(userId) {
     throw serviceError("Your account is not linked to a company.", 403);
   }
   const company = await Company.findByPk(user.company_id, {
-    attributes: ["id", "name", "email"],
+    attributes: ["id", "name", "email", "logo_data"],
   });
   if (!company) {
     throw serviceError("Your company was not found.", 404);
   }
   return { user, company };
+}
+
+const LOGO_MAX_CHARS = 350000; // about 250 KB of image, same limit as the company profile
+const LOGO_PATTERN = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/;
+const LOGO_MAGIC = {
+  png: (b) => b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47,
+  jpeg: (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff,
+  webp: (b) => b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP",
+};
+
+// Accepts a PNG, JPG or WebP data URL and checks the file really is that image type.
+function cleanLogo(value) {
+  const text = String(value || "").trim();
+  if (!text) return null;
+  if (text.length > LOGO_MAX_CHARS) {
+    throw serviceError("The logo must be smaller than 250 KB.", 400, "LOGO_TOO_LARGE");
+  }
+  const match = text.match(LOGO_PATTERN);
+  const bytes = match ? Buffer.from(match[2], "base64") : null;
+  if (!match || bytes.length < 12 || !LOGO_MAGIC[match[1]](bytes)) {
+    throw serviceError("Upload the logo as a PNG, JPG or WebP image.", 400, "LOGO_INVALID");
+  }
+  return text;
 }
 
 function publicView(record) {
@@ -68,6 +91,7 @@ async function getStatus(userId) {
   const verified = await isCompanyVerified(company.id);
   return {
     companyName: company.name,
+    logo: company.logo_data || null,
     verified,
     ...publicView(record),
     ...(verified && (!record || record.status !== "approved") ? { status: "approved" } : {}),
@@ -83,7 +107,7 @@ async function notify(email, payload) {
   }
 }
 
-async function submit(userId, { stateCode, gstin, udyamNumber }) {
+async function submit(userId, { stateCode, gstin, udyamNumber, logoData }) {
   const { user, company } = await companyForUser(userId);
 
   if (user.role !== "recruiter") {
@@ -106,6 +130,12 @@ async function submit(userId, { stateCode, gstin, udyamNumber }) {
       "Your details are already being reviewed. We'll email you when it's done.",
       409
     );
+  }
+
+  // A logo is required. A new upload replaces the one on the company profile.
+  const newLogo = cleanLogo(logoData);
+  if (!newLogo && !company.logo_data) {
+    throw serviceError("Upload your company logo to continue.", 400, "LOGO_REQUIRED");
   }
 
   const hasGstin = String(gstin || "").trim() !== "";
@@ -163,6 +193,9 @@ async function submit(userId, { stateCode, gstin, udyamNumber }) {
     submitted_by: user.id,
     ...values,
   };
+  if (newLogo) {
+    await company.update({ logo_data: newLogo });
+  }
   const record = existing ? await existing.update(payload) : await CompanyVerification.create(payload);
 
   if (record.status === "pending") {
@@ -192,11 +225,11 @@ async function listForAdmin({ status } = {}) {
   const records = await CompanyVerification.findAll({
     where,
     order: [["updated_at", "DESC"]],
-    limit: 200,
+    limit: 100,
   });
   const companies = await Company.findAll({
     where: { id: records.map((r) => r.company_id) },
-    attributes: ["id", "name", "email", "website", "location"],
+    attributes: ["id", "name", "email", "website", "location", "logo_data"],
   });
   const users = await User.findAll({
     where: { id: records.map((r) => r.submitted_by).filter(Boolean) },
@@ -214,6 +247,7 @@ async function listForAdmin({ status } = {}) {
       companyEmail: c?.email || "",
       website: c?.website || "",
       location: c?.location || "",
+      logo: c?.logo_data || null,
       hrName: u?.name || "",
       hrEmail: u?.email || "",
       stateCode: r.state_code,
@@ -289,4 +323,5 @@ module.exports = {
   listForAdmin,
   review,
   approveExistingCompanies,
+  cleanLogo,
 };

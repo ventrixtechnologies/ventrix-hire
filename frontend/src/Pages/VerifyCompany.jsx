@@ -43,6 +43,9 @@ function VerifyCompany() {
   const [idType, setIdType] = useState("gstin");
   const [gstin, setGstin] = useState("");
   const [udyam, setUdyam] = useState("");
+  // Company logo (required). Starts with the one already on the profile, if any.
+  const [logo, setLogo] = useState("");
+  const [logoChanged, setLogoChanged] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState(null);
@@ -66,6 +69,7 @@ function VerifyCompany() {
           setUdyam(v.udyamNumber);
         }
         if (v.gstin) setGstin(v.gstin);
+        if (v.logo) setLogo(v.logo);
       })
       .catch((error) => {
         if (error.status === 401) {
@@ -77,9 +81,36 @@ function VerifyCompany() {
       .finally(() => setLoading(false));
   }, [navigate]);
 
+  const pickLogo = (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+      setMessage({ type: "error", text: "Choose a PNG, JPG or WebP logo image." });
+      return;
+    }
+    if (file.size > 250 * 1024) {
+      setMessage({ type: "error", text: "Choose a logo image smaller than 250 KB." });
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      setLogo(String(reader.result));
+      setLogoChanged(true);
+      setMessage(null);
+    };
+    reader.onerror = () => setMessage({ type: "error", text: "Could not read that image file." });
+    reader.readAsDataURL(file);
+  };
+
   const submit = async (event) => {
     event.preventDefault();
     setMessage(null);
+
+    if (!logo) {
+      setMessage({ type: "error", text: "Upload your company logo to continue." });
+      return;
+    }
 
     if (!stateCode) {
       setMessage({ type: "error", text: "Select the state where your company is registered." });
@@ -90,11 +121,11 @@ function VerifyCompany() {
     try {
       const data = await api("/company-verification", {
         method: "POST",
-        body: JSON.stringify(
-          idType === "gstin"
-            ? { stateCode, gstin: gstin.trim() }
-            : { stateCode, udyamNumber: udyam.trim() },
-        ),
+        body: JSON.stringify({
+          stateCode,
+          ...(idType === "gstin" ? { gstin: gstin.trim() } : { udyamNumber: udyam.trim() }),
+          ...(logoChanged ? { logoData: logo } : {}),
+        }),
       });
       if (data.verification.verified) {
         setMessage({ type: "success", text: data.message });
@@ -166,6 +197,34 @@ function VerifyCompany() {
                 </div>
 
                 <div className="form-grid">
+                  <div className="field full">
+                    <label htmlFor="companyLogo">Company logo (required)</label>
+                    <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                      <div
+                        style={{
+                          width: 64, height: 64, flex: "0 0 64px", borderRadius: 14,
+                          border: "1px dashed #c6d2ea", background: "#f7f9fd",
+                          display: "grid", placeItems: "center", overflow: "hidden",
+                        }}
+                      >
+                        {logo ? (
+                          <img src={logo} alt="Company logo preview"
+                            style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} />
+                        ) : (
+                          <span style={{ fontSize: 11, color: "#9aa7bb" }}>No logo</span>
+                        )}
+                      </div>
+                      <div style={{ display: "grid", gap: 4 }}>
+                        <label htmlFor="companyLogo" className="btn btn-outline" style={{ cursor: "pointer", width: "fit-content" }}>
+                          {logo ? "Change logo" : "Upload logo"}
+                        </label>
+                        <input id="companyLogo" type="file" accept="image/png,image/jpeg,image/webp"
+                          onChange={pickLogo} style={{ display: "none" }} />
+                        <span style={{ fontSize: 12, color: "var(--muted)" }}>PNG, JPG or WebP, up to 250 KB</span>
+                      </div>
+                    </div>
+                  </div>
+
                   <div className="field full">
                     <label htmlFor="stateCode">State where the company is registered</label>
                     <select
