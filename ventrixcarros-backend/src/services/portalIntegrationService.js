@@ -51,13 +51,19 @@ function normalizeEmail(value) {
 
 // Jobs the portal should show. Closed and draft jobs are included with their
 // status so the portal can hide jobs that are no longer open.
+// Short fingerprint of a logo, added to its URL so a changed logo is fetched again.
+function logoVersion(logoData) {
+  if (!logoData) return null;
+  return crypto.createHash("sha1").update(String(logoData)).digest("hex").slice(0, 10);
+}
+
 async function listJobsForPortal() {
   const jobs = await Job.findAll({
     include: [
       {
         model: Company,
         as: "company",
-        attributes: ["id", "name", "location", "website", "industry"],
+        attributes: ["id", "name", "location", "website", "industry", "logo_data"],
       },
     ],
     order: [["updated_at", "DESC"]],
@@ -85,6 +91,10 @@ async function listJobsForPortal() {
           location: job.company.location,
           website: job.company.website,
           industry: job.company.industry,
+          // Path of the public logo image on this server, or null.
+          logoPath: job.company.logo_data
+            ? `/api/public/companies/${job.company.id}/logo?v=${logoVersion(job.company.logo_data)}`
+            : null,
         }
       : null,
   }));

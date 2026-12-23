@@ -101,6 +101,8 @@ app.use(
 // Job portal integration (server to server). It has its own key check and
 // rate limit, so it is mounted before the per-visitor global limit.
 app.use("/api/integrations/portal", portalIntegrationRoutes);
+// Public company logos (shown on job portal job cards).
+app.use("/api/public", require("./routes/publicRoutes"));
 
 // Global API rate limiting
 app.use(
