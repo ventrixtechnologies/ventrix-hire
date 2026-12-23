@@ -468,6 +468,30 @@ export default function usePayment() {
 
   /* ---------- effects ---------- */
 
+  // Unverified companies verify first. Coming back from PayU skips this check.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("payu") === "return") return undefined;
+    const token = getPaymentAuthorization().token;
+    if (!token) return undefined;
+
+    let cancelled = false;
+    fetch(`${getApiBaseUrl().replace(/\/+$/, "")}/company-verification`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.verification && !data.verification.verified) {
+          navigate("/verify-company", { replace: true });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [navigate]);
+
   // Ask the backend which checkout to use
   useEffect(() => {
     let cancelled = false;

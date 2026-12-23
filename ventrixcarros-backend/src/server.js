@@ -28,6 +28,7 @@ const Payment = require("./models/Payment");
 const Invoice = require("./models/Invoice");
 const LoginOtp = require("./models/LoginOtp");
 require("./models/PasswordResetOtp");
+require("./models/CompanyVerification");
 const Message = require("./models/Message");
 const SupportTicket = require("./models/SupportTicket");
 const SupportQuery = require("./models/SupportQuery");
@@ -321,7 +322,16 @@ async function runSubscriptionExpiryCheck() {
 async function start() {
   try {
     await sequelize.authenticate();
+    // Company verification arrived after launch. If its table is new, every company
+    // that already exists is marked approved once, right after sync creates it.
+    const verificationTableIsNew = !(await sequelize.getQueryInterface().showAllTables())
+      .map((table) => String(table.tableName || table).toLowerCase())
+      .includes("company_verifications");
     await sequelize.sync();
+    if (verificationTableIsNew) {
+      const approved = await require("./services/companyVerificationService").approveExistingCompanies();
+      console.log(`Company verification enabled. ${approved} existing companies marked approved.`);
+    }
     // The email outbox model is loaded lazily, so sync() above does not see it.
     // Create its table if it is missing (fresh databases, e.g. Docker).
     await require("./models/ApplicationEmailEvent").sync();

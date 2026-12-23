@@ -2,11 +2,12 @@ const express = require("express");
 const payuController = require("../controllers/payuController");
 const paymentController = require("../controllers/paymentController"); // your existing controller (history only)
 const authMiddleware = require("../middleware/paymentAuth");
+const requireVerifiedCompany = require("../middleware/requireVerifiedCompany");
 
 const router = express.Router();
 
 // Front end calls these (login token or onboarding payment token)
-router.post("/payu/create-order", authMiddleware, payuController.createOrder);
+router.post("/payu/create-order", authMiddleware, requireVerifiedCompany, payuController.createOrder);
 router.get("/payu/status/:txnid", authMiddleware, payuController.getStatus);
 
 // PayU sends the customer's browser here (surl and furl), so it must NOT use login auth.
@@ -21,7 +22,7 @@ router.post(
 router.get("/config", paymentController.getConfig);
 
 // Razorpay Standard Checkout
-router.post("/razorpay/create-order", authMiddleware, paymentController.createRazorpayOrder);
+router.post("/razorpay/create-order", authMiddleware, requireVerifiedCompany, paymentController.createRazorpayOrder);
 router.post("/razorpay/verify", authMiddleware, paymentController.verifyRazorpayPayment);
 
 // Razorpay calls this server to server. It is checked with RAZORPAY_WEBHOOK_SECRET,

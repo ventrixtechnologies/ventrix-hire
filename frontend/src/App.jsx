@@ -5,6 +5,7 @@ import Login from "./Pages/Login";
 import ForgotPassword from "./Pages/ForgotPassword";
 import Home from "./Pages/Home";
 import Payment from "./Pages/Payment";
+import VerifyCompany from "./Pages/VerifyCompany";
 
 import Dashboard from "./Pages/Dashboard";
 import AiRecruitmentDB from "./Pages/AiRecruitmentDB";
@@ -37,6 +38,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/payment" element={<Payment />} />
+        <Route path="/verify-company" element={<VerifyCompany />} />
 
         {/* Dashboard */}
         <Route path="/dashboard" element={<Dashboard />} />

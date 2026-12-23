@@ -1,5 +1,6 @@
 const express = require("express");
 const adminServiceAuth = require("../middleware/adminServiceAuth");
+const companyVerificationService = require("../services/companyVerificationService");
 const adminController = require("../controllers/adminController");
 const adminSupportController = require("../controllers/adminSupportController");
 const supportController = require("../controllers/supportController");
@@ -54,6 +55,31 @@ router.get(
 
 router.get("/dashboard", adminController.getDashboard);
 router.get("/logs", adminController.getLogs);
+// Company verification (GSTIN / Udyam) before payment
+router.get("/company-verifications", async (req, res, next) => {
+  try {
+    const verifications = await companyVerificationService.listForAdmin({ status: req.query.status });
+    res.json({ success: true, verifications });
+  } catch (error) {
+    next(error);
+  }
+});
+router.patch("/company-verifications/:companyId", async (req, res, next) => {
+  try {
+    const companyId = Number(req.params.companyId);
+    if (!Number.isInteger(companyId) || companyId < 1) {
+      return res.status(400).json({ success: false, message: "Invalid company." });
+    }
+    const result = await companyVerificationService.review(
+      companyId,
+      { status: req.body?.status, note: req.body?.note },
+      req.user?.serviceActor || "Admin"
+    );
+    res.json({ success: true, verification: result });
+  } catch (error) {
+    next(error);
+  }
+});
 router.get("/companies", adminController.getCompanies);
 router.post("/companies", adminController.addCompany);
 router.patch("/companies/:id", adminController.updateCompany);

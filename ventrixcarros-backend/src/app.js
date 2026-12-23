@@ -133,6 +133,7 @@ app.use("/api/applications", applicationRoutes);
 app.use("/api/interviews", interviewRoutes);
 app.use("/api/shortlists", shortlistRoutes);
 app.use("/api/plans", planRoutes);
+app.use("/api/company-verification", require("./routes/companyVerificationRoutes"));
 app.use("/api/subscriptions", subscriptionRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/dashboard", dashboardRoutes);

@@ -914,9 +914,65 @@ async function sendRecruiterComposedEmail({
 }
 
 // Export all email functions
+// Company verification emails (Hire signup, before payment)
+function hireLoginUrl() {
+  const base = String(process.env.FRONTEND_URL || "").trim().replace(/\/+$/, "");
+  return base ? `${base}/login` : "";
+}
+
+async function sendCompanyVerificationEmail(email, { companyName, status, note }) {
+  const name = String(companyName || "your company");
+  const loginUrl = hireLoginUrl();
+  const messages = {
+    pending: {
+      subject: `We're verifying ${name} | VentrixHire`,
+      body: `Thanks for signing up. We're checking ${name}'s Udyam registration. This usually takes less than 24 hours. We'll email you as soon as it's done, and then you can choose your plan.`,
+    },
+    approved: {
+      subject: `${name} is verified | VentrixHire`,
+      body: `Good news: ${name} is verified. Log in to choose your plan and start hiring.`,
+    },
+    rejected: {
+      subject: `We couldn't verify ${name} | VentrixHire`,
+      body: `We couldn't verify ${name} yet.${note ? ` Reason: ${note}` : ""} Log in to check your details and submit them again, or reply to this email for help.`,
+    },
+  };
+  const message = messages[status];
+  if (!message) return;
+
+  const showLink = status !== "pending" && loginUrl;
+  await sendEmail({
+    email,
+    subject: message.subject,
+    text: message.body + (showLink ? `\n\nLog in: ${loginUrl}` : ""),
+    html: `
+      <p>${escapeHTML(message.body)}</p>
+      ${showLink ? `<p><a href="${escapeHTML(loginUrl)}">Log in to VentrixHire</a></p>` : ""}
+    `,
+  });
+}
+
+async function sendVerificationReviewAlert(email, { companyName, udyamNumber, stateName }) {
+  await sendEmail({
+    email,
+    subject: `New company to verify: ${companyName}`,
+    text:
+      `${companyName} signed up with Udyam number ${udyamNumber} (${stateName}).\n` +
+      `Check it on the Udyam portal, then approve or reject it in the admin panel under Ventrix Hire > Verifications.`,
+    html: `
+      <p><strong>${escapeHTML(companyName)}</strong> signed up with Udyam number
+      <strong>${escapeHTML(udyamNumber)}</strong> (${escapeHTML(stateName)}).</p>
+      <p>Check it on the Udyam portal, then approve or reject it in the admin panel under
+      Ventrix Hire &gt; Verifications.</p>
+    `,
+  });
+}
+
 module.exports = {
   sendOtpEmail,
   sendPasswordResetEmail,
+  sendCompanyVerificationEmail,
+  sendVerificationReviewAlert,
   sendCompanyInviteEmail,
   sendRenewalReminderEmail,
   sendSubscriptionExpiredEmail,
