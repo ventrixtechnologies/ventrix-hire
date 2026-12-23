@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./createjob.css";
+import ventrixLogo from "../../../assets/ventrix-logo-mark.png";
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL || "").replace(/\/+$/, "");
 
@@ -278,8 +279,8 @@ function CreateJob() {
   return (
     <div className="job-posting-page">
       <header className="job-posting-topbar">
-        <Link to="/dashboard" className="job-posting-brand">
-          VentrixHire
+        <Link to="/dashboard" className="job-posting-brand" aria-label="VentrixHire dashboard">
+          <img src={ventrixLogo} alt="VentrixHire" className="job-posting-logo" />
         </Link>
 
         <Link to="/jobs" className="job-posting-back">

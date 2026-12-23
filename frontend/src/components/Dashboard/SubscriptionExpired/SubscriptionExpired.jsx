@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./subExpired.css";
+import ventrixLogo from "../../../assets/ventrix-logo-mark.png";
 
 function SubscriptionExpired() {
   const navigate = useNavigate();
@@ -134,8 +135,9 @@ function SubscriptionExpired() {
     <main className="subscription-expired-page">
       <div className="container">
         <div className="brand">
-          <span className="brand-icon">V</span>
-          VentrixHire
+          <span className="brand-logo-wrap">
+            <img src={ventrixLogo} alt="VentrixHire" className="brand-logo" />
+          </span>
         </div>
 
         <section className="lock-card">

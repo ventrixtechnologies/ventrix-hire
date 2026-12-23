@@ -72,6 +72,23 @@
   letter-spacing: -0.03em;
 }
 
+/* Logo on a white pill so the navy logo reads on the dark page */
+.subscription-expired-page .brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.subscription-expired-page .brand-logo {
+  display: block;
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
 .subscription-expired-page .brand-icon {
   display: inline-flex;
   align-items: center;

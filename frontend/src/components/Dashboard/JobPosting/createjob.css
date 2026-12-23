@@ -69,6 +69,19 @@
     white-space: nowrap;
 }
 
+.job-posting-logo {
+    display: block;
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+    .job-posting-logo {
+        height: 32px;
+    }
+}
+
 .job-posting-back {
     display: inline-flex;
     align-items: center;
