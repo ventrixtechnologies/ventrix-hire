@@ -36,14 +36,30 @@ app.use(helmet());
 app.use(compression());
 
 // CORS configuration
+// FRONTEND_URL is the main site. CORS_ORIGINS can list more sites, separated by
+// commas. Each site is allowed with and without "www.", because a custom domain
+// is often reachable both ways.
+function originVariants(value) {
+  const url = String(value || "").trim().replace(/\/+$/, "");
+  if (!/^https?:\/\/[^/]+$/i.test(url)) return [];
+  const [, scheme, host] = url.match(/^(https?:\/\/)(.+)$/i);
+  const bare = host.replace(/^www\./i, "");
+  const isIp = /^[\d.]+(:\d+)?$/.test(bare) || bare.startsWith("localhost");
+  return isIp ? [url] : [`${scheme}${bare}`, `${scheme}www.${bare}`];
+}
+
 const allowedOrigins = [
-  "http://localhost:5173",
-  "http://127.0.0.1:5500",
-  "http://localhost:5500",
-  "https://ventrixhire.netlify.app",
-  // A trailing "/" in FRONTEND_URL would never match the browser's Origin header
-  String(process.env.FRONTEND_URL || "").trim().replace(/\/+$/, ""),
-].filter(Boolean);
+  ...new Set(
+    [
+      "http://localhost:5173",
+      "http://127.0.0.1:5500",
+      "http://localhost:5500",
+      "https://ventrixhire.netlify.app",
+      process.env.FRONTEND_URL,
+      ...String(process.env.CORS_ORIGINS || "").split(","),
+    ].flatMap(originVariants)
+  ),
+];
 
 const corsMiddleware = cors({
   origin: function (origin, callback) {
