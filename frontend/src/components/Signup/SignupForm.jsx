@@ -1,3 +1,4 @@
+import { trackEvent } from "../../utils/metaPixel";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import ventrixlogomark from "../../assets/ventrix-logo-mark.png";
@@ -84,6 +85,7 @@ function SignupForm() {
         const paymentToken = result.get("google_payment_token");
         if (paymentToken) {
           sessionStorage.setItem("ventrixcarrosPaymentToken", paymentToken);
+          trackEvent("CompleteRegistration", { method: "google" });
         }
 
         sessionStorage.removeItem("ventrixcarrosOnboardingStep");
@@ -505,6 +507,8 @@ function SignupForm() {
             sessionStorage.removeItem("ventrixcarrosPendingSignup");
 
             stopOtpCountdown();
+
+            trackEvent("CompleteRegistration");
 
             navigate("/payment", { replace: true });
 

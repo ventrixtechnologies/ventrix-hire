@@ -1,3 +1,4 @@
+import { trackEvent } from "../../utils/metaPixel";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -263,6 +264,13 @@ export default function usePayment() {
 
   const finishSuccess = (message) => {
     savePendingTxn(null);
+    if (plan) {
+      trackEvent("Purchase", {
+        value: Number(plan.price) || 0,
+        currency: plan.currency || "INR",
+        content_name: plan.name,
+      });
+    }
     showStatus(
       message || "Payment confirmed. Your subscription is active.",
       "success",
@@ -655,6 +663,10 @@ export default function usePayment() {
     setBusy(true, "Preparing secure checkout...");
 
     try {
+      trackEvent("InitiateCheckout", {
+        value: Number(plan?.price) || 0,
+        currency: plan?.currency || "INR",
+      });
       if (provider === "razorpay") {
         await startRazorpayCheckout(token, authorization.onboarding, values);
       } else {
