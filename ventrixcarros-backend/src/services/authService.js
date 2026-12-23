@@ -280,6 +280,20 @@ async function resendSignupOtp({ email }) {
   return { message: "A new verification code was sent to your email." };
 }
 
+// Ventrix Hire is for companies. Job seekers who apply through the job portal also get a
+// "candidate" row here, but they have no dashboard, so stop them before sending a code.
+function assertCompanyAccount(user) {
+  if (user && user.role === "candidate") {
+    const portal = String(process.env.JOB_PORTAL_URL || "https://ventrixcarrosai.vercel.app").replace(/\/+$/, "");
+    const error = new Error(
+      `This email is registered as a job seeker. Ventrix Hire is for companies. ` +
+        `Log in to the job portal at ${portal}, or sign up here with your company email.`
+    );
+    error.status = 403;
+    throw error;
+  }
+}
+
 async function login({ email, password }) {
   const user = await User.findOne({
     where: { email: email.trim().toLowerCase() },
@@ -290,6 +304,8 @@ async function login({ email, password }) {
     error.status = 401;
     throw error;
   }
+
+  assertCompanyAccount(user);
 
   const pendingSignupOtp = await SignupOtp.findOne({
     where: { user_id: user.id, verified_at: null },
@@ -469,6 +485,8 @@ async function loginWithGoogle({ email, name, intent, companyName, providerLabel
     });
 
     if (user) {
+      assertCompanyAccount(user);
+
       const pendingSignup = await SignupOtp.findOne({
         where: { user_id: user.id, verified_at: null },
         transaction,

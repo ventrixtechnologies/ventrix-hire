@@ -103,3 +103,16 @@ test("reset password checks the code and saves the new password", async (t) => {
   assert.ok(record.used_at);
   assert.ok(await bcrypt.compare("NewPass123", user.password_hash));
 });
+
+test("job seeker accounts can't log in to Hire and get no code", async (t) => {
+  const user = { ...(await fakeUser("Secret123")), role: "candidate" };
+  let sent = 0;
+  replace(User, "findOne", async () => user, t);
+  replace(emailService, "sendOtpEmail", async () => { sent += 1; }, t);
+
+  await assert.rejects(
+    authService.login({ email: user.email, password: "Secret123" }),
+    (error) => error.status === 403 && /job seeker/.test(error.message)
+  );
+  assert.equal(sent, 0);
+});
