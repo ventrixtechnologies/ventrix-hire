@@ -130,8 +130,6 @@ function SubscriptionContent() {
   const [paymentLoading, setPaymentLoading] = useState(false);
   const [processingPlanId, setProcessingPlanId] = useState(null);
 
-  const [confirmCancel, setConfirmCancel] = useState(false);
-  const [cancelling, setCancelling] = useState(false);
 
   const token = localStorage.getItem("ventrixcarrosToken");
 
@@ -435,32 +433,6 @@ function SubscriptionContent() {
 
       setPaymentLoading(false);
       setProcessingPlanId(null);
-    }
-  };
-
-  // =========================================
-  // CANCEL SUBSCRIPTION
-  // =========================================
-
-  const cancelSubscription = async () => {
-    if (cancelling) return;
-
-    setCancelling(true);
-    setPageMessage(null);
-
-    try {
-      const data = await apiRequest("/subscriptions/cancel", { method: "POST" });
-
-      setCurrentSubscription(null);
-      setConfirmCancel(false);
-      showPageMessage(
-        data.message || "Your subscription has been cancelled.",
-        "success",
-      );
-    } catch (error) {
-      showPageMessage(error.message || "Could not cancel the subscription.");
-    } finally {
-      setCancelling(false);
     }
   };
 
@@ -778,53 +750,8 @@ function SubscriptionContent() {
                           : "Renew Now"}
                       </button>
                     )}
-
-                    <a className="btn btn-outline" href="#availablePlans">
-                      Choose a plan
-                    </a>
-
-                    {isSubscriptionActive && !confirmCancel && (
-                      <button
-                        className="btn btn-outline btn-cancel-plan"
-                        type="button"
-                        disabled={paymentLoading}
-                        onClick={() => setConfirmCancel(true)}
-                      >
-                        Cancel plan
-                      </button>
-                    )}
                   </div>
                 </div>
-
-                {isSubscriptionActive && confirmCancel && (
-                  <div className="cancel-plan-confirm" role="alert">
-                    <p>
-                      Cancel your {currentPlan?.name} plan now? You will lose
-                      access to posting jobs and other subscriber features
-                      straight away. This does not refund your payment.
-                    </p>
-
-                    <div className="actions-right">
-                      <button
-                        className="btn btn-outline"
-                        type="button"
-                        disabled={cancelling}
-                        onClick={() => setConfirmCancel(false)}
-                      >
-                        Keep plan
-                      </button>
-
-                      <button
-                        className="btn btn-danger"
-                        type="button"
-                        disabled={cancelling}
-                        onClick={cancelSubscription}
-                      >
-                        {cancelling ? "Cancelling..." : "Yes, cancel plan"}
-                      </button>
-                    </div>
-                  </div>
-                )}
 
                 {/* USAGE */}
 
@@ -962,12 +889,19 @@ function SubscriptionContent() {
                               isCurrent ? "btn-outline" : "btn-primary"
                             } plan-action`}
                             type="button"
-                            disabled={isCurrent || paymentLoading || loading}
+                            disabled={
+                              isCurrent ||
+                              Boolean(isSubscriptionActive && currentPlan) ||
+                              paymentLoading ||
+                              loading
+                            }
                             onClick={() => subscribeToPlan(plan.id)}
                           >
                             {isCurrent
                               ? "Current plan"
-                              : paymentLoading &&
+                              : isSubscriptionActive && currentPlan
+                                ? "Available when your plan ends"
+                                : paymentLoading &&
                                   processingPlanId === Number(plan.id)
                                 ? "Preparing checkout..."
                                 : "Subscribe"}
