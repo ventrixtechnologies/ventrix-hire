@@ -931,11 +931,68 @@ function CondidatesDetailes() {
       }
     }
 
+    // Shows the result under the Skills panel, where the recruiter clicked.
+    function renderSkillGap(content) {
+      const box = document.getElementById("skillGapResult");
+      if (!box) return;
+      box.replaceChildren();
+      box.hidden = false;
+
+      if (typeof content === "string") {
+        const note = document.createElement("p");
+        note.className = "skill-gap-note";
+        note.textContent = content;
+        box.appendChild(note);
+        return;
+      }
+
+      const addText = (text) => {
+        if (!text) return;
+        const paragraph = document.createElement("p");
+        paragraph.className = "skill-gap-summary";
+        paragraph.textContent = text;
+        box.appendChild(paragraph);
+      };
+      const addList = (title, items, tagClass) => {
+        const list = Array.isArray(items)
+          ? items.filter((item) => typeof item === "string" && item.trim())
+          : [];
+        if (!list.length) return;
+        const heading = document.createElement("h3");
+        heading.className = "skill-gap-heading";
+        heading.textContent = title;
+        box.appendChild(heading);
+        if (tagClass) {
+          const tags = document.createElement("div");
+          tags.className = "tag-list";
+          list.forEach((item) => {
+            const tag = document.createElement("span");
+            tag.className = `tag ${tagClass}`;
+            tag.textContent = item;
+            tags.appendChild(tag);
+          });
+          box.appendChild(tags);
+        } else {
+          const ul = document.createElement("ul");
+          ul.className = "skill-gap-list";
+          list.forEach((item) => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            ul.appendChild(li);
+          });
+          box.appendChild(ul);
+        }
+      };
+
+      addText(content.summary);
+      addList("Matching skills", content.matchedSkills, "skill-gap-tag--match");
+      addList("Missing skills", content.missingSkills, "skill-gap-tag--missing");
+      addList("Suggestions", content.recommendations);
+    }
+
     async function analyzeSkillGap() {
       if (!currentApplication?.candidate?.id || !currentApplication?.job?.id) {
-        showMessage(
-          "This application is missing its candidate or job details.",
-        );
+        renderSkillGap("This application is missing its candidate or job details.");
         return;
       }
 
@@ -943,6 +1000,7 @@ function CondidatesDetailes() {
 
       button.disabled = true;
       button.textContent = "Analyzing…";
+      renderSkillGap("Comparing the candidate with the job requirements…");
 
       try {
         const data = await apiRequest("/ai/skill-gap", {
@@ -953,15 +1011,9 @@ function CondidatesDetailes() {
           }),
         });
 
-        const analysis = data.analysis || data;
-
-        showMessage(
-          typeof analysis === "string"
-            ? analysis
-            : JSON.stringify(analysis, null, 2),
-        );
+        renderSkillGap(data.analysis || data);
       } catch (error) {
-        showMessage(error.message || "Could not analyze the skill gap.");
+        renderSkillGap(error.message || "Could not analyze the skill gap.");
       } finally {
         button.disabled = false;
         button.textContent = "🧩 Analyze gaps";
@@ -1457,6 +1509,14 @@ function CondidatesDetailes() {
                   <div className="tag-list" id="skillsList">
                     Loading skills…
                   </div>
+
+                  <div
+                    className="skill-gap-result"
+                    id="skillGapResult"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                  />
                 </section>
 
                 <section className="panel reveal-up delay-3">

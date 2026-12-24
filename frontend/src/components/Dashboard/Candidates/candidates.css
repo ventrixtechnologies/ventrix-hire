@@ -1675,3 +1675,52 @@ body {
         transition-duration: .01ms !important;
     }
 }
+/* AI skill gap result under the Skills panel */
+.candidate-details-page .skill-gap-result {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid #dbe3f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  display: grid;
+  gap: 10px;
+}
+
+.candidate-details-page .skill-gap-result[hidden] {
+  display: none;
+}
+
+.candidate-details-page .skill-gap-summary,
+.candidate-details-page .skill-gap-note {
+  margin: 0;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.candidate-details-page .skill-gap-heading {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.candidate-details-page .skill-gap-tag--match {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.candidate-details-page .skill-gap-tag--missing {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.candidate-details-page .skill-gap-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  color: #334155;
+  line-height: 1.5;
+}
