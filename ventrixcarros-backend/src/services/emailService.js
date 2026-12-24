@@ -895,6 +895,53 @@ async function sendCandidateShortlistedEmail({
   });
 }
 
+// Tells the hiring team that a candidate applied to one of its jobs.
+async function sendNewApplicationAlertEmail({
+  email,
+  companyName,
+  jobTitle,
+  candidateName,
+  candidateEmail,
+  reviewUrl,
+  idempotencyKey,
+}) {
+  const safeCompany = escapeHTML(companyName);
+  const safeJob = escapeHTML(jobTitle);
+  const safeName = escapeHTML(candidateName);
+  const safeCandidateEmail = escapeHTML(candidateEmail);
+  const appliedAt = new Date().toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+
+  return sendEmail({
+    email,
+    subject: `New application: ${candidateName} for ${jobTitle}`,
+    idempotencyKey,
+    text:
+      `Hello,\n\n` +
+      `${candidateName}${candidateEmail ? ` (${candidateEmail})` : ""} applied for ` +
+      `${jobTitle} at ${companyName} on ${appliedAt} IST.\n\n` +
+      (reviewUrl ? `Review the application: ${reviewUrl}\n\n` : "") +
+      `VentrixHire`,
+    html: `
+      <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:24px;color:#172033">
+        <h2 style="color:#2563eb;margin-top:0">New application received</h2>
+        <p><strong>${safeName}</strong>${safeCandidateEmail ? ` (${safeCandidateEmail})` : ""}
+          applied for <strong>${safeJob}</strong> at <strong>${safeCompany}</strong>.</p>
+        <p style="color:#64748b">Applied on ${escapeHTML(appliedAt)} IST</p>
+        ${
+          reviewUrl
+            ? `<p><a href="${escapeHTML(reviewUrl)}" style="display:inline-block;background:#2563eb;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none">Review application</a></p>`
+            : ""
+        }
+        <p style="color:#64748b;font-size:12px">VentrixHire</p>
+      </div>
+    `,
+  });
+}
+
 // Recruiter-composed email
 async function sendRecruiterComposedEmail({
   email,
@@ -978,5 +1025,6 @@ module.exports = {
   sendSubscriptionExpiredEmail,
   sendSubscriptionRenewedEmail,
   sendCandidateShortlistedEmail,
+  sendNewApplicationAlertEmail,
   sendRecruiterComposedEmail,
 };

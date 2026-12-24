@@ -6,6 +6,7 @@ const Candidate = require("../models/Candidate");
 const Company = require("../models/Company");
 const Job = require("../models/Job");
 const User = require("../models/User");
+const Interview = require("../models/Interview");
 const applicationService = require("./applicationService");
 
 function httpError(message, status) {
@@ -181,18 +182,67 @@ async function submitPortalApplication(details, resumeFile) {
   }
 }
 
+// Email types Hire has already queued or sent to the candidate for a status,
+// so the portal does not send the same news twice.
+const HIRE_EMAIL_STATUSES = new Set(["queued", "sending", "sent"]);
+
+function hireEmailsFor(application) {
+  const notifications = application.screening_details?.emailNotifications;
+  if (!notifications || typeof notifications !== "object") return [];
+  return Object.entries(notifications)
+    .filter(([, event]) => HIRE_EMAIL_STATUSES.has(event?.status))
+    .map(([type]) => type);
+}
+
+function interviewSummary(interview) {
+  if (!interview) return null;
+  return {
+    id: interview.id,
+    date: interview.interview_date,
+    time: String(interview.interview_time || "").slice(0, 5),
+    mode: interview.mode,
+    meetingLink: interview.meeting_link || null,
+    status: interview.status,
+  };
+}
+
 async function getApplicationStatuses(ids) {
   if (!ids.length) return [];
 
-  const applications = await Application.findAll({
-    where: { id: { [Op.in]: ids } },
-    attributes: ["id", "status", "updated_at"],
-  });
+  const [applications, interviews] = await Promise.all([
+    Application.findAll({
+      where: { id: { [Op.in]: ids } },
+      attributes: ["id", "status", "updated_at", "screening_details"],
+    }),
+    Interview.findAll({
+      where: { application_id: { [Op.in]: ids } },
+      attributes: [
+        "id",
+        "application_id",
+        "interview_date",
+        "interview_time",
+        "mode",
+        "meeting_link",
+        "status",
+      ],
+      order: [["id", "DESC"]],
+    }),
+  ]);
+
+  // The newest interview for each application.
+  const latestInterview = new Map();
+  for (const interview of interviews) {
+    if (!latestInterview.has(interview.application_id)) {
+      latestInterview.set(interview.application_id, interview);
+    }
+  }
 
   return applications.map((application) => ({
     id: application.id,
     status: application.status,
     updatedAt: application.updated_at || application.updatedAt,
+    hireEmails: hireEmailsFor(application),
+    interview: interviewSummary(latestInterview.get(application.id)),
   }));
 }
 

@@ -9,7 +9,59 @@ const API_BASE_URL = (
 
 const SEEN_KEY = "ventrixcarrosNotificationsSeenAt";
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
-const REFRESH_MS = 60 * 1000;
+const TOAST_KEY = "ventrixcarrosNotificationsToastAt";
+const REFRESH_MS = 30 * 1000;
+const TOAST_MS = 8000;
+
+// Items that deserve a pop-up as soon as they arrive.
+function isToastWorthy(item) {
+  return item.id.startsWith("application-");
+}
+
+// New items since the last pop-up. The first visit only sets the starting point.
+function takeNewToastItems(items) {
+  const stored = Number(localStorage.getItem(TOAST_KEY));
+  const newest = items.reduce((max, item) => Math.max(max, item.date.getTime()), 0);
+  if (!stored) {
+    localStorage.setItem(TOAST_KEY, String(Math.max(Date.now(), newest)));
+    return [];
+  }
+  const fresh = items.filter((item) => isToastWorthy(item) && item.date.getTime() > stored);
+  if (newest > stored) localStorage.setItem(TOAST_KEY, String(newest));
+  return fresh;
+}
+
+const toastStyles = {
+  wrap: {
+    position: "fixed",
+    right: 16,
+    bottom: 16,
+    zIndex: 10000,
+    width: "min(360px, calc(100vw - 32px))",
+    background: "#ffffff",
+    color: "#172033",
+    border: "1px solid #dbe3f0",
+    borderLeft: "4px solid #2563eb",
+    borderRadius: 10,
+    boxShadow: "0 12px 32px rgba(15, 23, 42, 0.18)",
+    padding: "14px 16px",
+    display: "flex",
+    gap: 12,
+    alignItems: "flex-start",
+    fontFamily: "inherit",
+  },
+  copy: { flex: 1, minWidth: 0, display: "grid", gap: 4 },
+  link: { color: "#2563eb", fontWeight: 600, textDecoration: "none" },
+  close: {
+    border: 0,
+    background: "transparent",
+    fontSize: 18,
+    lineHeight: 1,
+    cursor: "pointer",
+    color: "#64748b",
+    padding: 2,
+  },
+};
 
 function timeAgo(date) {
   const seconds = Math.max(0, Math.round((Date.now() - date.getTime()) / 1000));
@@ -138,6 +190,7 @@ function NotificationsDropdown() {
     unread: item.date.getTime() > seenAt,
   }));
   const [popoverPosition, setPopoverPosition] = useState(null);
+  const [toast, setToast] = useState(null);
   const menuRef = useRef(null);
   const popoverRef = useRef(null);
   const triggerRef = useRef(null);
@@ -197,7 +250,24 @@ function NotificationsDropdown() {
     let cancelled = false;
     const refresh = () =>
       loadNotifications().then((loaded) => {
-        if (!cancelled) setItems(loaded);
+        if (cancelled) return;
+        setItems(loaded);
+        const fresh = takeNewToastItems(loaded);
+        if (fresh.length === 1) {
+          setToast({ ...fresh[0], key: fresh[0].id });
+        } else if (fresh.length > 1) {
+          setToast({
+            key: fresh.map((item) => item.id).join(","),
+            icon: "👤",
+            title: `${fresh.length} new applications`,
+            message: fresh
+              .slice(0, 3)
+              .map((item) => item.message)
+              .join(" "),
+            link: "/applications",
+            linkText: "View applications",
+          });
+        }
       });
     refresh();
     const timer = window.setInterval(refresh, REFRESH_MS);
@@ -206,6 +276,12 @@ function NotificationsDropdown() {
       window.clearInterval(timer);
     };
   }, []);
+
+  useEffect(() => {
+    if (!toast) return undefined;
+    const timer = window.setTimeout(() => setToast(null), TOAST_MS);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
 
   const markAllAsRead = () => {
     const now = Date.now();
@@ -293,6 +369,36 @@ function NotificationsDropdown() {
               <p className="notifications-empty">No recent activity yet</p>
             )}
           </section>,
+          document.body,
+        )}
+
+      {toast &&
+        createPortal(
+          <div
+            className="notifications-toast"
+            role="status"
+            aria-live="polite"
+            style={toastStyles.wrap}
+          >
+            <span aria-hidden="true" style={{ fontSize: 22 }}>
+              {toast.icon}
+            </span>
+            <div style={toastStyles.copy}>
+              <strong>{toast.title}</strong>
+              <span>{toast.message}</span>
+              <a href={toast.link} style={toastStyles.link}>
+                {toast.linkText || "View application"}
+              </a>
+            </div>
+            <button
+              type="button"
+              aria-label="Close notification"
+              style={toastStyles.close}
+              onClick={() => setToast(null)}
+            >
+              ×
+            </button>
+          </div>,
           document.body,
         )}
     </div>

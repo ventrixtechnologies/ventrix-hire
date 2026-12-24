@@ -6,6 +6,7 @@ const Company = require("../models/Company");
 const ApplicationResume = require("../models/ApplicationResume");
 const resumeService = require("./resumeService");
 const applicationWorkflowService = require("./applicationWorkflowService");
+const newApplicationAlertService = require("./newApplicationAlertService");
 
 function isDuplicateApplicationError(error) {
   return error.name === "SequelizeUniqueConstraintError";
@@ -116,6 +117,8 @@ async function applyToJob(userId, jobId, options = {}) {
       throw error;
     }
   }
+
+  newApplicationAlertService.queueHiringTeamAlert({ application, job, candidate });
 
   if (!options.resumeFile) return application;
 
