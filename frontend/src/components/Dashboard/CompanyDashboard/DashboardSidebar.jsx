@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import ventrixLogo from "../../../assets/ventrix-logo-mark.png";
+import "./mobileSidebar.css";
 
 function SidebarIcon({ children }) {
   return (
@@ -20,6 +22,22 @@ function SidebarIcon({ children }) {
 
 function Sidebar() {
   const navigate = useNavigate();
+  // On phones the menu is a drawer that slides in from the left.
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const closeOnEscape = (event) => event.key === "Escape" && setMenuOpen(false);
+    const closeOnWide = () => window.innerWidth > 640 && setMenuOpen(false);
+    document.addEventListener("keydown", closeOnEscape);
+    window.addEventListener("resize", closeOnWide);
+    document.documentElement.classList.add("hire-menu-open");
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("resize", closeOnWide);
+      document.documentElement.classList.remove("hire-menu-open");
+    };
+  }, [menuOpen]);
 
   const handleLogout = () => {
     localStorage.removeItem("ventrixcarrosToken");
@@ -28,15 +46,53 @@ function Sidebar() {
   };
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar${menuOpen ? " is-menu-open" : ""}`}>
       <div className="sidebar-brand">
+        <button
+          type="button"
+          className="sidebar-menu-toggle"
+          aria-label="Open menu"
+          aria-expanded={menuOpen}
+          aria-controls="hireSidebarMenu"
+          onClick={() => setMenuOpen(true)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
         <img
           src={ventrixLogo}
           alt="VentrixHire Logo"
         />
       </div>
 
-      <nav className="nav-list">
+      {menuOpen && (
+        <div
+          className="sidebar-menu-backdrop"
+          aria-hidden="true"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
+
+      <nav
+        className="nav-list"
+        id="hireSidebarMenu"
+        onClick={(event) => {
+          if (event.target.closest("a")) setMenuOpen(false);
+        }}
+      >
+        <div className="sidebar-drawer-head">
+          <img src={ventrixLogo} alt="" />
+          <button
+            type="button"
+            className="sidebar-menu-close"
+            aria-label="Close menu"
+            onClick={() => setMenuOpen(false)}
+          >
+            ×
+          </button>
+        </div>
+
         <NavLink to="/dashboard" className="nav-item">
           <SidebarIcon>
             <rect x="3" y="3" width="7" height="7" rx="1" />
