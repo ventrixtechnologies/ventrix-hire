@@ -8,6 +8,7 @@ const Subscription = require("../models/Subscription");
 const ActivityLog = require("../models/ActivityLog");
 const PlatformSetting = require("../models/PlatformSetting");
 const SupportTicket = require("../models/SupportTicket");
+const sequelize = require("../config/database");
 
 function createError(message, status) {
   const error = new Error(message);
@@ -424,7 +425,33 @@ async function updateSubscription(req, res, next) {
       updates.auto_renew = Boolean(auto_renew);
     }
 
+    // Move the company to another plan. Dates stay the same unless ends_at is sent.
+    if (req.body.plan_id !== undefined) {
+      const planId = Number(req.body.plan_id);
+      const plan = Number.isInteger(planId) ? await Plan.findByPk(planId) : null;
+      if (!plan) {
+        return res.status(400).json({ success: false, message: "Choose a valid plan." });
+      }
+      updates.plan_id = plan.id;
+    }
+
+    if (req.body.ends_at !== undefined) {
+      const endsAt = new Date(req.body.ends_at);
+      if (Number.isNaN(endsAt.getTime())) {
+        return res.status(400).json({ success: false, message: "Enter a valid end date." });
+      }
+      updates.ends_at = endsAt;
+      updates.renewal_reminder_sent_for = null;
+    }
+
+    if (!Object.keys(updates).length) {
+      return res.status(400).json({ success: false, message: "There is nothing to update." });
+    }
+
     await subscription.update(updates);
+    await subscription.reload({
+      include: [{ model: Plan, as: "plan", required: false }],
+    }).catch(() => {});
 
     res.json({
       success: true,
@@ -795,6 +822,130 @@ async function getNotifications(req, res, next) {
     next(error);
   }
 }
+// Edit a plan: name, description, price, billing cycle, limits or whether it is on sale.
+// A new price applies to the next payment; plans already paid for are unchanged.
+async function updatePlan(req, res, next) {
+  try {
+    const plan = await Plan.findByPk(Number(req.params.id));
+    if (!plan) {
+      return res.status(404).json({ success: false, message: "Plan was not found." });
+    }
+
+    const body = req.body || {};
+    const updates = {};
+    const has = (key) => Object.prototype.hasOwnProperty.call(body, key);
+
+    if (has("name")) {
+      const name = String(body.name || "").trim().slice(0, 100);
+      if (!name) throw createError("Plan name cannot be empty.", 400);
+      updates.name = name;
+    }
+    if (has("description")) {
+      updates.description = String(body.description || "").trim().slice(0, 1000) || null;
+    }
+    if (has("price")) {
+      const price = Number(body.price);
+      if (!Number.isFinite(price) || price < 0 || price > 10000000) {
+        throw createError("Enter a valid plan price.", 400);
+      }
+      updates.price = Math.round(price * 100) / 100;
+    }
+    if (has("billing_cycle")) {
+      if (!["monthly", "yearly"].includes(body.billing_cycle)) {
+        throw createError("Billing cycle must be monthly or yearly.", 400);
+      }
+      updates.billing_cycle = body.billing_cycle;
+    }
+    for (const key of ["max_active_jobs", "max_users"]) {
+      if (has(key)) {
+        const value = Number(body[key]);
+        if (!Number.isInteger(value) || value < -1) {
+          throw createError("Limits must be a whole number, or -1 for unlimited.", 400);
+        }
+        updates[key] = value;
+      }
+    }
+    if (has("features")) {
+      if (!Array.isArray(body.features)) throw createError("Features must be a list.", 400);
+      updates.features = body.features
+        .map((item) => String(item || "").trim().slice(0, 200))
+        .filter(Boolean)
+        .slice(0, 30);
+    }
+    if (has("is_active")) {
+      updates.is_active = Boolean(body.is_active);
+    }
+
+    if (!Object.keys(updates).length) {
+      throw createError("There are no plan details to update.", 400);
+    }
+
+    await plan.update(updates);
+    res.json({ success: true, message: "Plan updated.", plan });
+  } catch (error) {
+    next(error);
+  }
+}
+
+// Permanently delete a user and everything that belongs to them.
+// Candidates lose their profile, applications, resumes and interviews.
+// Admin accounts cannot be deleted here.
+async function deleteUser(req, res, next) {
+  const userId = Number(req.params.id);
+  if (!Number.isInteger(userId) || userId <= 0) {
+    return next(createError("Invalid user ID.", 400));
+  }
+
+  const transaction = await sequelize.transaction();
+  try {
+    const user = await User.findByPk(userId, { transaction, lock: transaction.LOCK.UPDATE });
+    if (!user) throw createError("User was not found.", 404);
+    if (user.role === "admin") throw createError("Admin accounts cannot be deleted.", 400);
+
+    const Candidate = require("../models/Candidate");
+    const Application = require("../models/Application");
+    const ApplicationResume = require("../models/ApplicationResume");
+    const ApplicationEmailEvent = require("../models/ApplicationEmailEvent");
+    const PasswordResetOtp = require("../models/PasswordResetOtp");
+    const SignupOtp = require("../models/SignupOtp");
+
+    const candidate = await Candidate.findOne({ where: { user_id: user.id }, transaction });
+    if (candidate) {
+      const applications = await Application.findAll({
+        where: { candidate_id: candidate.id },
+        attributes: ["id"],
+        transaction,
+      });
+      const applicationIds = applications.map((application) => application.id);
+      if (applicationIds.length) {
+        await ApplicationResume.destroy({ where: { application_id: applicationIds }, transaction });
+        await ApplicationEmailEvent.destroy({ where: { application_id: applicationIds }, transaction });
+      }
+    }
+
+    // These tables do not delete their rows on their own.
+    await PasswordResetOtp.destroy({ where: { user_id: user.id }, transaction });
+    await SignupOtp.destroy({ where: { user_id: user.id }, transaction });
+    await ActivityLog.update(
+      { admin_id: null },
+      { where: { admin_id: user.id }, transaction }
+    ).catch(() => {});
+
+    // The database removes the candidate profile, applications, interviews,
+    // shortlists, messages and one-time codes that point at this user.
+    await user.destroy({ transaction });
+    await transaction.commit();
+
+    res.json({ success: true, message: "User deleted." });
+  } catch (error) {
+    await transaction.rollback();
+    if (error.name === "SequelizeForeignKeyConstraintError") {
+      return next(createError("This user still has records that must be removed first.", 409));
+    }
+    next(error);
+  }
+}
+
 module.exports = {
   getDashboard,
   getCompanies,
@@ -806,6 +957,8 @@ module.exports = {
   updateSubscription,
   getPlans,
   addPlan,
+  updatePlan,
+  deleteUser,
   getLogs,
   getSettings,
   updateSettings,
