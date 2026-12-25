@@ -1,9 +1,3 @@
-/* =========================================================
-   VentrixHire Dashboard – Refined UI/UX stylesheet
-   All existing class names are preserved, so no JSX changes
-   are needed. Drop this file in place of the old CSS.
-========================================================= */
-
 /* =========================================
    1. ROOT VARIABLES (design tokens)
 ========================================= */
@@ -271,7 +265,7 @@ button:disabled,
     left: 0;
     width: var(--sidebar-w);
     height: 100vh;
-    background: var(--white);
+    background: var(--electric-blue);
     border-right: 1px solid var(--line);
     padding: 20px 14px;
     overflow-y: auto;
@@ -323,7 +317,7 @@ button:disabled,
     flex-shrink: 0;
 }
 
-.dashboard-layout > .sidebar .sidebar-brand img {
+.dashboard-layout>.sidebar .sidebar-brand img {
     width: min(190px, 100%);
     max-height: 56px;
     height: auto;
@@ -2424,7 +2418,7 @@ button:disabled,
         margin-bottom: 8px;
     }
 
-    .dashboard-layout > .sidebar .sidebar-brand img {
+    .dashboard-layout>.sidebar .sidebar-brand img {
         width: min(174px, 100%);
         max-height: 48px;
         height: auto;
@@ -2443,14 +2437,14 @@ button:disabled,
         scrollbar-width: thin;
     }
 
-    .dashboard-layout > .sidebar .nav-section {
+    .dashboard-layout>.sidebar .nav-section {
         display: contents;
         margin: 0;
         padding: 0;
         border: 0;
     }
 
-    .dashboard-layout > .sidebar .nav-section-title {
+    .dashboard-layout>.sidebar .nav-section-title {
         display: none;
     }
 
@@ -2945,5 +2939,202 @@ button:disabled,
     .candidate-card {
         box-shadow: none;
         break-inside: avoid;
+    }
+}
+
+
+/* =========================================================
+   26. VENTRIXHIRE SIDEBAR – FINAL NAVY THEME
+   Selectors match Sidebar.jsx:
+   <aside className="sidebar"> ... </aside>
+   This section intentionally overrides account-experience
+   and base sidebar styles without changing dashboard cards.
+========================================================= */
+
+/* Sidebar surface */
+.account-experience>aside.sidebar,
+.dashboard-layout>aside.sidebar,
+aside.sidebar {
+    background: linear-gradient(180deg,
+            #07142f 0%,
+            #0b1d40 55%,
+            #102650 100%) !important;
+    color: #c5d0e3 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.10) !important;
+    box-shadow: 8px 0 30px rgba(5, 10, 30, 0.14) !important;
+}
+
+/* Brand area: white backing preserves the original multicolour logo */
+.account-experience>aside.sidebar .sidebar-brand,
+.dashboard-layout>aside.sidebar .sidebar-brand,
+aside.sidebar .sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 82px;
+    margin: 0 0 22px;
+    padding: 10px;
+    background: #ffffff !important;
+    border: 1px solid #e5eaf2 !important;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.account-experience>aside.sidebar .sidebar-brand img,
+.dashboard-layout>aside.sidebar .sidebar-brand img,
+aside.sidebar .sidebar-brand img {
+    display: block;
+    width: min(190px, 100%);
+    max-width: 100%;
+    max-height: 60px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Navigation links – normal state */
+.account-experience>aside.sidebar .nav-list .nav-item,
+.dashboard-layout>aside.sidebar .nav-list .nav-item,
+aside.sidebar .nav-list .nav-item {
+    color: #c5d0e3 !important;
+    background: transparent !important;
+    border: 0;
+    border-radius: 12px;
+    text-decoration: none;
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* SVG icons inherit the link colour */
+.account-experience>aside.sidebar .nav-item .nav-icon,
+.dashboard-layout>aside.sidebar .nav-item .nav-icon,
+aside.sidebar .nav-item .nav-icon {
+    color: #9eafd0 !important;
+}
+
+/* Hover */
+.account-experience>aside.sidebar .nav-list .nav-item:hover,
+.dashboard-layout>aside.sidebar .nav-list .nav-item:hover,
+aside.sidebar .nav-list .nav-item:hover {
+    color: #ffffff !important;
+    background: rgba(59, 130, 246, 0.18) !important;
+    transform: translateX(3px);
+}
+
+.account-experience>aside.sidebar .nav-item:hover .nav-icon,
+.dashboard-layout>aside.sidebar .nav-item:hover .nav-icon,
+aside.sidebar .nav-item:hover .nav-icon {
+    color: #60a5fa !important;
+}
+
+/* Active NavLink: React Router applies the .active class */
+.account-experience>aside.sidebar .nav-list .nav-item.active,
+.dashboard-layout>aside.sidebar .nav-list .nav-item.active,
+aside.sidebar .nav-list .nav-item.active {
+    color: #ffffff !important;
+    background: linear-gradient(120deg,
+            #2563eb 0%,
+            #347ef3 100%) !important;
+    font-weight: 700;
+    box-shadow: 0 5px 18px rgba(37, 99, 235, 0.30);
+}
+
+.account-experience>aside.sidebar .nav-item.active .nav-icon,
+.dashboard-layout>aside.sidebar .nav-item.active .nav-icon,
+aside.sidebar .nav-item.active .nav-icon {
+    color: #ffffff !important;
+}
+
+/* Keep active accent visible on desktop */
+.account-experience>aside.sidebar .nav-item.active::before,
+.dashboard-layout>aside.sidebar .nav-item.active::before,
+aside.sidebar .nav-item.active::before {
+    background: #60a5fa !important;
+}
+
+/* Account divider and label */
+.account-experience>aside.sidebar .nav-section,
+.dashboard-layout>aside.sidebar .nav-section,
+aside.sidebar .nav-section {
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.account-experience>aside.sidebar .nav-section-title,
+.dashboard-layout>aside.sidebar .nav-section-title,
+aside.sidebar .nav-section-title {
+    color: #91a4c5 !important;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Logout button */
+.account-experience>aside.sidebar .nav-list .sidebar-logout,
+.dashboard-layout>aside.sidebar .nav-list .sidebar-logout,
+aside.sidebar .nav-list .sidebar-logout {
+    width: 100%;
+    color: #c5d0e3 !important;
+    background: transparent !important;
+    font-family: inherit;
+    text-align: left;
+}
+
+.account-experience>aside.sidebar .nav-list .sidebar-logout:hover,
+.dashboard-layout>aside.sidebar .nav-list .sidebar-logout:hover,
+aside.sidebar .nav-list .sidebar-logout:hover {
+    color: #fca5a5 !important;
+    background: rgba(239, 68, 68, 0.15) !important;
+}
+
+.account-experience>aside.sidebar .sidebar-logout:hover .nav-icon,
+.dashboard-layout>aside.sidebar .sidebar-logout:hover .nav-icon,
+aside.sidebar .sidebar-logout:hover .nav-icon {
+    color: #fca5a5 !important;
+}
+
+/* Sidebar scrollbar */
+.account-experience>aside.sidebar,
+.dashboard-layout>aside.sidebar,
+aside.sidebar {
+    scrollbar-color: #405779 transparent;
+}
+
+.account-experience>aside.sidebar::-webkit-scrollbar-thumb,
+.dashboard-layout>aside.sidebar::-webkit-scrollbar-thumb,
+aside.sidebar::-webkit-scrollbar-thumb {
+    background: #405779;
+    border-radius: 10px;
+}
+
+/* Mobile: retain the existing horizontal navigation layout */
+@media screen and (max-width: 640px) {
+
+    .account-experience>aside.sidebar,
+    .dashboard-layout>aside.sidebar,
+    aside.sidebar {
+        border-right: none !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    }
+
+    .account-experience>aside.sidebar .sidebar-brand,
+    .dashboard-layout>aside.sidebar .sidebar-brand,
+    aside.sidebar .sidebar-brand {
+        min-height: 0;
+        margin-bottom: 14px;
+        padding: 8px;
+    }
+
+    .account-experience>aside.sidebar .sidebar-brand img,
+    .dashboard-layout>aside.sidebar .sidebar-brand img,
+    aside.sidebar .sidebar-brand img {
+        width: min(174px, 100%);
+        max-height: 48px;
+    }
+
+    .account-experience>aside.sidebar .nav-item.active::before,
+    .dashboard-layout>aside.sidebar .nav-item.active::before,
+    aside.sidebar .nav-item.active::before {
+        display: none;
     }
 }
