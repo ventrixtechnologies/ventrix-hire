@@ -76,6 +76,26 @@ async function createRazorpayOrder(req, res) {
   }
 }
 
+async function activateLaunchOffer(req, res) {
+  try {
+    const planId = Number(req.body && req.body.planId);
+    if (!Number.isInteger(planId) || planId <= 0) {
+      return res.status(400).json({ success: false, message: "A valid plan is required." });
+    }
+    const result = await paymentService.activateLaunchOffer(req.user.id, planId);
+    return res.json({
+      success: true,
+      message: `Launch offer applied. Your ${result.planName} plan is active for free.`,
+      subscription: result,
+    });
+  } catch (error) {
+    if (error.status) {
+      return res.status(error.status).json({ success: false, message: error.message });
+    }
+    return sendPaymentError(res, error, 400, "Launch offer activation failed");
+  }
+}
+
 async function verifyRazorpayPayment(req, res) {
   const body = req.body || {};
   const required = ["razorpay_order_id", "razorpay_payment_id", "razorpay_signature"];
@@ -145,6 +165,7 @@ module.exports = {
   getActiveProvider,
   getConfig,
   createRazorpayOrder,
+  activateLaunchOffer,
   verifyRazorpayPayment,
   handleRazorpayWebhook,
   getBillingHistory,

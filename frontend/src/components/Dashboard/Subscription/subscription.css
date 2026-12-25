@@ -931,3 +931,27 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Launch offer */
+.subscription-page .available-plan-old-price {
+    margin-right: 8px;
+    color: var(--sub-muted);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration-color: #ef4444;
+    text-decoration-thickness: 2px;
+}
+
+.subscription-page .available-plan-offer {
+    display: block;
+    width: fit-content;
+    margin-top: 8px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0;
+}

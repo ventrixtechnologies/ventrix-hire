@@ -23,6 +23,8 @@ router.get("/config", paymentController.getConfig);
 
 // Razorpay Standard Checkout
 router.post("/razorpay/create-order", authMiddleware, requireVerifiedCompany, paymentController.createRazorpayOrder);
+// Special launch offer: activate a plan at Rs 0 (no checkout)
+router.post("/launch-offer/activate", authMiddleware, requireVerifiedCompany, paymentController.activateLaunchOffer);
 router.post("/razorpay/verify", authMiddleware, paymentController.verifyRazorpayPayment);
 
 // Razorpay calls this server to server. It is checked with RAZORPAY_WEBHOOK_SECRET,

@@ -1,4 +1,5 @@
 import { trackEvent } from "../../utils/metaPixel";
+import { planHasLaunchOffer } from "../../utils/launchOffer";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -262,9 +263,15 @@ export default function usePayment() {
 
   /* ---------- finish / outcome handling ---------- */
 
-  const finishSuccess = (message) => {
+  const finishSuccess = (message, { free = false } = {}) => {
     savePendingTxn(null);
-    if (plan) {
+    if (plan && free) {
+      trackEvent("StartTrial", {
+        value: 0,
+        currency: plan.currency || "INR",
+        content_name: plan.name,
+      });
+    } else if (plan) {
       trackEvent("Purchase", {
         value: Number(plan.price) || 0,
         currency: plan.currency || "INR",
@@ -660,6 +667,31 @@ export default function usePayment() {
       return;
     }
 
+    // Launch offer: the plan is free, so activate it without checkout.
+    if (planHasLaunchOffer(plan)) {
+      setBusy(true, "Activating your free plan...");
+      try {
+        if (!authorization.onboarding) {
+          await ensureCompany(token, values);
+        }
+        const data = await apiRequest("/payments/launch-offer/activate", {
+          method: "POST",
+          headers: authHeaders(token, { "Content-Type": "application/json" }),
+          body: JSON.stringify({ planId: Number(plan.id) }),
+        });
+        finishSuccess(data.message || "Launch offer applied. Your plan is active.", {
+          free: true,
+        });
+      } catch (error) {
+        showStatus(
+          error.message || "Could not apply the launch offer. Please try again.",
+          "error",
+        );
+        setBusy(false);
+      }
+      return;
+    }
+
     setBusy(true, "Preparing secure checkout...");
 
     try {
@@ -684,7 +716,10 @@ export default function usePayment() {
   /* ---------- values for the UI ---------- */
 
   const hasToken = Boolean(getPaymentAuthorization().token);
-  const price = plan ? formatMoney(plan.price, plan.currency) : "";
+  const isFreeOffer = planHasLaunchOffer(plan);
+  const price = plan
+    ? formatMoney(isFreeOffer ? 0 : plan.price, plan.currency)
+    : "";
   const placeholder = planError ? "Unavailable" : "Loading...";
 
   let cycle = "";
@@ -700,8 +735,16 @@ export default function usePayment() {
       : planError
         ? "Plan unavailable"
         : "Loading plan...",
-    pricePill: plan ? price + " / " + cycle : placeholder,
-    subscription: plan ? price : placeholder,
+    pricePill: plan
+      ? isFreeOffer
+        ? "Launch offer · " + price
+        : price + " / " + cycle
+      : placeholder,
+    subscription: plan
+      ? isFreeOffer
+        ? formatMoney(plan.price, plan.currency) + " → " + price
+        : price
+      : placeholder,
     billingCycle: cycleLabel,
     total: plan ? price : placeholder,
   };
@@ -713,7 +756,9 @@ export default function usePayment() {
   else if (!plan || !provider) buttonLabel = "Loading plan...";
   else
     buttonLabel = hasToken
-      ? "Pay " + price + " securely"
+      ? isFreeOffer
+        ? "Activate free plan"
+        : "Pay " + price + " securely"
       : "Continue to sign in";
 
   return {

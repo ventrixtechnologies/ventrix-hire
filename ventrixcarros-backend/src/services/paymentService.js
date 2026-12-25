@@ -8,6 +8,7 @@ const Plan = require("../models/Plan");
 const Subscription = require("../models/Subscription");
 const Payment = require("../models/Payment");
 const Invoice = require("../models/Invoice");
+const { getLaunchOffer } = require("../config/launchOffer");
 
 const subscriptionEmailEventService = require(
   "./subscriptionEmailEventService"
@@ -137,6 +138,83 @@ async function createSubscriptionOrder(userId, planId) {
   } catch (error) {
     await transaction.rollback();
 
+    throw error;
+  }
+}
+
+// Launch offer: activates a plan for one billing period at Rs 0, without Razorpay.
+// Only for companies with no active plan, so the free period cannot be stacked.
+async function activateLaunchOffer(userId, planId) {
+  const offer = getLaunchOffer();
+  if (!offer.active) {
+    const error = new Error("The launch offer has ended. Please choose a plan and pay to continue.");
+    error.status = 410;
+    throw error;
+  }
+
+  const user = await User.findByPk(userId);
+  if (!user || !user.company_id) {
+    const error = new Error("Your account is not connected to a company.");
+    error.status = 400;
+    throw error;
+  }
+
+  const plan = await Plan.findOne({ where: { id: planId, is_active: true } });
+  if (!plan) {
+    const error = new Error("Active plan not found.");
+    error.status = 404;
+    throw error;
+  }
+
+  const transaction = await sequelize.transaction();
+  try {
+    const now = new Date();
+    const activeSubscriptions = await Subscription.findAll({
+      where: { company_id: user.company_id, status: "active" },
+      transaction,
+      lock: transaction.LOCK.UPDATE,
+    });
+    const current = activeSubscriptions.find(
+      (subscription) => subscription.ends_at && new Date(subscription.ends_at) > now
+    );
+    if (current) {
+      const error = new Error("Your company already has an active plan.");
+      error.status = 409;
+      throw error;
+    }
+
+    // Anything marked active but already past its end date is expired now.
+    for (const old of activeSubscriptions) {
+      await old.update({ status: "expired" }, { transaction });
+    }
+
+    const endsAt = calculateSubscriptionExpiry(now, plan.billing_cycle);
+    let subscription = await Subscription.findOne({
+      where: { company_id: user.company_id, plan_id: plan.id, status: "pending" },
+      order: [["created_at", "DESC"]],
+      transaction,
+      lock: transaction.LOCK.UPDATE,
+    });
+    const values = {
+      status: "active",
+      starts_at: now,
+      ends_at: endsAt,
+      auto_renew: false,
+      renewal_reminder_sent_for: null,
+    };
+    if (subscription) {
+      await subscription.update(values, { transaction });
+    } else {
+      subscription = await Subscription.create(
+        { company_id: user.company_id, plan_id: plan.id, ...values },
+        { transaction }
+      );
+    }
+
+    await transaction.commit();
+    return { status: "active", startsAt: now, endsAt, planName: plan.name };
+  } catch (error) {
+    await transaction.rollback();
     throw error;
   }
 }
@@ -939,4 +1017,5 @@ module.exports = {
   handleRazorpayWebhook,
 
   calculateSubscriptionExpiry,
+  activateLaunchOffer,
 };

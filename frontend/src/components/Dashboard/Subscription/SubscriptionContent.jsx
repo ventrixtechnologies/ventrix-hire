@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { planHasLaunchOffer, LAUNCH_OFFER_END_LABEL } from "../../../utils/launchOffer";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Check,
@@ -303,6 +304,36 @@ function SubscriptionContent() {
     setPaymentLoading(true);
     setProcessingPlanId(Number(planId));
     setPageMessage(null);
+
+    // Launch offer: the plan is free, so activate it without checkout.
+    const offerPlan = availablePlans.find(
+      (item) => Number(item.id) === Number(planId) && planHasLaunchOffer(item),
+    );
+    if (offerPlan && !isSubscriptionActive) {
+      try {
+        const data = await apiRequest("/payments/launch-offer/activate", {
+          method: "POST",
+          body: JSON.stringify({ planId: Number(planId) }),
+        });
+        const subscriptionData = await apiRequest("/subscriptions/current", {
+          cache: "no-store",
+        });
+        setCurrentSubscription(subscriptionData.subscription || null);
+        sessionStorage.removeItem("ventrixcarrosOnboardingStep");
+        sessionStorage.removeItem("ventrixcarrosPendingSignup");
+        showPageMessage(
+          `${data.message || "Launch offer applied."} Redirecting to Dashboard...`,
+          "success",
+        );
+        window.setTimeout(() => navigate("/dashboard", { replace: true }), 1500);
+      } catch (error) {
+        showPageMessage(error.message || "Could not apply the launch offer.");
+      } finally {
+        setPaymentLoading(false);
+        setProcessingPlanId(null);
+      }
+      return;
+    }
 
     try {
       const [result] = await Promise.all([
@@ -852,7 +883,14 @@ function SubscriptionContent() {
                               </p>
 
                               <div className="available-plan-price">
-                                {formatMoney(plan.price, plan.currency)}
+                                {planHasLaunchOffer(plan) && !isCurrent && (
+                                  <s className="available-plan-old-price">
+                                    {formatMoney(plan.price, plan.currency)}
+                                  </s>
+                                )}
+                                {planHasLaunchOffer(plan) && !isCurrent
+                                  ? formatMoney(0, plan.currency)
+                                  : formatMoney(plan.price, plan.currency)}
 
                                 <span>
                                   /{" "}
@@ -860,6 +898,11 @@ function SubscriptionContent() {
                                     ? "year"
                                     : "month"}
                                 </span>
+                                {planHasLaunchOffer(plan) && !isCurrent && (
+                                  <em className="available-plan-offer">
+                                    Launch offer till {LAUNCH_OFFER_END_LABEL}
+                                  </em>
+                                )}
                               </div>
                             </div>
 
@@ -901,7 +944,13 @@ function SubscriptionContent() {
                               ? "Current plan"
                               : isSubscriptionActive && currentPlan
                                 ? "Available when your plan ends"
-                                : paymentLoading &&
+                                : planHasLaunchOffer(plan) &&
+                                    !(
+                                      paymentLoading &&
+                                      processingPlanId === Number(plan.id)
+                                    )
+                                  ? "Start free"
+                                  : paymentLoading &&
                                   processingPlanId === Number(plan.id)
                                 ? "Preparing checkout..."
                                 : "Subscribe"}

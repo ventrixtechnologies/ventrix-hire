@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { isLaunchOfferActive, LAUNCH_OFFER_END_LABEL } from "../utils/launchOffer";
 
 const planFeatures = [
   "Full company dashboard access",
@@ -63,6 +64,8 @@ const itemVariants = {
 };
 
 function Pricing() {
+  const offer = isLaunchOfferActive();
+
   return (
     <section id="pricing" className="pricing">
       <div className="container">
@@ -95,12 +98,19 @@ function Pricing() {
           }}
         >
           <motion.span variants={itemVariants} className="price-badge">
-            Company Plan
+            {offer ? "Special launch offer" : "Company Plan"}
           </motion.span>
 
           <motion.div variants={itemVariants} className="price-amount">
-            <span className="price">₹ 499</span>
+            {offer && <s className="price-old">₹ 499</s>}
+            <span className="price">{offer ? "₹ 0" : "₹ 499"}</span>
           </motion.div>
+
+          {offer && (
+            <motion.div variants={itemVariants} className="price-offer-note">
+              Offer ends {LAUNCH_OFFER_END_LABEL}
+            </motion.div>
+          )}
 
           <motion.div variants={itemVariants} className="price-period">
             per month
@@ -123,12 +133,14 @@ function Pricing() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            Choose ₹499 / Month
+            {offer ? "Start free" : "Choose ₹499 / Month"}
             <span className="btn-arrow">→</span>
           </motion.a>
 
           <motion.p variants={itemVariants} className="price-note">
-            No setup fees · Cancel anytime
+            {offer
+              ? "First month free · ₹499 / month after that"
+              : "No setup fees · Cancel anytime"}
           </motion.p>
         </motion.div>
       </div>
