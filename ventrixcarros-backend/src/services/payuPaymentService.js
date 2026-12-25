@@ -15,6 +15,7 @@ const sequelize = require("../config/database");
 const User = require("../models/User");
 const Company = require("../models/Company");
 const Plan = require("../models/Plan");
+const { priceForCompany } = require("./companyPriceService");
 const Subscription = require("../models/Subscription");
 const Payment = require("../models/Payment");
 
@@ -166,7 +167,7 @@ async function createPayuOrder(userId, planId, customer = {}) {
     throw new Error("PayU payments support INR plans only.");
   }
 
-  const price = Number(plan.price);
+  const price = await priceForCompany(company.id, plan);
 
   if (!Number.isFinite(price) || price <= 0) {
     throw new Error("The plan price is invalid.");
@@ -222,7 +223,7 @@ async function createPayuOrder(userId, planId, customer = {}) {
         subscription_id: subscription.id,
         provider: "payu",
         provider_order_id: txnid,
-        amount: plan.price,
+        amount: price,
         currency: plan.currency,
         status: "pending",
       },

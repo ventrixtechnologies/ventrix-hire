@@ -9,6 +9,7 @@ const Subscription = require("../models/Subscription");
 const Payment = require("../models/Payment");
 const Invoice = require("../models/Invoice");
 const { getLaunchOffer } = require("../config/launchOffer");
+const { priceForCompany } = require("./companyPriceService");
 
 const subscriptionEmailEventService = require(
   "./subscriptionEmailEventService"
@@ -41,9 +42,9 @@ async function createSubscriptionOrder(userId, planId) {
     throw new Error("Active plan not found.");
   }
 
-  const amountInPaise = Math.round(
-    Number(plan.price) * 100
-  );
+  // A custom price set by an admin for this company wins over the plan price.
+  const price = await priceForCompany(company.id, plan);
+  const amountInPaise = Math.round(price * 100);
 
   // Razorpay's minimum order amount is 100 paise (Rs 1)
   if (
@@ -113,7 +114,7 @@ async function createSubscriptionOrder(userId, planId) {
 
         provider_order_id: order.id,
 
-        amount: plan.price,
+        amount: price,
 
         currency: plan.currency,
 

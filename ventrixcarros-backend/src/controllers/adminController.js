@@ -435,6 +435,28 @@ async function updateSubscription(req, res, next) {
       updates.plan_id = plan.id;
     }
 
+    if (req.body.starts_at !== undefined) {
+      const startsAt = new Date(req.body.starts_at);
+      if (Number.isNaN(startsAt.getTime())) {
+        return res.status(400).json({ success: false, message: "Enter a valid start date." });
+      }
+      updates.starts_at = startsAt;
+    }
+
+    // Price for this company only; null or "" goes back to the plan's normal price.
+    if (req.body.custom_price !== undefined) {
+      const raw = req.body.custom_price;
+      if (raw === null || raw === "") {
+        updates.custom_price = null;
+      } else {
+        const price = Number(raw);
+        if (!Number.isFinite(price) || price < 0 || price > 10000000) {
+          return res.status(400).json({ success: false, message: "Enter a valid custom price." });
+        }
+        updates.custom_price = Math.round(price * 100) / 100;
+      }
+    }
+
     if (req.body.ends_at !== undefined) {
       const endsAt = new Date(req.body.ends_at);
       if (Number.isNaN(endsAt.getTime())) {
@@ -446,6 +468,12 @@ async function updateSubscription(req, res, next) {
 
     if (!Object.keys(updates).length) {
       return res.status(400).json({ success: false, message: "There is nothing to update." });
+    }
+
+    const startsAt = updates.starts_at || subscription.starts_at;
+    const endsAt = updates.ends_at || subscription.ends_at;
+    if (startsAt && endsAt && new Date(endsAt) <= new Date(startsAt)) {
+      return res.status(400).json({ success: false, message: "The end date must be after the start date." });
     }
 
     await subscription.update(updates);

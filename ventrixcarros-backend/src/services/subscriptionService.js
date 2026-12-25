@@ -26,7 +26,7 @@ async function getCurrentSubscription(userId) {
 
   const now = new Date();
 
-  return Subscription.findOne({
+  const subscription = await Subscription.findOne({
     where: {
       company_id: user.company_id,
 
@@ -60,6 +60,12 @@ async function getCurrentSubscription(userId) {
 
     order: [["ends_at", "DESC"]],
   });
+
+  // Show the company's own price when an admin set one.
+  if (subscription?.plan && subscription.custom_price !== null && subscription.custom_price !== undefined) {
+    subscription.plan.setDataValue("price", subscription.custom_price);
+  }
+  return subscription;
 }
 
 // Cancel the company's current subscription straight away.
