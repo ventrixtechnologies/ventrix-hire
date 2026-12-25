@@ -1,5 +1,5 @@
 import { trackEvent } from "../../utils/metaPixel";
-import { planHasLaunchOffer } from "../../utils/launchOffer";
+import { planHasLaunchOffer, planCurrentPrice } from "../../utils/launchOffer";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -696,7 +696,7 @@ export default function usePayment() {
 
     try {
       trackEvent("InitiateCheckout", {
-        value: Number(plan?.price) || 0,
+        value: planCurrentPrice(plan) || 0,
         currency: plan?.currency || "INR",
       });
       if (provider === "razorpay") {
@@ -718,7 +718,7 @@ export default function usePayment() {
   const hasToken = Boolean(getPaymentAuthorization().token);
   const isFreeOffer = planHasLaunchOffer(plan);
   const price = plan
-    ? formatMoney(isFreeOffer ? 0 : plan.price, plan.currency)
+    ? formatMoney(planCurrentPrice(plan), plan.currency)
     : "";
   const placeholder = planError ? "Unavailable" : "Loading...";
 

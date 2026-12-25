@@ -42,12 +42,6 @@ const Subscription = sequelize.define(
       type: DataTypes.DATEONLY,
       allowNull: true,
     },
-    // Price an admin set for this company only. Null means the plan's normal price.
-    custom_price: {
-      type: DataTypes.DECIMAL(10, 2),
-      allowNull: true,
-      defaultValue: null,
-    },
   },
   {
     tableName: "subscriptions",

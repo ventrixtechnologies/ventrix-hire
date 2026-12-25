@@ -336,8 +336,8 @@ async function start() {
     // Create its table if it is missing (fresh databases, e.g. Docker).
     await require("./models/ApplicationEmailEvent").sync();
     await require("./models/ApplicationResume").sync();
-    if (await require("./services/companyPriceService").ensureCustomPriceColumn(sequelize)) {
-      console.log("Added subscriptions.custom_price.");
+    if (await require("./services/planOfferColumns").ensurePlanOfferColumns(sequelize)) {
+      console.log("Added plan offer columns.");
     }
     console.log("MySQL connection established.");
     // Enable automatic expiry only when explicitly configured

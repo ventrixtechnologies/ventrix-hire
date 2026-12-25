@@ -8,8 +8,7 @@ const Plan = require("../models/Plan");
 const Subscription = require("../models/Subscription");
 const Payment = require("../models/Payment");
 const Invoice = require("../models/Invoice");
-const { getLaunchOffer } = require("../config/launchOffer");
-const { priceForCompany } = require("./companyPriceService");
+const { getPlanOffer, effectivePlanPrice } = require("../config/launchOffer");
 
 const subscriptionEmailEventService = require(
   "./subscriptionEmailEventService"
@@ -42,8 +41,8 @@ async function createSubscriptionOrder(userId, planId) {
     throw new Error("Active plan not found.");
   }
 
-  // A custom price set by an admin for this company wins over the plan price.
-  const price = await priceForCompany(company.id, plan);
+  // While the plan's offer runs, the offer price is charged.
+  const price = effectivePlanPrice(plan);
   const amountInPaise = Math.round(price * 100);
 
   // Razorpay's minimum order amount is 100 paise (Rs 1)
@@ -146,13 +145,6 @@ async function createSubscriptionOrder(userId, planId) {
 // Launch offer: activates a plan for one billing period at Rs 0, without Razorpay.
 // Only for companies with no active plan, so the free period cannot be stacked.
 async function activateLaunchOffer(userId, planId) {
-  const offer = getLaunchOffer();
-  if (!offer.active) {
-    const error = new Error("The launch offer has ended. Please choose a plan and pay to continue.");
-    error.status = 410;
-    throw error;
-  }
-
   const user = await User.findByPk(userId);
   if (!user || !user.company_id) {
     const error = new Error("Your account is not connected to a company.");
@@ -164,6 +156,14 @@ async function activateLaunchOffer(userId, planId) {
   if (!plan) {
     const error = new Error("Active plan not found.");
     error.status = 404;
+    throw error;
+  }
+
+  // Only a running offer at Rs 0 can be activated without paying.
+  const offer = getPlanOffer(plan);
+  if (!offer.active || offer.price !== 0) {
+    const error = new Error("The launch offer has ended. Please choose a plan and pay to continue.");
+    error.status = 410;
     throw error;
   }
 

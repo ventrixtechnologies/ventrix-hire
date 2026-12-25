@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { planHasLaunchOffer, LAUNCH_OFFER_END_LABEL } from "../../../utils/launchOffer";
+import { planHasLaunchOffer, planHasOffer, offerEndLabel } from "../../../utils/launchOffer";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Check,
@@ -883,13 +883,13 @@ function SubscriptionContent() {
                               </p>
 
                               <div className="available-plan-price">
-                                {planHasLaunchOffer(plan) && !isCurrent && (
+                                {planHasOffer(plan) && !isCurrent && (
                                   <s className="available-plan-old-price">
                                     {formatMoney(plan.price, plan.currency)}
                                   </s>
                                 )}
-                                {planHasLaunchOffer(plan) && !isCurrent
-                                  ? formatMoney(0, plan.currency)
+                                {planHasOffer(plan) && !isCurrent
+                                  ? formatMoney(plan.offer_price, plan.currency)
                                   : formatMoney(plan.price, plan.currency)}
 
                                 <span>
@@ -898,9 +898,9 @@ function SubscriptionContent() {
                                     ? "year"
                                     : "month"}
                                 </span>
-                                {planHasLaunchOffer(plan) && !isCurrent && (
+                                {planHasOffer(plan) && !isCurrent && (
                                   <em className="available-plan-offer">
-                                    Launch offer till {LAUNCH_OFFER_END_LABEL}
+                                    Launch offer till {offerEndLabel(plan)}
                                   </em>
                                 )}
                               </div>

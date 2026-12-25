@@ -57,6 +57,17 @@ const Plan = sequelize.define(
       allowNull: false,
       defaultValue: true,
     },
+    // Offer price companies pay until offer_ends_at; after that the normal price applies.
+    offer_price: {
+      type: DataTypes.DECIMAL(10, 2),
+      allowNull: true,
+      defaultValue: null,
+    },
+    offer_ends_at: {
+      type: DataTypes.DATE,
+      allowNull: true,
+      defaultValue: null,
+    },
   },
   {
     tableName: "plans",

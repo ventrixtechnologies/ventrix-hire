@@ -11,6 +11,8 @@ async function listActivePlans() {
       "price",
       "currency",
       "billing_cycle",
+      "offer_price",
+      "offer_ends_at",
       "max_users",
       "max_active_jobs",
       "features",

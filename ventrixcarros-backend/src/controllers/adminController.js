@@ -435,28 +435,6 @@ async function updateSubscription(req, res, next) {
       updates.plan_id = plan.id;
     }
 
-    if (req.body.starts_at !== undefined) {
-      const startsAt = new Date(req.body.starts_at);
-      if (Number.isNaN(startsAt.getTime())) {
-        return res.status(400).json({ success: false, message: "Enter a valid start date." });
-      }
-      updates.starts_at = startsAt;
-    }
-
-    // Price for this company only; null or "" goes back to the plan's normal price.
-    if (req.body.custom_price !== undefined) {
-      const raw = req.body.custom_price;
-      if (raw === null || raw === "") {
-        updates.custom_price = null;
-      } else {
-        const price = Number(raw);
-        if (!Number.isFinite(price) || price < 0 || price > 10000000) {
-          return res.status(400).json({ success: false, message: "Enter a valid custom price." });
-        }
-        updates.custom_price = Math.round(price * 100) / 100;
-      }
-    }
-
     if (req.body.ends_at !== undefined) {
       const endsAt = new Date(req.body.ends_at);
       if (Number.isNaN(endsAt.getTime())) {
@@ -468,12 +446,6 @@ async function updateSubscription(req, res, next) {
 
     if (!Object.keys(updates).length) {
       return res.status(400).json({ success: false, message: "There is nothing to update." });
-    }
-
-    const startsAt = updates.starts_at || subscription.starts_at;
-    const endsAt = updates.ends_at || subscription.ends_at;
-    if (startsAt && endsAt && new Date(endsAt) <= new Date(startsAt)) {
-      return res.status(400).json({ success: false, message: "The end date must be after the start date." });
     }
 
     await subscription.update(updates);
@@ -529,6 +501,24 @@ async function addPlan(req, res, next) {
       });
     }
 
+    const offerFields = {};
+    const rawOffer = req.body.offer_price;
+    if (rawOffer !== undefined && rawOffer !== null && rawOffer !== "") {
+      const offerPrice = Number(rawOffer);
+      const offerEnds = new Date(req.body.offer_ends_at);
+      if (!Number.isFinite(offerPrice) || offerPrice < 0 || offerPrice >= parsedPrice) {
+        return res.status(400).json({ success: false, message: "The offer price must be lower than the plan price." });
+      }
+      if (offerPrice > 0 && offerPrice < 1) {
+        return res.status(400).json({ success: false, message: "A paid offer must be at least Rs 1." });
+      }
+      if (!req.body.offer_ends_at || Number.isNaN(offerEnds.getTime())) {
+        return res.status(400).json({ success: false, message: "Choose the date the offer ends." });
+      }
+      offerFields.offer_price = Math.round(offerPrice * 100) / 100;
+      offerFields.offer_ends_at = offerEnds;
+    }
+
     const plan = await Plan.create({
       name: String(name).trim(),
       slug: String(slug).trim().toLowerCase(),
@@ -540,8 +530,11 @@ async function addPlan(req, res, next) {
       max_active_jobs: Number.isInteger(Number(max_active_jobs))
         ? Number(max_active_jobs)
         : 1,
-      features: Array.isArray(features) ? features : [],
+      features: Array.isArray(features)
+        ? features.map((item) => String(item || "").trim().slice(0, 200)).filter(Boolean).slice(0, 30)
+        : [],
       is_active: true,
+      ...offerFields,
     });
 
     res.status(201).json({
@@ -903,9 +896,44 @@ async function updatePlan(req, res, next) {
     if (has("is_active")) {
       updates.is_active = Boolean(body.is_active);
     }
+    // Offer price and end date. Empty values remove the offer.
+    if (has("offer_price")) {
+      const raw = body.offer_price;
+      if (raw === null || raw === "") {
+        updates.offer_price = null;
+      } else {
+        const offerPrice = Number(raw);
+        if (!Number.isFinite(offerPrice) || offerPrice < 0 || offerPrice > 10000000) {
+          throw createError("Enter a valid offer price.", 400);
+        }
+        updates.offer_price = Math.round(offerPrice * 100) / 100;
+      }
+    }
+    if (has("offer_ends_at")) {
+      if (body.offer_ends_at === null || body.offer_ends_at === "") {
+        updates.offer_ends_at = null;
+      } else {
+        const endsAt = new Date(body.offer_ends_at);
+        if (Number.isNaN(endsAt.getTime())) throw createError("Enter a valid offer end date.", 400);
+        updates.offer_ends_at = endsAt;
+      }
+    }
 
     if (!Object.keys(updates).length) {
       throw createError("There are no plan details to update.", 400);
+    }
+
+    const offerPrice = has("offer_price") ? updates.offer_price : plan.offer_price;
+    const offerEnds = has("offer_ends_at") ? updates.offer_ends_at : plan.offer_ends_at;
+    const finalPrice = has("price") ? updates.price : Number(plan.price);
+    if (offerPrice !== null && offerPrice !== undefined) {
+      if (!offerEnds) throw createError("Choose the date the offer ends.", 400);
+      if (Number(offerPrice) >= finalPrice) {
+        throw createError("The offer price must be lower than the plan price.", 400);
+      }
+      if (Number(offerPrice) > 0 && Number(offerPrice) < 1) {
+        throw createError("A paid offer must be at least Rs 1.", 400);
+      }
     }
 
     await plan.update(updates);

@@ -1,5 +1,39 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { isLaunchOfferActive, LAUNCH_OFFER_END_LABEL } from "../utils/launchOffer";
+import {
+  FALLBACK_PLAN,
+  offerEndLabel,
+  planCurrentPrice,
+  planHasLaunchOffer,
+  planHasOffer,
+} from "../utils/launchOffer";
+
+const rupees = (value) => `₹ ${Number(value || 0).toLocaleString("en-IN")}`;
+
+// Reads the live plan so the card always shows the price set in the admin panel.
+function useHomePlan() {
+  const [plan, setPlan] = useState(FALLBACK_PLAN);
+  useEffect(() => {
+    const base = (
+      import.meta.env.VITE_API_BASE_URL ||
+      window.APP_CONFIG?.API_BASE_URL ||
+      ""
+    ).replace(/\/+$/, "");
+    if (!base) return undefined;
+    let cancelled = false;
+    fetch(`${base}/plans`)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        const first = data?.plans?.[0];
+        if (!cancelled && first) setPlan(first);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return plan;
+}
 
 const planFeatures = [
   "Full company dashboard access",
@@ -64,7 +98,10 @@ const itemVariants = {
 };
 
 function Pricing() {
-  const offer = isLaunchOfferActive();
+  const plan = useHomePlan();
+  const offer = planHasOffer(plan);
+  const free = planHasLaunchOffer(plan);
+  const period = plan.billing_cycle === "yearly" ? "year" : "month";
 
   return (
     <section id="pricing" className="pricing">
@@ -102,18 +139,18 @@ function Pricing() {
           </motion.span>
 
           <motion.div variants={itemVariants} className="price-amount">
-            {offer && <s className="price-old">₹ 499</s>}
-            <span className="price">{offer ? "₹ 0" : "₹ 499"}</span>
+            {offer && <s className="price-old">{rupees(plan.price)}</s>}
+            <span className="price">{rupees(planCurrentPrice(plan))}</span>
           </motion.div>
 
           {offer && (
             <motion.div variants={itemVariants} className="price-offer-note">
-              Offer ends {LAUNCH_OFFER_END_LABEL}
+              Offer ends {offerEndLabel(plan)}
             </motion.div>
           )}
 
           <motion.div variants={itemVariants} className="price-period">
-            per month
+            per {period}
           </motion.div>
 
           <motion.div variants={itemVariants} className="price-divider" />
@@ -133,13 +170,15 @@ function Pricing() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            {offer ? "Start free" : "Choose ₹499 / Month"}
+            {free
+              ? "Start free"
+              : `Choose ${rupees(planCurrentPrice(plan))} / ${period === "year" ? "Year" : "Month"}`}
             <span className="btn-arrow">→</span>
           </motion.a>
 
           <motion.p variants={itemVariants} className="price-note">
             {offer
-              ? "First month free · ₹499 / month after that"
+              ? `${free ? "First " + period + " free" : "Offer price for your first " + period} · ${rupees(plan.price)} / ${period} after that`
               : "No setup fees · Cancel anytime"}
           </motion.p>
         </motion.div>
