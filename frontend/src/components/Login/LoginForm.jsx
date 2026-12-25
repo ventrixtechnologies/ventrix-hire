@@ -412,7 +412,7 @@ function LoginForm() {
             </button>
 
             <div className="login-footer">
-              Don’t have an account?
+              Don’t have an account?{" "}
               <a href="/signup">Create company account</a>
             </div>
           </div>
