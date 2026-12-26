@@ -460,9 +460,15 @@ export default function usePayment() {
         // The customer closed the payment window without paying
         ondismiss: () => {
           if (lastFailure) {
-            showStatus(lastFailure + " You can try again or use another method.", "error");
+            showStatus(
+              lastFailure + " You can try again or use another method.",
+              "error",
+            );
           } else {
-            showStatus("Payment cancelled. You can try again when ready.", "info");
+            showStatus(
+              "Payment cancelled. You can try again when ready.",
+              "info",
+            );
           }
           setBusy(false);
         },
@@ -474,7 +480,10 @@ export default function usePayment() {
       lastFailure =
         (response && response.error && response.error.description) ||
         "The payment failed.";
-      showStatus(lastFailure + " You can try again or use another method.", "error");
+      showStatus(
+        lastFailure + " You can try again or use another method.",
+        "error",
+      );
     });
 
     setBusy(true, "Waiting for payment...");
@@ -679,12 +688,16 @@ export default function usePayment() {
           headers: authHeaders(token, { "Content-Type": "application/json" }),
           body: JSON.stringify({ planId: Number(plan.id) }),
         });
-        finishSuccess(data.message || "Launch offer applied. Your plan is active.", {
-          free: true,
-        });
+        finishSuccess(
+          data.message || "Launch offer applied. Your plan is active.",
+          {
+            free: true,
+          },
+        );
       } catch (error) {
         showStatus(
-          error.message || "Could not apply the launch offer. Please try again.",
+          error.message ||
+            "Could not apply the launch offer. Please try again.",
           "error",
         );
         setBusy(false);
@@ -717,9 +730,7 @@ export default function usePayment() {
 
   const hasToken = Boolean(getPaymentAuthorization().token);
   const isFreeOffer = planHasLaunchOffer(plan);
-  const price = plan
-    ? formatMoney(planCurrentPrice(plan), plan.currency)
-    : "";
+  const price = plan ? formatMoney(planCurrentPrice(plan), plan.currency) : "";
   const placeholder = planError ? "Unavailable" : "Loading...";
 
   let cycle = "";
