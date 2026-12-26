@@ -7,16 +7,25 @@ export default function LoadingScreen({ onFinish }) {
   const finished = useRef(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setProgress((current) => {
-        if (current >= 100) {
-          clearInterval(interval);
-          return 100;
-        }
+    const duration = 1200; // Total loading duration: 1.2 seconds
+    const intervalTime = 20;
+    const steps = duration / intervalTime;
+    let currentStep = 0;
 
-        return Math.min(current + Math.floor(Math.random() * 4) + 1, 100);
-      });
-    }, 100);
+    const interval = setInterval(() => {
+      currentStep++;
+
+      const nextProgress = Math.min(
+        Math.round((currentStep / steps) * 100),
+        100,
+      );
+
+      setProgress(nextProgress);
+
+      if (nextProgress >= 100) {
+        clearInterval(interval);
+      }
+    }, intervalTime);
 
     return () => clearInterval(interval);
   }, []);
@@ -29,10 +38,12 @@ export default function LoadingScreen({ onFinish }) {
     const timeout = setTimeout(() => {
       setIsClosing(true);
 
-      setTimeout(() => {
+      const closeTimeout = setTimeout(() => {
         onFinish?.();
-      }, 450);
-    }, 500);
+      }, 250);
+
+      return () => clearTimeout(closeTimeout);
+    }, 200);
 
     return () => clearTimeout(timeout);
   }, [progress, onFinish]);
@@ -40,7 +51,6 @@ export default function LoadingScreen({ onFinish }) {
   return (
     <div className={`vx-loader ${isClosing ? "vx-loader-hide" : ""}`}>
       <main className="vx-loader-content">
-        {/* Animated Company Logo */}
         <div className="vx-loader-logo-wrap">
           <div className="vx-loader-logo-glow" />
 
@@ -55,7 +65,6 @@ export default function LoadingScreen({ onFinish }) {
           </div>
         </div>
 
-        {/* Loading Progress */}
         <div className="vx-loader-progress">
           <div className="vx-loader-status-row">
             <span className="vx-loader-status" role="status">
