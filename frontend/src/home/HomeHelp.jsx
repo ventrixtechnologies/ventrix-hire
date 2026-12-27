@@ -276,7 +276,9 @@ function SupportModal({ onClose }) {
   );
 }
 
-function HomeHelp() {
+// The home page shows the AI Assistant. The login and create account pages
+// show a small Customer Support button instead.
+function HomeHelp({ showAssistant = true, showSupport = false }) {
   const navigate = useNavigate();
   const [chatOpen, setChatOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
@@ -337,6 +339,7 @@ function HomeHelp() {
   return (
     <>
       <div className="home-help-fabs">
+        {showSupport && (
         <button type="button" className="home-help-fab home-help-fab-support" title="Customer Support" onClick={() => setSupportOpen(true)}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="10" />
@@ -344,6 +347,8 @@ function HomeHelp() {
           </svg>
           <span>Customer Support</span>
         </button>
+        )}
+        {showAssistant && (
         <button
           type="button"
           className="home-help-fab home-help-fab-ai"
@@ -358,9 +363,10 @@ function HomeHelp() {
           </svg>
           <span>AI Assistant</span>
         </button>
+        )}
       </div>
 
-      {chatOpen && (
+      {showAssistant && chatOpen && (
         <section className="home-help-chat" id="homeAiAssistant" aria-label="AI Assistant">
           <header className="home-help-chat-head">
             <div>

@@ -389,3 +389,38 @@
     transition: none;
   }
 }
+
+/* Quieter launcher: a small dark pill instead of a big glowing gradient. */
+.ai-assist-fab {
+  gap: 6px;
+  padding: 9px 14px;
+  background: #0b1a33;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(6, 18, 44, 0.18);
+}
+
+.ai-assist-fab svg {
+  width: 15px;
+  height: 15px;
+  color: #93b4ff;
+}
+
+.ai-assist-fab:hover {
+  transform: none;
+  background: #13264a;
+  box-shadow: 0 6px 18px rgba(6, 18, 44, 0.22);
+}
+
+@media (max-width: 640px) {
+  .ai-assist-fab {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .ai-assist-fab svg {
+    width: 18px;
+    height: 18px;
+  }
+}

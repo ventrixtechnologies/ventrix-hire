@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Sparkles } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import CandidateMessagesDialog from "./CandidateMessagesDialog";
 
@@ -750,8 +751,8 @@ function CondidatesDetailes() {
       shortlistButton.disabled = isShortlisted;
 
       shortlistButton.textContent = isShortlisted
-        ? "✓ Shortlisted"
-        : "⭐ Shortlist";
+        ? "Shortlisted"
+        : "Shortlist";
 
       setDetailValue(
         "Application date",
@@ -819,7 +820,7 @@ function CondidatesDetailes() {
       resumeButton.textContent = resumeFile
         ? "⬇ Download resume"
         : resumeUrl
-          ? "👁 View resume"
+          ? "View resume"
           : "Resume unavailable";
 
       resumeButton.onclick = async () => {
@@ -1016,7 +1017,7 @@ function CondidatesDetailes() {
         renderSkillGap(error.message || "Could not analyze the skill gap.");
       } finally {
         button.disabled = false;
-        button.textContent = "🧩 Analyze gaps";
+        button.textContent = "Analyze gaps";
       }
     }
 
@@ -1111,13 +1112,13 @@ function CondidatesDetailes() {
 
         document.getElementById("detailStatus").textContent = "Shortlisted";
 
-        button.textContent = "✓ Shortlisted";
+        button.textContent = "Shortlisted";
 
         updateRejectionWorkflow(currentApplication);
 
         showMessage(data.message || "Candidate shortlisted successfully.");
       } catch (error) {
-        button.textContent = "⭐ Shortlist";
+        button.textContent = "Shortlist";
 
         showMessage(
           error.message || "Could not add this candidate to the shortlist.",
@@ -1232,7 +1233,7 @@ function CondidatesDetailes() {
                   onClick={() => setMessagesOpen(true)}
                   disabled={!messageCandidate?.id}
                 >
-                  💬 Message
+                  Message
                 </button>
 
                 <button
@@ -1240,7 +1241,7 @@ function CondidatesDetailes() {
                   className="btn btn-outline"
                   id="interviewButton"
                 >
-                  🎤 Schedule interview
+                  Schedule interview
                 </button>
 
                 <button
@@ -1248,7 +1249,7 @@ function CondidatesDetailes() {
                   className="btn btn-primary"
                   id="shortlistButton"
                 >
-                  ⭐ Shortlist
+                  Shortlist
                 </button>
               </div>
             </section>
@@ -1502,7 +1503,7 @@ function CondidatesDetailes() {
                       className="btn btn-outline btn-sm"
                       id="skillGapButton"
                     >
-                      🧩 Analyze gaps
+                      Analyze gaps
                     </button>
                   </div>
 
@@ -1574,7 +1575,7 @@ function CondidatesDetailes() {
                   </div>
 
                   <div className="recommendation">
-                    <div className="recommendation-icon">🧠</div>
+                    <div className="recommendation-icon"><Sparkles size={18} strokeWidth={2} aria-hidden="true" /></div>
 
                     <div>
                       <strong id="recommendationTitle">
@@ -1594,7 +1595,7 @@ function CondidatesDetailes() {
                     id="recommendationButton"
                     style={{ width: "100%", marginTop: "14px" }}
                   >
-                    🎤 Schedule interview
+                    Schedule interview
                   </button>
                 </section>
 
@@ -1626,7 +1627,7 @@ function CondidatesDetailes() {
                     id="resumeButton"
                     style={{ width: "100%", marginTop: "12px" }}
                   >
-                    👁 View resume
+                    View resume
                   </button>
                 </section>
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { BriefcaseBusiness, Building2, MapPin, Plus, RefreshCw, UsersRound } from "lucide-react";
 import { useJobs, formatJobType } from "./hook/useJobs";
 import { Link } from "react-router-dom";
 
@@ -12,7 +13,7 @@ function CompanyLogo({ logo, companyName }) {
   if (!isValidLogo || imageError) {
     return (
       <div className="company-logo-placeholder" aria-label="Company logo">
-        <span>🏢</span>
+        <Building2 size={20} strokeWidth={2} aria-hidden="true" />
       </div>
     );
   }
@@ -103,7 +104,7 @@ function JobRow({ job, onChangeStatus, updatingJobId }) {
 
       <td>
         <div className="job-location">
-          <span className="table-icon">📍</span>
+          <span className="table-icon"><MapPin size={14} strokeWidth={2} aria-hidden="true" /></span>
           {job.location || "Not specified"}
         </div>
       </td>
@@ -116,7 +117,7 @@ function JobRow({ job, onChangeStatus, updatingJobId }) {
 
       <td>
         <div className="applicant-count">
-          <span className="table-icon">👥</span>
+          <span className="table-icon"><UsersRound size={14} strokeWidth={2} aria-hidden="true" /></span>
           <strong>{applicantCount}</strong>
           <span>Applicants</span>
         </div>
@@ -229,7 +230,7 @@ function JobsContent() {
         {/* Page Header */}
         <section className="page-head">
           <div className="page-heading-content">
-            <span className="page-eyebrow" />
+            
 
             <h1 className="page-heading">Manage Jobs</h1>
 
@@ -246,12 +247,12 @@ function JobsContent() {
               onClick={reload}
               disabled={loading}
             >
-              <span>↻</span>
+              <RefreshCw size={15} strokeWidth={2} aria-hidden="true" />
               Refresh
             </button>
 
             <Link to={"/job-posting"} className="btn btn-primary">
-              <span>＋</span>
+              <Plus size={15} strokeWidth={2} aria-hidden="true" />
               Post New Job
             </Link>
           </div>
@@ -260,7 +261,6 @@ function JobsContent() {
         {/* Statistics */}
         <section className="jobs-stats-grid">
           <article className="jobs-stat-card">
-            <div className="jobs-stat-icon total-icon">💼</div>
             <div>
               <p>Total Jobs</p>
               <h2>{jobs.length}</h2>
@@ -269,7 +269,6 @@ function JobsContent() {
           </article>
 
           <article className="jobs-stat-card">
-            <div className="jobs-stat-icon active-icon">✓</div>
             <div>
               <p>Active Jobs</p>
               <h2>{activeJobs}</h2>
@@ -278,7 +277,6 @@ function JobsContent() {
           </article>
 
           <article className="jobs-stat-card">
-            <div className="jobs-stat-icon draft-icon">📝</div>
             <div>
               <p>Draft Jobs</p>
               <h2>{draftJobs}</h2>
@@ -287,7 +285,6 @@ function JobsContent() {
           </article>
 
           <article className="jobs-stat-card">
-            <div className="jobs-stat-icon applicant-icon">👥</div>
             <div>
               <p>Total Applicants</p>
               <h2>{totalApplicants}</h2>
@@ -402,7 +399,7 @@ function JobsContent() {
           ) : filteredJobs.length === 0 ? (
             /* Empty */
             <div className="jobs-state">
-              <div className="jobs-state-icon">💼</div>
+              <div className="jobs-state-icon"><BriefcaseBusiness size={22} strokeWidth={2} aria-hidden="true" /></div>
 
               <h3>
                 {hasActiveFilters

@@ -1,23 +1,96 @@
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowRight,
-  BarChart3,
-  BriefcaseBusiness,
-  CalendarCheck2,
-  Check,
-  Eye,
-  FileText,
-  Mail,
-  ShieldCheck,
-  Sparkles,
-  Star,
-  UserRoundCheck,
-  UsersRound,
-  X,
-} from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
+import "./dashboardHome.css";
+
+const PENDING_STATUSES = ["submitted", "reviewing", "pending"];
+
+const STATUS_LABELS = {
+  submitted: "New",
+  reviewing: "In review",
+  shortlisted: "Shortlisted",
+  hired: "Selected",
+  rejected: "Rejected",
+  interview: "Interview",
+};
+
+function greeting(date) {
+  const hour = date.getHours();
+
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+
+  return "Good evening";
+}
+
+function timeAgo(value) {
+  const time = new Date(value).getTime();
+
+  if (!Number.isFinite(time)) return "";
+
+  const minutes = Math.max(0, Math.round((Date.now() - time) / 60000));
+
+  if (minutes < 60) return minutes <= 1 ? "just now" : `${minutes} min ago`;
+
+  const hours = Math.round(minutes / 60);
+
+  if (hours < 24) return `${hours} h ago`;
+
+  const days = Math.round(hours / 24);
+
+  if (days < 7) return days === 1 ? "yesterday" : `${days} days ago`;
+
+  return new Date(time).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+  });
+}
+
+function getName(candidate) {
+  return (
+    candidate.name ||
+    candidate.fullName ||
+    candidate.user?.name ||
+    candidate.candidate?.name ||
+    "Candidate"
+  );
+}
+
+function getRole(candidate) {
+  return (
+    candidate.jobTitle ||
+    candidate.job?.title ||
+    candidate.position ||
+    "Not specified"
+  );
+}
+
+function getScore(candidate) {
+  const score = candidate.aiScore ?? candidate.matchScore ?? candidate.score;
+
+  return score === undefined || score === null ? null : Math.round(Number(score));
+}
+
+function getStatus(candidate) {
+  return String(candidate.status || candidate.applicationStatus || "submitted").toLowerCase();
+}
+
+function scoreTone(score) {
+  if (score === null) return "";
+  if (score >= 75) return "is-strong";
+  if (score >= 50) return "is-fair";
+
+  return "is-weak";
+}
+
+function candidateLink(candidate) {
+  const id = candidate.applicationId || candidate._id || candidate.id;
+
+  return id ? `/candidates?applicationId=${id}` : "/candidates";
+}
 
 function DashboardContent({
+  profile = null,
   stats = {},
   recentCandidates = [],
   jobs = [],
@@ -28,491 +101,238 @@ function DashboardContent({
   workflowError = "",
 }) {
   const shouldReduceMotion = useReducedMotion();
+  const now = new Date();
 
-  const totalApplications = Number(metrics.totalApplications) || 0;
-  const aiScreened = Number(metrics.aiScreened) || 0;
+  const firstName = String(profile?.name || profile?.fullName || "").trim().split(/\s+/)[0];
+
+  const total = Number(metrics.totalApplications) || 0;
+  const screened = Number(metrics.aiScreened) || 0;
   const awaitingReview = Number(metrics.awaitingReview) || 0;
   const shortlisted = Number(metrics.shortlisted) || 0;
   const selected = Number(metrics.selected) || 0;
   const rejected = Number(metrics.rejected) || 0;
-  const interviewCount = Number(stats.interviews) || 0;
-  const shortlistedCount = Number(stats.shortlisted) || 0;
+  const interviews = Number(stats.interviews) || 0;
 
-  const screeningPercentage =
-    totalApplications > 0
-      ? Math.min(100, Math.round((aiScreened / totalApplications) * 100))
-      : 0;
-
-  const kpiCards = [
-    {
-      label: "Active Jobs",
-      value: stats.activeJobs ?? 0,
-      description: "Currently active for your company",
-      icon: BriefcaseBusiness,
-      className: "kpi-blue",
-    },
-    {
-      label: "Applications",
-      value: stats.applications ?? 0,
-      description: "All applications received",
-      icon: UsersRound,
-      className: "kpi-purple",
-    },
-    {
-      label: "Shortlisted",
-      value: stats.shortlisted ?? 0,
-      description: "Total candidates shortlisted",
-      icon: UserRoundCheck,
-      className: "kpi-green",
-    },
-    {
-      label: "Interviews",
-      value: stats.interviews ?? 0,
-      description: "Scheduled interviews",
-      icon: CalendarCheck2,
-      className: "kpi-orange",
-    },
+  const numbers = [
+    { label: "Active jobs", value: stats.activeJobs, to: "/jobs" },
+    { label: "Applications", value: stats.applications, to: "/applications" },
+    { label: "Shortlisted", value: stats.shortlisted, to: "/shortlisted" },
+    { label: "Interviews", value: stats.interviews, to: "/interviews" },
   ];
 
-  const workflowCards = [
-    {
-      label: "Total Applications",
-      value: totalApplications,
-      icon: FileText,
-      className: "workflow-metric--applications",
-    },
-    {
-      label: "AI Screened",
-      value: aiScreened,
-      icon: Sparkles,
-      className: "workflow-metric--screened",
-    },
-    {
-      label: "Awaiting Review",
-      value: awaitingReview,
-      icon: Eye,
-      className: "workflow-metric--review",
-    },
-    {
-      label: "Shortlisted",
-      value: shortlisted,
-      icon: Star,
-      className: "workflow-metric--shortlisted",
-    },
-    {
-      label: "Selected",
-      value: selected,
-      icon: Check,
-      className: "workflow-metric--selected",
-    },
-    {
-      label: "Rejected",
-      value: rejected,
-      icon: X,
-      className: "workflow-metric--rejected",
-    },
+  const stages = [
+    { label: "Applied", value: total },
+    { label: "AI screened", value: screened },
+    { label: "Shortlisted", value: shortlisted },
+    { label: "Selected", value: selected },
   ];
 
-  const getCandidateName = (candidate) =>
-    candidate.name ||
-    candidate.fullName ||
-    candidate.user?.name ||
-    candidate.user?.fullName ||
-    candidate.candidate?.name ||
-    "Unknown Candidate";
-
-  const getCandidateRole = (candidate) =>
-    candidate.job?.title ||
-    candidate.jobTitle ||
-    candidate.position ||
-    candidate.job?.role ||
-    "Not specified";
-
-  const getCandidateScore = (candidate) => {
-    const score = candidate.aiScore ?? candidate.matchScore ?? candidate.score;
-
-    return score !== undefined && score !== null ? `${score}%` : "N/A";
-  };
-
-  const getCandidateStatus = (candidate) =>
-    candidate.status || candidate.applicationStatus || "Pending";
-
-  const getStatusClass = (status) => {
-    const normalized = String(status).toLowerCase();
-
-    if (normalized.includes("shortlist")) return "status-shortlisted";
-    if (normalized.includes("select") || normalized.includes("hired"))
-      return "status-selected";
-    if (normalized.includes("reject")) return "status-rejected";
-    if (normalized.includes("interview")) return "status-interview";
-
-    return "status-pending";
-  };
+  const waiting = recentCandidates.filter((candidate) =>
+    PENDING_STATUSES.includes(getStatus(candidate)),
+  );
 
   return (
     <motion.main
-      className="dashboard-wrap"
-      initial={{
-        opacity: 0,
-        y: shouldReduceMotion ? 0 : 8,
-      }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: shouldReduceMotion ? 0 : 0.3,
-        ease: "easeOut",
-      }}
+      className="dashboard-wrap dash-home"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: "easeOut" }}
     >
       <div className="container">
-        {/* Dashboard Heading */}
-        <div className="dashboard-head">
+        <header className="dh-head">
           <div>
-            <h1 className="dashboard-title">Overview</h1>
-            <p className="dashboard-sub">
-              Manage jobs, candidates, and AI-powered hiring workflows.
+            <p className="dh-date">
+              {now.toLocaleDateString("en-IN", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+              })}
             </p>
+            <h1 className="dh-title">
+              {greeting(now)}
+              {firstName ? `, ${firstName}` : ""}
+            </h1>
           </div>
 
-          <div className="quick-actions">
-            <Link to="/analytics" className="btn btn-outline">
-              <BarChart3 aria-hidden="true" size={16} />
+          <div className="dh-actions">
+            <Link to="/analytics" className="dh-link">
               Analytics
             </Link>
+            <Link to="/job-posting" className="btn btn-primary dh-post">
+              <Plus size={16} aria-hidden="true" />
+              Post a job
+            </Link>
           </div>
-        </div>
+        </header>
 
-        {/* KPI Cards */}
-        <section className="kpi-grid" aria-label="Dashboard statistics">
-          {kpiCards.map(({ label, value, description, icon: Icon, className }) => (
-            <div className={`kpi-card ${className}`} key={label}>
-              <div className="kpi-card-top">
-                <span className="kpi-label">{label}</span>
-                <span className="kpi-icon" aria-hidden="true">
-                  <Icon size={20} strokeWidth={2} />
-                </span>
-              </div>
-
-              <div className="kpi-value">
-                {Number(value).toLocaleString()}
-              </div>
-
-              <div className="kpi-delta">{description}</div>
-            </div>
+        <nav className="dh-numbers" aria-label="Hiring numbers">
+          {numbers.map((item) => (
+            <Link to={item.to} className="dh-number" key={item.label}>
+              <strong>{(Number(item.value) || 0).toLocaleString("en-IN")}</strong>
+              <span>{item.label}</span>
+            </Link>
           ))}
-        </section>
+        </nav>
 
-        {/* Recruitment Pipeline */}
-        <div className="overview-workflow-grid">
-        <section className="panel workflow-panel">
-          <div className="panel-head workflow-head">
-            <div>
-              <span className="section-eyebrow">HIRING PERFORMANCE</span>
+        <section className="dh-card dh-pipeline" aria-labelledby="dhPipelineTitle">
+          <div className="dh-card-head">
+            <h2 id="dhPipelineTitle">Pipeline</h2>
 
-              <h2 className="panel-title">Recruitment Pipeline</h2>
-
-              <p className="panel-sub workflow-subtitle">
-                Track and manage your hiring progress in one place.
-              </p>
-            </div>
-
-            <div className="workflow-job-filter">
-              <label htmlFor="workflowJobFilter">Filter by job</label>
-
+            <label className="dh-filter">
+              <span className="sr-only">Filter by job</span>
               <select
                 id="workflowJobFilter"
                 value={selectedJob}
                 onChange={(event) => setSelectedJob?.(event.target.value)}
               >
                 <option value="">All jobs</option>
-
                 {jobs.map((job) => (
                   <option key={job._id || job.id} value={job._id || job.id}>
-                    {job.title || job.jobTitle || "Untitled Job"}
+                    {job.title || job.jobTitle || "Untitled job"}
                   </option>
                 ))}
               </select>
-            </div>
+            </label>
           </div>
 
-          {/* Workflow Loading */}
           {workflowLoading ? (
-            <div className="workflow-loading" role="status">
-              <span className="loading-spinner" />
-              <p>Loading recruitment pipeline...</p>
-            </div>
+            <p className="dh-muted" role="status">
+              Loading…
+            </p>
+          ) : total === 0 ? (
+            <p className="dh-muted" role="status">
+              {workflowError || "No applications yet. They will show here as soon as someone applies."}
+            </p>
           ) : (
             <>
-              {/* Workflow Metrics */}
-              <div className="workflow-metrics">
-                {workflowCards.map((metric) => (
-                  <div
-                    className={`workflow-metric ${metric.className}`}
-                    key={metric.label}
-                  >
-                    <span className="workflow-icon" aria-hidden="true">
-                      <metric.icon size={18} strokeWidth={2} />
-                    </span>
+              <ol className="dh-stages">
+                {stages.map((stage) => {
+                  const share = total > 0 ? Math.round((stage.value / total) * 100) : 0;
 
-                    <div className="workflow-metric-copy">
-                      <strong>{metric.value.toLocaleString()}</strong>
+                  return (
+                    <li className="dh-stage" key={stage.label}>
+                      <div className="dh-stage-top">
+                        <strong>{stage.value.toLocaleString("en-IN")}</strong>
+                        <span>{stage.label}</span>
+                      </div>
+                      <div
+                        className="dh-bar"
+                        role="img"
+                        aria-label={`${stage.label}: ${share}% of applications`}
+                      >
+                        <span style={{ width: `${Math.max(share, stage.value > 0 ? 3 : 0)}%` }} />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
 
-                      <span>{metric.label}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Screening Progress */}
-              <section className="screening-progress">
-                <div className="screening-progress-head">
-                  <div>
-                    <h3 className="screening-progress-title">
-                      Screening Progress
-                    </h3>
-
-                    <span className="screening-progress-summary">
-                      {totalApplications > 0
-                        ? `${aiScreened} of ${totalApplications} applications AI screened`
-                        : "No applications available yet"}
-                    </span>
-                  </div>
-
-                  <strong className="screening-progress-percent">
-                    {screeningPercentage}%
-                  </strong>
-                </div>
-
-                <div
-                  className="screening-progress-track"
-                  role="progressbar"
-                  aria-label="AI screening completion"
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={screeningPercentage}
-                >
-                  <div
-                    className="screening-progress-fill"
-                    style={{
-                      width: `${screeningPercentage}%`,
-                    }}
-                  />
-                </div>
-              </section>
-
-              {/* Recruiter Review */}
-              <div className="pipeline-review">
-                <div className="pipeline-review-copy">
-                  <span className="workflow-icon" aria-hidden="true">
-                    <Eye size={18} aria-hidden="true" />
-                  </span>
-
-                  <div>
-                    <strong>
-                      {awaitingReview} candidates awaiting recruiter review
-                    </strong>
-
-                    <p>
-                      Review AI recommendations and make informed hiring
-                      decisions.
-                    </p>
-                  </div>
-                </div>
-
-                <Link
-                  className="btn btn-primary"
-                  to="/candidates?status=pending"
-                >
-                  Review Candidates
-                  <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
+              <p className="dh-pipeline-foot">
+                {rejected > 0 && <span>{rejected} rejected</span>}
+                {awaitingReview > 0 ? (
+                  <Link to="/candidates" className="dh-inline-link">
+                    {awaitingReview} waiting for your review
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <span>Everyone has been reviewed</span>
+                )}
+              </p>
             </>
           )}
-
-          {workflowError && !workflowLoading && (
-            <p className="workflow-message" role="status">
-              {workflowError}
-            </p>
-          )}
         </section>
-        <aside className="next-up-panel">
-          <h2>Next up</h2>
 
-          <Link to="/interviews" className="next-up-item">
-            <span className="next-up-dot next-up-dot-orange" />
-            <span className="next-up-copy">
-              <strong>
-                {interviewCount} interview{interviewCount === 1 ? "" : "s"}{" "}
-                scheduled
-              </strong>
-              <span>
-                {interviewCount > 0
-                  ? "Review details and prepare"
-                  : "Your interview calendar is clear"}
-              </span>
-            </span>
-            <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-
-          <Link to="/shortlisted" className="next-up-item">
-            <span className="next-up-dot next-up-dot-green" />
-            <span className="next-up-copy">
-              <strong>
-                {shortlistedCount} shortlisted candidate
-                {shortlistedCount === 1 ? "" : "s"}
-              </strong>
-              <span>
-                {shortlistedCount > 0
-                  ? "Ready to progress to interviews"
-                  : "Shortlist candidates for the next stage"}
-              </span>
-            </span>
-            <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-
-          <Link to="/ai-recruitment" className="next-up-action">
-            Open AI Recruitment
-            <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-        </aside>
-        </div>
-
-        {/* Bottom Dashboard Grid */}
-        <div className="main-grid">
-          {/* Workflow Reminders */}
-          <section className="panel">
-            <div className="panel-head">
-              <div>
-                <h2 className="panel-title">Workflow Reminders</h2>
-
-                <p className="panel-sub">
-                  Important controls in the recruitment process.
-                </p>
-              </div>
+        <div className="dh-grid">
+          <section className="dh-card" aria-labelledby="dhTodayTitle">
+            <div className="dh-card-head">
+              <h2 id="dhTodayTitle">Needs you today</h2>
+              {waiting.length > 0 && <span className="dh-count">{waiting.length}</span>}
             </div>
 
-            <div className="insights-list">
-              <div className="insight-card">
-                <div className="insight-icon">
-                  <ShieldCheck aria-hidden="true" />
-                </div>
+            {waiting.length === 0 && interviews === 0 ? (
+              <p className="dh-muted">Nothing is waiting on you right now.</p>
+            ) : (
+              <ul className="dh-list">
+                {waiting.map((candidate, index) => {
+                  const score = getScore(candidate);
 
-                <div className="insight-text">
-                  <strong>Recruiter approval stays in control</strong>
+                  return (
+                    <li key={candidate.applicationId || candidate.id || index}>
+                      <div className="dh-person">
+                        <strong>{getName(candidate)}</strong>
+                        <span>
+                          {getRole(candidate)}
+                          {score !== null && (
+                            <>
+                              {" · "}
+                              <b className={`dh-score ${scoreTone(score)}`}>AI score {score}%</b>
+                            </>
+                          )}
+                        </span>
+                      </div>
+                      <Link to={candidateLink(candidate)} className="dh-row-btn">
+                        Review
+                      </Link>
+                    </li>
+                  );
+                })}
 
-                  <span>
-                    AI screening is advisory. Application decisions are recorded
-                    only after a recruiter acts.
-                  </span>
-                </div>
-              </div>
-
-              <div className="insight-card">
-                <div className="insight-icon">
-                  <FileText aria-hidden="true" />
-                </div>
-
-                <div className="insight-text">
-                  <strong>Resume gaps need manual review</strong>
-
-                  <span>
-                    Applications with missing or unprocessed resume evidence
-                    remain visible for review.
-                  </span>
-                </div>
-              </div>
-
-              <div className="insight-card">
-                <div className="insight-icon">
-                  <Mail aria-hidden="true" />
-                </div>
-
-                <div className="insight-text">
-                  <strong>Email delivery is consent-gated</strong>
-
-                  <span>
-                    Decision notifications require candidate consent and a
-                    matching account email.
-                  </span>
-                </div>
-              </div>
-            </div>
+                {interviews > 0 && (
+                  <li>
+                    <div className="dh-person">
+                      <strong>
+                        {interviews} interview{interviews === 1 ? "" : "s"} coming up
+                      </strong>
+                      <span>Check the times and send any reminders</span>
+                    </div>
+                    <Link to="/interviews" className="dh-row-btn">
+                      Open
+                    </Link>
+                  </li>
+                )}
+              </ul>
+            )}
           </section>
 
-          {/* Recent Candidates */}
-          <section className="panel">
-            <div className="panel-head">
-              <div>
-                <h2 className="panel-title">Recent Candidates</h2>
-
-                <p className="panel-sub">
-                  Latest applications with AI match scores.
-                </p>
-              </div>
-
-              <Link
-                to="/candidates"
-                className="btn btn-outline"
-                style={{
-                  padding: "7px 12px",
-                  fontSize: "12px",
-                }}
-              >
-                View all →
+          <section className="dh-card" aria-labelledby="dhRecentTitle">
+            <div className="dh-card-head">
+              <h2 id="dhRecentTitle">Latest applications</h2>
+              <Link to="/candidates" className="dh-inline-link">
+                See all
+                <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="table-wrap">
-              <table className="table">
-                <thead>
-                  <tr>
-                    <th>Candidate</th>
-                    <th>Role</th>
-                    <th>AI Score</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
+            {recentCandidates.length === 0 ? (
+              <p className="dh-muted">No applications yet.</p>
+            ) : (
+              <ul className="dh-list">
+                {recentCandidates.map((candidate, index) => {
+                  const status = getStatus(candidate);
+                  const score = getScore(candidate);
 
-                <tbody>
-                  {recentCandidates.length > 0 ? (
-                    recentCandidates.map((candidate, index) => {
-                      const status = getCandidateStatus(candidate);
-
-                      return (
-                        <tr key={candidate._id || candidate.id || index}>
-                          <td>
-                            <div className="candidate-name">
-                              {getCandidateName(candidate)}
-                            </div>
-                          </td>
-
-                          <td>{getCandidateRole(candidate)}</td>
-
-                          <td>
-                            <span className="candidate-score">
-                              {getCandidateScore(candidate)}
-                            </span>
-                          </td>
-
-                          <td>
-                            <span
-                              className={`candidate-status ${getStatusClass(status)}`}
-                            >
-                              {status}
-                            </span>
-                          </td>
-                        </tr>
-                      );
-                    })
-                  ) : (
-                    <tr>
-                      <td colSpan={4} className="empty-table">
-                        No recent applications found.
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
+                  return (
+                    <li key={candidate.applicationId || candidate.id || index}>
+                      <Link to={candidateLink(candidate)} className="dh-person dh-person-link">
+                        <strong>{getName(candidate)}</strong>
+                        <span>
+                          {getRole(candidate)}
+                          {candidate.appliedAt ? ` · ${timeAgo(candidate.appliedAt)}` : ""}
+                        </span>
+                      </Link>
+                      <div className="dh-meta">
+                        {score !== null && (
+                          <span className={`dh-score ${scoreTone(score)}`}>{score}%</span>
+                        )}
+                        <span className={`dh-status dh-status--${status}`}>
+                          {STATUS_LABELS[status] || status}
+                        </span>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </section>
         </div>
       </div>

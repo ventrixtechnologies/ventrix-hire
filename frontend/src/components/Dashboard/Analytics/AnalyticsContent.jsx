@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { BarChart3, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const COLORS = [
@@ -742,7 +743,7 @@ function AnalyticsContent() {
             </div>
 
             <div className="insight-card" id="insightOne">
-              <div className="insight-icon">📊</div>
+              <div className="insight-icon"><BarChart3 size={18} strokeWidth={2} aria-hidden="true" /></div>
 
               <div className="insight-copy">
                 <strong>
@@ -762,7 +763,7 @@ function AnalyticsContent() {
               id="insightTwo"
               style={{ marginTop: "12px" }}
             >
-              <div className="insight-icon">⚡</div>
+              <div className="insight-icon"><Zap size={18} strokeWidth={2} aria-hidden="true" /></div>
 
               <div className="insight-copy">
                 <strong>

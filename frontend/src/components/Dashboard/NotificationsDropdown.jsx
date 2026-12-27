@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Bell, Mic, PartyPopper, Star, Undo2, UserRound } from "lucide-react";
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
@@ -112,7 +113,7 @@ async function loadNotifications() {
     if (created && created.getTime() >= oldest) {
       items.push({
         id: `application-${application.id}`,
-        icon: "👤",
+        icon: <UserRound size={16} strokeWidth={2} aria-hidden="true" />,
         title: "New application received",
         message: `${name} applied for ${job}.`,
         date: created,
@@ -121,9 +122,9 @@ async function loadNotifications() {
     }
 
     const statusChange = {
-      shortlisted: { icon: "⭐", title: "Candidate shortlisted", text: `${name} was shortlisted for ${job}.` },
-      withdrawn: { icon: "↩", title: "Application withdrawn", text: `${name} withdrew from ${job}.` },
-      hired: { icon: "🎉", title: "Candidate hired", text: `${name} was hired for ${job}.` },
+      shortlisted: { icon: <Star size={16} strokeWidth={2} aria-hidden="true" />, title: "Candidate shortlisted", text: `${name} was shortlisted for ${job}.` },
+      withdrawn: { icon: <Undo2 size={16} strokeWidth={2} aria-hidden="true" />, title: "Application withdrawn", text: `${name} withdrew from ${job}.` },
+      hired: { icon: <PartyPopper size={16} strokeWidth={2} aria-hidden="true" />, title: "Candidate hired", text: `${name} was hired for ${job}.` },
     }[application.status];
 
     if (
@@ -153,7 +154,7 @@ async function loadNotifications() {
       .join(" at ");
     items.push({
       id: `interview-${interview.id}`,
-      icon: "🎤",
+      icon: <Mic size={16} strokeWidth={2} aria-hidden="true" />,
       title: "Interview scheduled",
       message: `Interview with ${name}${when ? ` on ${when}` : ""}.`,
       date: created,
@@ -258,7 +259,7 @@ function NotificationsDropdown() {
         } else if (fresh.length > 1) {
           setToast({
             key: fresh.map((item) => item.id).join(","),
-            icon: "👤",
+            icon: <UserRound size={16} strokeWidth={2} aria-hidden="true" />,
             title: `${fresh.length} new applications`,
             message: fresh
               .slice(0, 3)
@@ -315,7 +316,7 @@ function NotificationsDropdown() {
         }}
         ref={triggerRef}
       >
-        <span aria-hidden="true">🔔</span>
+        <Bell size={18} strokeWidth={2} aria-hidden="true" />
         {unreadCount > 0 && (
           <span className="notifications-badge" aria-hidden="true">
             {unreadCount}
@@ -380,7 +381,7 @@ function NotificationsDropdown() {
             aria-live="polite"
             style={toastStyles.wrap}
           >
-            <span aria-hidden="true" style={{ fontSize: 22 }}>
+            <span aria-hidden="true" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "none", width: 32, height: 32, borderRadius: 8, background: "#eef3ff", color: "#2563eb" }}>
               {toast.icon}
             </span>
             <div style={toastStyles.copy}>

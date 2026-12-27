@@ -689,6 +689,7 @@ button:disabled,
     height: 36px;
     place-items: center;
     background: rgba(44, 131, 248, 0.1);
+    color: #2563eb;
     border-radius: 11px;
 }
 

@@ -379,7 +379,7 @@ function ShortlistedContent() {
 
           <div className="head-actions">
             <Link to="/interviews" className="btn btn-primary">
-              🎤 Schedule interviews
+              Schedule interviews
             </Link>
 
             <button
@@ -586,7 +586,6 @@ function ShortlistedContent() {
                         <h3 className="candidate-name">
                           {candidate.name || "Candidate"}
                         </h3>
-                        <span className="star-badge">★ Shortlisted</span>
                       </div>
 
                       <p className="candidate-role">

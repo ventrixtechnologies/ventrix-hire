@@ -1,4 +1,5 @@
 import useAiRecruitment from "../AiRecuritment/hook/useAiRecruitment";
+import { Mic, PenLine, Puzzle, Scale, ScanSearch } from "lucide-react";
 function AiRecruitmentContent() {
   useAiRecruitment();
   return (
@@ -13,7 +14,7 @@ function AiRecruitmentContent() {
                 prepare interviews, and improve your hiring workflow.
               </p>
             </div>
-            <span className="ai-badge">● AI Hiring Tools</span>
+            
           </div>
 
           <div className="features-grid">
@@ -23,7 +24,7 @@ function AiRecruitmentContent() {
             >
               <div className="feature-head">
                 <h2 className="feature-title">AI Job Description Generator</h2>
-                <div className="feature-icon">✍️</div>
+                <div className="feature-icon"><PenLine size={18} strokeWidth={2} aria-hidden="true" /></div>
               </div>
               <p className="feature-text">
                 Create a role-specific draft with AI, review every section, and
@@ -285,7 +286,7 @@ function AiRecruitmentContent() {
             <div className="feature-card reveal-up delay-2">
               <div className="feature-head">
                 <h2 className="feature-title">Candidate Skills Screening</h2>
-                <div className="feature-icon">🔍</div>
+                <div className="feature-icon"><ScanSearch size={18} strokeWidth={2} aria-hidden="true" /></div>
               </div>
               <p className="feature-text">
                 Compare each applicant’s resume and profile with job-specific
@@ -334,7 +335,7 @@ function AiRecruitmentContent() {
                 <h2 className="feature-title">
                   AI Interview Question Generator
                 </h2>
-                <div className="feature-icon">🎤</div>
+                <div className="feature-icon"><Mic size={18} strokeWidth={2} aria-hidden="true" /></div>
               </div>
               <p className="feature-text">
                 Get tailored technical and behavioral questions per role and
@@ -348,7 +349,7 @@ function AiRecruitmentContent() {
             <div className="feature-card reveal-up delay-4">
               <div className="feature-head">
                 <h2 className="feature-title">AI Skill Gap Analysis</h2>
-                <div className="feature-icon">🧩</div>
+                <div className="feature-icon"><Puzzle size={18} strokeWidth={2} aria-hidden="true" /></div>
               </div>
               <p className="feature-text">
                 Compare candidate skills against role requirements and see
@@ -362,7 +363,7 @@ function AiRecruitmentContent() {
             <div className="feature-card reveal-up delay-3">
               <div className="feature-head">
                 <h2 className="feature-title">AI Diversity & Bias Check</h2>
-                <div className="feature-icon">⚖️</div>
+                <div className="feature-icon"><Scale size={18} strokeWidth={2} aria-hidden="true" /></div>
               </div>
               <p className="feature-text">
                 Scan job descriptions and screening rules for biased language
@@ -414,7 +415,7 @@ export default AiRecruitmentContent;
 //                 prepare interviews, and improve your hiring workflow.
 //               </p>
 //             </div>
-//             <span className="ai-badge">● AI Hiring Tools</span>
+//             
 //           </div>
 
 //           <div className="features-grid">
@@ -424,7 +425,7 @@ export default AiRecruitmentContent;
 //             >
 //               <div className="feature-head">
 //                 <h2 className="feature-title">AI Job Description Generator</h2>
-//                 <div className="feature-icon">✍️</div>
+//                 <div className="feature-icon"><PenLine size={18} strokeWidth={2} aria-hidden="true" /></div>
 //               </div>
 //               <p className="feature-text">
 //                 Create a role-specific draft with AI, review every section, and
@@ -686,7 +687,7 @@ export default AiRecruitmentContent;
 //             <div className="feature-card reveal-up delay-2">
 //               <div className="feature-head">
 //                 <h2 className="feature-title">Candidate Skills Screening</h2>
-//                 <div className="feature-icon">🔍</div>
+//                 <div className="feature-icon"><ScanSearch size={18} strokeWidth={2} aria-hidden="true" /></div>
 //               </div>
 //               <p className="feature-text">
 //                 Compare each applicant’s resume and profile with job-specific
@@ -736,7 +737,7 @@ export default AiRecruitmentContent;
 //                 <h2 className="feature-title">
 //                   AI Interview Question Generator
 //                 </h2>
-//                 <div className="feature-icon">🎤</div>
+//                 <div className="feature-icon"><Mic size={18} strokeWidth={2} aria-hidden="true" /></div>
 //               </div>
 //               <p className="feature-text">
 //                 Get tailored technical and behavioral questions per role and
@@ -751,7 +752,7 @@ export default AiRecruitmentContent;
 //             <div className="feature-card reveal-up delay-4">
 //               <div className="feature-head">
 //                 <h2 className="feature-title">AI Skill Gap Analysis</h2>
-//                 <div className="feature-icon">🧩</div>
+//                 <div className="feature-icon"><Puzzle size={18} strokeWidth={2} aria-hidden="true" /></div>
 //               </div>
 //               <p className="feature-text">
 //                 Compare candidate skills against role requirements and see
@@ -766,7 +767,7 @@ export default AiRecruitmentContent;
 //             <div className="feature-card reveal-up delay-3">
 //               <div className="feature-head">
 //                 <h2 className="feature-title">AI Diversity & Bias Check</h2>
-//                 <div className="feature-icon">⚖️</div>
+//                 <div className="feature-icon"><Scale size={18} strokeWidth={2} aria-hidden="true" /></div>
 //               </div>
 //               <p className="feature-text">
 //                 Scan job descriptions and screening rules for biased language

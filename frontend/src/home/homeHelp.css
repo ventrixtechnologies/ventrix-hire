@@ -389,3 +389,44 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Small Customer Support button on the login and create account pages. */
+.home-help-fab-support {
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+  box-shadow: 0 4px 14px rgba(6, 18, 44, 0.12);
+}
+
+.home-help-fab-support svg {
+  width: 15px;
+  height: 15px;
+}
+
+.home-help-fab-support:hover {
+  transform: none;
+  border-color: #c3cfe3;
+  box-shadow: 0 6px 16px rgba(6, 18, 44, 0.16);
+}
+
+/* With one launcher the chat opens just above it. */
+.home-help-chat {
+  bottom: 78px;
+}
+
+@media (max-width: 640px) {
+  .home-help-fab-support {
+    width: 40px;
+    min-height: 40px;
+  }
+
+  .home-help-fab-support svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .home-help-chat {
+    bottom: 74px;
+  }
+}

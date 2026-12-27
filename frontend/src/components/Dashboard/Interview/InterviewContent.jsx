@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Search } from "lucide-react";
+import { Search, UserRound } from "lucide-react";
 import { useInterviews } from "./useInterviews";
 import "./interview.css";
 
@@ -349,7 +349,7 @@ function InterviewContent() {
                 setEmailStatus("");
               }}
             >
-              ✨ AI Email Generator
+              AI Email Generator
             </button>
 
             <button
@@ -538,7 +538,7 @@ function InterviewContent() {
                       </div>
 
                       <div className="interview-detail">
-                        <span className="detail-icon">♙</span>
+                        <span className="detail-icon"><UserRound size={16} strokeWidth={2} aria-hidden="true" /></span>
                         <div>
                           <span className="detail-label">INTERVIEWER</span>
                           <strong>
@@ -851,7 +851,7 @@ function InterviewContent() {
                   onClick={handleGenerateEmail}
                   disabled={isGeneratingEmail}
                 >
-                  {isGeneratingEmail ? "Generating..." : "✨ Generate Email"}
+                  {isGeneratingEmail ? "Generating..." : "Generate email"}
                 </button>
 
                 <button

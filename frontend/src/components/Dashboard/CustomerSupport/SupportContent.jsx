@@ -1,5 +1,4 @@
 import { useState } from "react";
-import ventrixLogo from "../../../assets/ventrix-logo-mark.png";
 
 function SupportContent() {
   const [formData, setFormData] = useState({
@@ -107,19 +106,13 @@ function SupportContent() {
       <div className="container">
         {/* Page Header */}
         <div className="page-head">
-          <a href="/" aria-label="VentrixHire home">
-            <img
-              src={ventrixLogo}
-              alt="VentrixHire Logo"
-              className="support-logo"
-            />
-          </a>
+          <div>
+            <h1 className="page-title-large">Customer Support</h1>
 
-          <h1 className="page-title-large">Customer Support</h1>
-
-          <p className="page-sub">
-            Submit your query and our support team will help you.
-          </p>
+            <p className="page-sub">
+              Send us your question and our support team will reply by email.
+            </p>
+          </div>
         </div>
 
         {/* Support Layout */}

@@ -1001,7 +1001,7 @@ function CompanyContent() {
                       type="button"
                       onClick={inviteMember}
                     >
-                      ➕ Invite member
+                      Invite member
                     </button>
                   )}
                 </div>

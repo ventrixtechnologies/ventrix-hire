@@ -18,6 +18,7 @@ function Dashboard() {
         />
 
         <DashboardContent
+          profile={dashboard.profile}
           stats={dashboard.stats}
           recentCandidates={dashboard.recentCandidates}
           jobs={dashboard.jobs}

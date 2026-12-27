@@ -584,7 +584,7 @@ function CandidatesContent() {
                   data-job-id="${Number(job.id)}"
                   ${alreadyShortlisted ? "disabled" : ""}
                 >
-                  ${alreadyShortlisted ? "✓ Shortlisted" : "⭐ Shortlist"}
+                  ${alreadyShortlisted ? "Shortlisted" : "Shortlist"}
                 </button>
               `
               : "";
@@ -1355,7 +1355,7 @@ function CandidatesContent() {
 
             <div className="head-actions">
               <Link to="/ai-recruitment" className="btn btn-primary">
-                🤖 AI screen candidates
+                AI screen candidates
               </Link>
 
               <button

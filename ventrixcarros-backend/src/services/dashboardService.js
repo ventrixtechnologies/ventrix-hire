@@ -2,7 +2,6 @@ const User = require("../models/User");
 const Job = require("../models/Job");
 const Application = require("../models/Application");
 const Candidate = require("../models/Candidate");
-const Shortlist = require("../models/Shortlist");
 const Interview = require("../models/Interview");
 const sequelize = require("../config/database");
 const { QueryTypes } = require("sequelize");
@@ -37,8 +36,10 @@ async function getRecruiterSummary(userId) {
         where: { company_id: companyId },
       }),
 
-      Shortlist.count({
-        where: { company_id: companyId },
+      // Count applications whose status is "shortlisted", the same rule the
+      // pipeline uses, so the two numbers on the dashboard always agree.
+      Application.count({
+        where: { company_id: companyId, status: "shortlisted" },
       }),
 
       Interview.count({

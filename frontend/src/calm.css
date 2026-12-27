@@ -1,0 +1,239 @@
+/*
+  Calm look for every signed-in page, matching the redesigned dashboard:
+  left-aligned page headers, one slim row of numbers, no decorative blobs,
+  icons or uppercase captions on stat cards.
+  Loaded last (after polish.css) so it wins over the per-page styles.
+*/
+
+/* ---------- Page header ---------- */
+.dashboard-layout .main-content .page-head {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: 16px 24px !important;
+  margin: 0 0 24px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  text-align: left !important;
+}
+
+.dashboard-layout .main-content .page-head::before,
+.dashboard-layout .main-content .page-head::after {
+  display: none !important;
+}
+
+.dashboard-layout .main-content .page-head > div:first-child {
+  flex: 1 1 320px;
+  min-width: 0;
+  text-align: left !important;
+}
+
+.dashboard-layout .main-content .page-head :is(.page-heading, .page-title-large, h1) {
+  margin: 0 !important;
+  color: #0b1a33 !important;
+  font-size: clamp(24px, 3vw, 30px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.15 !important;
+  text-align: left !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.dashboard-layout .main-content .page-head .page-sub {
+  max-width: 60ch;
+  margin: 6px 0 0 !important;
+  color: #5b6b85 !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  text-align: left !important;
+}
+
+.dashboard-layout .main-content .page-head :is(.head-actions, .page-head-actions) {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  margin: 0 !important;
+}
+
+.dashboard-layout .main-content :is(.page-eyebrow, .section-eyebrow) {
+  display: none !important;
+}
+
+/* ---------- Number rows ---------- */
+.dashboard-layout .main-content :is(.stats-grid, .kpi-grid, .jobs-stats-grid) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)) !important;
+  gap: 0 !important;
+  margin-bottom: 20px !important;
+  border: 1px solid #e3e8f2 !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.dashboard-layout .main-content :is(.stat-card, .kpi-card, .jobs-stat-card) {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 2px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 18px 22px !important;
+  border: 0 !important;
+  border-left: 1px solid #e3e8f2 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+
+.dashboard-layout .main-content :is(.stat-card, .kpi-card, .jobs-stat-card):first-child {
+  border-left: 0 !important;
+}
+
+.dashboard-layout .main-content :is(.stat-card, .kpi-card, .jobs-stat-card)::before,
+.dashboard-layout .main-content :is(.stat-card, .kpi-card, .jobs-stat-card)::after {
+  display: none !important;
+}
+
+.dashboard-layout .main-content :is(.stat-card, .kpi-card, .jobs-stat-card) :is(.stat-note, .kpi-note, .kpi-delta, .kpi-icon, .stat-icon, .jobs-stat-icon),
+.dashboard-layout .main-content .jobs-stat-card > div > span {
+  display: none !important;
+}
+
+/* Label above, number below, as on the dashboard but label second. */
+.dashboard-layout .main-content :is(.stat-card, .kpi-card) {
+  flex-direction: column-reverse !important;
+  justify-content: flex-end !important;
+}
+
+.dashboard-layout .main-content .jobs-stat-card {
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+
+.dashboard-layout .main-content .jobs-stat-card > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+}
+
+.job-posting-eyebrow {
+  display: none !important;
+}
+
+.dashboard-layout .main-content :is(.stat-label, .kpi-label),
+.dashboard-layout .main-content .jobs-stat-card p {
+  display: block !important;
+  margin: 0 !important;
+  color: #5b6b85 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.dashboard-layout .main-content :is(.stat-value, .kpi-value),
+.dashboard-layout .main-content .jobs-stat-card h2 {
+  margin: 0 !important;
+  color: #0b1a33 !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  font-variant-numeric: tabular-nums;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* The number on the dashboard keeps its own layout. */
+.dashboard-layout .dash-home :is(.dh-number) {
+  border-left: 0;
+}
+
+@media (max-width: 640px) {
+  .dashboard-layout .main-content :is(.stats-grid, .kpi-grid, .jobs-stats-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .dashboard-layout .main-content :is(.stat-card, .kpi-card, .jobs-stat-card) {
+    padding: 14px 16px !important;
+  }
+
+  .dashboard-layout .main-content :is(.stat-card, .kpi-card, .jobs-stat-card):nth-child(odd) {
+    border-left: 0 !important;
+  }
+
+  .dashboard-layout .main-content :is(.stat-card, .kpi-card, .jobs-stat-card):nth-child(n + 3) {
+    border-top: 1px solid #e3e8f2 !important;
+  }
+
+  .dashboard-layout .main-content :is(.stat-value, .kpi-value),
+  .dashboard-layout .main-content .jobs-stat-card h2 {
+    font-size: 24px !important;
+  }
+
+  .dashboard-layout .main-content .page-head :is(.head-actions, .page-head-actions) {
+    justify-content: flex-start !important;
+  }
+}
+/* On phones the bell and profile sit inside the navy menu bar instead of
+   taking a second empty white bar of their own. */
+@media screen and (max-width: 640px) {
+  .dashboard-layout {
+    position: relative;
+  }
+
+  .dashboard-layout > .main-content > .topbar.topbar--app {
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: auto;
+    height: 74px;
+    min-height: 0;
+    padding: 0 12px 0 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    display: flex;
+    align-items: center;
+    z-index: 1001;
+  }
+
+  .topbar--app .topbar-inner {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    gap: 8px;
+  }
+
+  .topbar--app .topbar-left {
+    display: none;
+  }
+
+  .topbar--app .nav-right {
+    gap: 8px;
+  }
+
+  .dashboard-layout .topbar--app .icon-btn.notifications-trigger {
+    width: 40px;
+    height: 40px;
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    box-shadow: none;
+  }
+}
