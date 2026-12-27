@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import "./createjob.css";
 import SuggestInput from "../../SuggestInput/SuggestInput";
 import {
+  DEPARTMENT_SUGGESTIONS,
   JOB_TITLE_SUGGESTIONS,
   LOCATION_SUGGESTIONS,
 } from "../../SuggestInput/suggestions";
@@ -364,7 +365,8 @@ function CreateJob() {
                   Department <span className="required">*</span>
                 </label>
 
-                <input
+                <SuggestInput
+                  suggestions={DEPARTMENT_SUGGESTIONS}
                   id="department"
                   name="department"
                   type="text"

@@ -80,3 +80,16 @@ export const JOB_TITLE_SUGGESTIONS = [
   "Medical Representative", "Delivery Executive", "Driver", "Intern", "Software Engineering Intern",
   "Marketing Intern", "Graduate Trainee",
 ];
+
+export const DEPARTMENT_SUGGESTIONS = [
+  "Engineering", "Software Development", "Product", "Product & Design", "Design", "UI/UX Design",
+  "Data & Analytics", "Data Science", "Artificial Intelligence", "Quality Assurance", "DevOps",
+  "IT", "IT Support", "Information Security", "Cloud & Infrastructure", "Research & Development",
+  "Sales", "Business Development", "Inside Sales", "Pre-Sales", "Marketing", "Digital Marketing",
+  "Content", "Brand & Communications", "Public Relations", "Customer Success", "Customer Support",
+  "Human Resources", "Talent Acquisition", "Learning & Development", "Finance", "Accounts",
+  "Finance & Accounts", "Legal", "Compliance", "Administration", "Operations", "Supply Chain",
+  "Logistics", "Procurement", "Manufacturing", "Production", "Quality Control", "Maintenance",
+  "Projects", "Consulting", "Healthcare", "Education & Training", "Hospitality", "Retail",
+  "Management", "Strategy",
+];
