@@ -1,5 +1,5 @@
 import { trackEvent } from "../../utils/metaPixel";
-import { planHasLaunchOffer, planCurrentPrice } from "../../utils/launchOffer";
+import { planHasLaunchOffer, planCurrentPrice, offerTimeLeft } from "../../utils/launchOffer";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -374,7 +374,7 @@ export default function usePayment() {
 
     if (!payu || !payu.action || !payu.params || !payu.params.txnid) {
       throw new Error(
-        "The backend did not return the required PayU payment details.",
+        "We couldn't start the PayU payment. Please try again.",
       );
     }
 
@@ -407,7 +407,7 @@ export default function usePayment() {
 
     if (!order || !order.order_id || !order.key_id) {
       throw new Error(
-        "The backend did not return the required Razorpay order details.",
+        "We couldn't start the Razorpay payment. Please try again.",
       );
     }
 
@@ -456,7 +456,7 @@ export default function usePayment() {
       notes: {
         company: values.companyName,
       },
-      theme: { color: "#4f46e5" },
+      theme: { color: "#2563eb" },
       handler: verifyPayment,
       modal: {
         // The customer closed the payment window without paying
@@ -747,7 +747,7 @@ export default function usePayment() {
         : "Loading plan...",
     pricePill: plan
       ? isFreeOffer
-        ? "Launch offer · " + price
+        ? "Launch offer · " + price + (offerTimeLeft(plan) ? " · " + offerTimeLeft(plan) : "")
         : price + " / " + cycle
       : placeholder,
     subscription: plan

@@ -4,8 +4,8 @@
 
 .company-page {
     --company-navy: #17233f;
-    --company-blue: #4263eb;
-    --company-royal: #5b4bdb;
+    --company-blue: #427aeb;
+    --company-royal: #4b7bdb;
     --company-muted: #64728a;
     --company-border: #e2e8f2;
     --company-bg: #f5f7fc;
@@ -13,8 +13,8 @@
     min-width: 0;
     color: var(--company-navy);
     background:
-        radial-gradient(850px 460px at 90% -8%, rgba(91, 75, 219, 0.07), transparent 68%),
-        linear-gradient(180deg, #f9faff 0%, var(--company-bg) 100%);
+        radial-gradient(850px 460px at 90% -8%, rgba(75, 123, 219, 0.07), transparent 68%),
+        linear-gradient(180deg, #f9fbff 0%, var(--company-bg) 100%);
 }
 
 .company-page.page-wrap {
@@ -108,7 +108,7 @@
 .company-page .btn-sm {
     min-height: 34px;
     padding: 7px 11px;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .company-page .btn:disabled {
@@ -252,7 +252,7 @@
 .company-page .panel-sub {
     margin: 6px 0 0;
     color: var(--company-muted);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.7;
 }
 
@@ -388,7 +388,7 @@
     align-items: center;
     gap: 8px;
     color: var(--company-muted);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
 }
 
@@ -419,7 +419,7 @@
     display: block;
     margin-top: 5px;
     color: var(--company-muted);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 400;
 }
 
@@ -452,7 +452,7 @@
 
 .company-page .color-input-control span {
     color: var(--company-muted);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -496,7 +496,7 @@
 
 .company-page .ai-text span {
     color: var(--company-muted);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.7;
 }
 
@@ -524,7 +524,7 @@
     padding: 12px;
     color: var(--company-muted);
     border-bottom: 1px solid var(--company-border);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 800;
     text-transform: uppercase;
 }
@@ -533,7 +533,7 @@
     padding: 13px 12px;
     color: #536176;
     border-bottom: 1px solid #edf0f6;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .company-page .table tbody tr:last-child td {
@@ -566,7 +566,7 @@
     color: #2455c6;
     background: #eaf2ff;
     border-radius: 50%;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 800;
 }
 
@@ -579,12 +579,12 @@
 
 .company-page .member-details strong {
     color: var(--company-navy);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .company-page .member-details span {
     color: var(--company-muted);
-    font-size: 10px;
+    font-size: 12px;
     overflow-wrap: anywhere;
 }
 
@@ -592,7 +592,7 @@
     display: inline-flex;
     padding: 5px 9px;
     border-radius: 30px;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 800;
 }
 
@@ -643,13 +643,13 @@
 
 .company-page .security-item>div span {
     color: var(--company-muted);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .company-page .security-value {
     max-width: 145px;
     color: var(--company-muted);
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.6;
     text-align: right;
 }
@@ -663,7 +663,7 @@
     display: grid;
     place-items: center;
     padding: 20px;
-    background: rgba(5, 10, 35, 0.58);
+    background: rgba(5, 15, 35, 0.58);
     backdrop-filter: blur(5px);
     animation: companyFadeIn 0.2s ease;
 }
@@ -671,13 +671,14 @@
 .company-page .company-preview-modal {
     width: min(680px, 100%);
     max-height: 90vh;
+    max-height: 90svh;
     padding: 26px;
     overflow-y: auto;
     background: #fff;
     border: 1px solid #e5eaf5;
     border-top: 5px solid var(--company-blue);
     border-radius: 19px;
-    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.24);
+    box-shadow: 0 25px 80px rgba(6, 18, 44, 0.24);
     animation: companyModalIn 0.25s ease;
 }
 
@@ -690,7 +691,7 @@
 
 .company-page .preview-eyebrow {
     color: var(--company-blue);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 1.2px;
 }
@@ -789,7 +790,7 @@
     display: block;
     margin-bottom: 8px;
     color: var(--company-muted);
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .company-page .preview-detail-card strong {
@@ -815,7 +816,7 @@
     padding-top: 15px;
     color: var(--company-muted);
     border-top: 1px solid var(--company-border);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.6;
 }
 

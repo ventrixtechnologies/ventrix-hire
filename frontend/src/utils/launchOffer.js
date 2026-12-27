@@ -39,3 +39,23 @@ export function offerEndLabel(plan) {
     timeZone: "Asia/Kolkata",
   });
 }
+
+// How long the offer has left, in words: "Last day", "Only 2 days left".
+// Counted in India calendar days, and only shown in the final two weeks.
+export function offerTimeLeft(plan, now = Date.now()) {
+  if (!plan?.offer_ends_at) return "";
+  const end = new Date(plan.offer_ends_at).getTime();
+  if (Number.isNaN(end) || end <= now) return "";
+  const days = Math.ceil((end - now) / 86400000);
+  if (days <= 1) return "Last day";
+  if (days <= 14) return `Only ${days} days left`;
+  return "";
+}
+
+// "Only 5 days left · ends 1 Jan 2027", or just "Ends 1 Jan 2027" when the end is far off.
+export function offerDeadline(plan) {
+  const left = offerTimeLeft(plan);
+  const date = offerEndLabel(plan);
+  if (!date) return left;
+  return left ? `${left} · ends ${date}` : `Ends ${date}`;
+}

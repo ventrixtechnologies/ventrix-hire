@@ -346,7 +346,7 @@
     background: rgba(44, 131, 248, 0.1);
     border-radius: 999px;
     font-weight: 700;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums slashed-zero;
     white-space: nowrap;
 }
 

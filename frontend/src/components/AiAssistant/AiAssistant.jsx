@@ -164,7 +164,7 @@ function Result({ toolKey, data }) {
         {(review.findings || []).length === 0 && <p>No concerning wording found.</p>}
         {(review.findings || []).map((item, index) => (
           <div className="ai-assist-item" key={index}>
-            <strong>“{item.phrase}”</strong>
+            <strong><span className="hang-quote">“</span>{item.phrase}”</strong>
             <p>{item.concern}</p>
             <p className="ai-assist-advice">Try: {item.suggestedRewrite}</p>
           </div>

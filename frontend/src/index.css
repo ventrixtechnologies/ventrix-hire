@@ -1,17 +1,17 @@
 :root {
-  --deep-navy: #050a30;
-  --navy: #070d3f;
+  --deep-navy: #051330;
+  --navy: #071a3f;
   --electric-blue: #2c83f8;
   --royal-blue: #274cdc;
-  --vivid-blue: #1c19b8;
+  --vivid-blue: #194eb8;
   --white: #ffffff;
-  --light-blue: #e0e4f5;
+  --light-blue: #e0e7f5;
   --ink: var(--deep-navy);
   --muted: #5b6b85;
   --line: var(--light-blue);
   --bg: var(--white);
   --radius: 24px;
-  --shadow: 0 24px 70px rgba(5, 10, 48, 0.10);
+  --shadow: 0 24px 70px rgba(5, 19, 48, 0.10);
 }
 
 main [id] {
@@ -117,6 +117,7 @@ body,
   align-items: center;
   justify-content: center;
   min-height: 100vh;
+  min-height: 100svh;
   padding: 24px;
   overflow: hidden;
   background: #ffffff;
@@ -230,7 +231,7 @@ body,
   color: #274cdc;
   font-size: 12px;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums slashed-zero;
 }
 
 .vx-loader-progress-track {
@@ -271,7 +272,7 @@ body,
   align-items: center;
   justify-content: space-between;
   color: #a0a8b7;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.13em;
 }
@@ -332,14 +333,15 @@ body,
 
 @keyframes vx-logo-shine {
 
+  /* transform instead of left keeps the sweep on the GPU, so it stays smooth */
   0%,
   15% {
-    left: -70%;
+    transform: translateX(0) rotate(25deg);
   }
 
   55%,
   100% {
-    left: 140%;
+    transform: translateX(600%) rotate(25deg);
   }
 }
 
@@ -529,6 +531,7 @@ body,
     z-index: 1002;
     width: min(300px, 85vw);
     height: 100vh;
+    height: 100svh;
     height: 100dvh;
     display: flex;
     flex-direction: column;
@@ -536,7 +539,7 @@ body,
     gap: 5px;
     padding: 85px 20px 24px;
     background: var(--white);
-    box-shadow: -15px 0 45px rgba(5, 10, 48, 0.18);
+    box-shadow: -15px 0 45px rgba(5, 19, 48, 0.18);
     overflow-y: auto;
     transform: translateX(100%);
     visibility: hidden;
@@ -576,7 +579,7 @@ body,
     position: fixed;
     inset: 0;
     z-index: 999;
-    background: rgba(5, 10, 48, 0.45);
+    background: rgba(5, 19, 48, 0.45);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -692,6 +695,7 @@ body,
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
+  min-height: 100svh;
   background: transparent;
   isolation: isolate;
 }
@@ -721,6 +725,7 @@ body,
   width: 100%;
   max-width: none;
   min-height: 100vh;
+  min-height: 100svh;
   min-height: 100svh;
 }
 
@@ -752,7 +757,7 @@ body,
   justify-content: center;
 
   padding: 7px 12px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 
   white-space: nowrap;
@@ -779,6 +784,7 @@ body,
     inset: 0;
     width: 100%;
     height: 100vh;
+    height: 100svh;
     height: 100svh;
     object-fit: cover;
     object-position: center;
@@ -856,7 +862,7 @@ body,
 ================================ */
 
 .features {
-  --f-navy: var(--deep-navy, #0b1240);
+  --f-navy: var(--deep-navy, #0b1d40);
   --f-muted: var(--muted, #5b6480);
 
   padding: 30px 0px;
@@ -922,16 +928,16 @@ body,
   transform-origin: center bottom;
   will-change: transform, box-shadow;
   box-shadow:
-    0 1px 2px rgba(11, 18, 64, 0.05),
-    0 14px 34px -14px rgba(11, 18, 64, 0.22);
+    0 1px 2px rgba(11, 29, 64, 0.05),
+    0 14px 34px -14px rgba(11, 29, 64, 0.22);
   transition: box-shadow 0.3s ease, filter 0.3s ease;
 }
 
 .feature-image:hover {
   filter: saturate(1.04);
   box-shadow:
-    0 2px 4px rgba(11, 18, 64, 0.05),
-    0 28px 50px -18px rgba(59, 91, 255, 0.35);
+    0 2px 4px rgba(11, 29, 64, 0.05),
+    0 28px 50px -18px rgba(59, 124, 255, 0.35);
 }
 
 /* ================================
@@ -1007,10 +1013,10 @@ body,
 
 :root {
   --blue: #3b82f6;
-  --blue-d: #2b4fe0;
-  --violet: #7c5cfa;
-  --ink: #0a0f33;
-  --muted: #5b6385;
+  --blue-d: #2b67e0;
+  --violet: #5c91fa;
+  --ink: #0a1833;
+  --muted: #5b6985;
   --soft: #f5f7fe;
 }
 
@@ -1082,7 +1088,7 @@ body,
   background: linear-gradient(135deg, var(--blue), var(--blue-d));
   color: #fff;
   font: 700 16px var(--display);
-  box-shadow: 0 0 0 8px var(--soft), 0 8px 20px -6px rgba(43, 79, 224, 0.6);
+  box-shadow: 0 0 0 8px var(--soft), 0 8px 20px -6px rgba(43, 103, 224, 0.6);
 }
 
 .step h3 {
@@ -1306,7 +1312,7 @@ body,
 .about-closing span {
   display: block;
   margin-bottom: 8px;
-  font-size: 0.6em;
+  font-size: max(0.6em, 13px);
   font-weight: 500;
   letter-spacing: 0;
   opacity: 0.7;
@@ -1389,8 +1395,8 @@ body,
   padding: clamp(28px, 6vw, 35px);
   text-align: center;
   color: #ffffff;
-  background: linear-gradient(160deg, #0f1b4d 0%, #0a1230 60%);
-  border: 1px solid rgba(224, 228, 245, 0.15);
+  background: linear-gradient(160deg, #0f244d 0%, #0f234c 7.5%, #0e2249 15%, #0e1f45 22.5%, #0d1b3f 30%, #0b1738 37.5%, #0b1434 45%, #0a1331 52.5%, #0a1230 60%);
+  border: 1px solid rgba(224, 231, 245, 0.15);
   border-radius: 28px;
 }
 
@@ -1458,7 +1464,7 @@ body,
   margin: 32px 0 8px;
   background: linear-gradient(90deg,
       transparent,
-      rgba(224, 228, 245, 0.3),
+      rgba(224, 231, 245, 0.3),
       transparent);
 }
 
@@ -1498,7 +1504,7 @@ body,
   .price-badge {
     margin-bottom: 20px;
     padding: 7px 15px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .price-amount {
@@ -1533,7 +1539,7 @@ body,
   align-items: center;
   gap: 14px;
   padding: 13px 0;
-  border-bottom: 1px solid rgba(224, 228, 245, 0.1);
+  border-bottom: 1px solid rgba(224, 231, 245, 0.1);
   color: rgba(255, 255, 255, 0.85);
   font-size: 15px;
   line-height: 1.5;
@@ -1551,7 +1557,7 @@ body,
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2f6bff, #1a3fd1);
+  background: linear-gradient(135deg, #2f6bff 0%, #2e6afe 12.5%, #2c65f9 25%, #295ef2 37.5%, #2555e8 50%, #204cde 62.5%, #1d45d7 75%, #1b40d2 87.5%, #1a3fd1 100%);
   color: #ffffff;
   font-size: 13px;
   font-weight: 700;
@@ -1667,7 +1673,7 @@ body,
 
 .footer {
   background: var(--deep-navy);
-  border-top: 1px solid rgba(224, 228, 245, 0.15);
+  border-top: 1px solid rgba(224, 231, 245, 0.15);
   padding: 34px 0;
 }
 
@@ -1699,7 +1705,7 @@ body,
   display: none;
   align-items: center;
   justify-content: center;
-  background: rgba(5, 10, 48, 0.55);
+  background: rgba(5, 19, 48, 0.55);
   backdrop-filter: blur(6px);
 }
 
@@ -1713,7 +1719,7 @@ body,
   border-radius: 24px;
   padding: 34px;
   text-align: center;
-  box-shadow: 0 30px 90px rgba(5, 10, 48, 0.25);
+  box-shadow: 0 30px 90px rgba(5, 19, 48, 0.25);
   animation: featurePopupIn 0.25s ease;
 }
 
@@ -1799,7 +1805,7 @@ body,
     border: 1px solid var(--light-blue);
     border-top: none;
     border-radius: 0 0 16px 16px;
-    box-shadow: 0 14px 28px rgba(5, 10, 48, 0.12);
+    box-shadow: 0 14px 28px rgba(5, 19, 48, 0.12);
   }
 
   .nav.active {
@@ -1823,6 +1829,7 @@ body,
 
   .hero {
     min-height: calc(100vh - 73px);
+    min-height: calc(100svh - 73px);
     min-height: calc(100svh - 73px);
   }
 
@@ -1886,8 +1893,10 @@ body,
     inset: 0;
     width: 100%;
     height: 100vh;
+    height: 100svh;
     height: 100dvh;
     min-height: 100vh;
+    min-height: 100svh;
     min-height: 100dvh;
     display: flex;
     align-items: center;
@@ -1929,7 +1938,7 @@ body,
 
   .progress-meta {
     gap: 8px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   /* Header and right-side navigation drawer */
@@ -1969,12 +1978,13 @@ body,
     gap: 5px;
     width: min(310px, 86vw);
     height: 100vh;
+    height: 100svh;
     height: 100dvh;
     padding: 85px 20px 24px;
     overflow-x: hidden;
     overflow-y: auto;
     background: #fff;
-    box-shadow: -15px 0 45px rgba(5, 10, 48, 0.18);
+    box-shadow: -15px 0 45px rgba(5, 19, 48, 0.18);
     transform: translateX(100%);
     visibility: hidden;
     pointer-events: none;
@@ -2011,7 +2021,7 @@ body,
     inset: 0;
     z-index: 999;
     display: block;
-    background: rgba(5, 10, 48, 0.45);
+    background: rgba(5, 19, 48, 0.45);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -2028,6 +2038,7 @@ body,
   .hero {
     min-height: calc(100vh - 72px);
     min-height: calc(100svh - 72px);
+    min-height: calc(100svh - 72px);
     padding: 20px 12px;
     overflow: hidden;
   }
@@ -2037,6 +2048,7 @@ body,
     inset: 0;
     width: 100%;
     height: 100vh;
+    height: 100svh;
     height: 100svh;
     object-fit: cover;
     object-position: center;
@@ -2237,7 +2249,7 @@ body,
   .price-badge {
     margin-bottom: 20px;
     padding: 7px 14px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .price-amount {

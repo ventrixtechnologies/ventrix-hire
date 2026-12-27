@@ -1,9 +1,9 @@
  :root {
-     --deep-navy: #050a30;
+     --deep-navy: #051330;
      --electric-blue: #2c83f8;
      --royal-blue: #274cdc;
      --white: #ffffff;
-     --light-blue: #e0e4f5;
+     --light-blue: #e0e7f5;
      --muted: #5b6b85;
      --bg: #f7f9ff;
      --green: #059669;
@@ -11,7 +11,7 @@
      --red: #dc2626;
      --line: var(--light-blue);
      --radius: 24px;
-     --shadow: 0 24px 70px rgba(5, 10, 48, 0.10);
+     --shadow: 0 24px 70px rgba(5, 19, 48, 0.10);
  }
 
  * {
@@ -22,6 +22,7 @@
 
  body {
      min-height: 100vh;
+     min-height: 100svh;
      overflow-x: hidden;
      color: var(--deep-navy);
      font-family: "Inter", sans-serif;
@@ -56,6 +57,7 @@
      position: sticky;
      top: 0;
      height: 100vh;
+     height: 100svh;
      padding: 20px 16px;
      overflow-y: auto;
      background: var(--white);
@@ -119,9 +121,7 @@
  .nav-item.active {
      color: var(--royal-blue);
      font-weight: 600;
-     background: linear-gradient(135deg,
-             rgba(44, 131, 248, 0.12),
-             rgba(39, 76, 220, 0.12));
+     background: linear-gradient(135deg, rgba(44, 131, 248, 0.12) 0%, rgba(44, 129, 247, 0.12) 12.5%, rgba(43, 124, 244, 0.12) 25%, rgba(43, 115, 240, 0.12) 37.5%, rgba(42, 104, 234, 0.12) 50%, rgba(40, 92, 228, 0.12) 62.5%, rgba(40, 83, 224, 0.12) 75%, rgba(39, 78, 221, 0.12) 87.5%, rgba(39, 76, 220, 0.12) 100%);
  }
 
  .nav-icon {
@@ -143,7 +143,7 @@
      padding: 6px 12px;
      margin-bottom: 6px;
      color: var(--muted);
-     font-size: 11px;
+     font-size: 12px;
      letter-spacing: 0.7px;
      text-transform: uppercase;
  }
@@ -256,7 +256,7 @@
      background: var(--white);
      border: 1px solid var(--line);
      border-radius: 18px;
-     box-shadow: 0 20px 55px rgba(5, 10, 48, .18);
+     box-shadow: 0 20px 55px rgba(5, 19, 48, .18);
      overflow: hidden;
      z-index: 100;
      display: none;
@@ -296,7 +296,7 @@
      display: block;
      margin-top: 2px;
      color: var(--muted);
-     font-size: 11px;
+     font-size: 12px;
  }
 
  .profile-divider {
@@ -345,7 +345,7 @@
      background: var(--white);
      border: 1px solid var(--line);
      border-radius: 18px;
-     box-shadow: 0 20px 55px rgba(5, 10, 48, 0.18);
+     box-shadow: 0 20px 55px rgba(5, 19, 48, 0.18);
      overflow: hidden;
      z-index: 100;
      display: none;
@@ -374,7 +374,7 @@
      border: none;
      background: transparent;
      color: var(--electric-blue);
-     font-size: 11px;
+     font-size: 12px;
      font-weight: 600;
      cursor: pointer;
  }
@@ -415,7 +415,7 @@
  .notification-item span {
      display: block;
      color: var(--muted);
-     font-size: 11px;
+     font-size: 12px;
      line-height: 1.45;
  }
 
@@ -423,7 +423,7 @@
      display: block;
      margin-top: 4px;
      color: var(--muted);
-     font-size: 10px;
+     font-size: 12px;
  }
 
  .notification-empty {
@@ -564,7 +564,7 @@
  .stat-label {
      margin-bottom: 6px;
      color: var(--muted);
-     font-size: 11px;
+     font-size: 12px;
      letter-spacing: 0.7px;
      text-transform: uppercase;
  }
@@ -576,7 +576,7 @@
 
  .stat-note {
      color: var(--muted);
-     font-size: 11px;
+     font-size: 12px;
  }
 
  .note-up {
@@ -616,7 +616,7 @@
      background: rgba(44, 131, 248, 0.08);
      border: 1px solid rgba(44, 131, 248, 0.25);
      border-radius: 999px;
-     font-size: 10px;
+     font-size: 12px;
      font-weight: 700;
      text-transform: uppercase;
  }
@@ -640,7 +640,7 @@
 
  .table th {
      color: var(--muted);
-     font-size: 11px;
+     font-size: 12px;
      text-transform: uppercase;
  }
 
@@ -659,7 +659,7 @@
      flex: 0 0 33px;
      border-radius: 50%;
      color: var(--white);
-     font-size: 11px;
+     font-size: 12px;
      font-weight: 700;
      background: linear-gradient(135deg,
              var(--electric-blue),
@@ -673,14 +673,14 @@
 
  .candidate-sub {
      color: var(--muted);
-     font-size: 11px;
+     font-size: 12px;
  }
 
  .pill {
      display: inline-flex;
      padding: 4px 9px;
      border-radius: 999px;
-     font-size: 11px;
+     font-size: 12px;
      font-weight: 700;
      white-space: nowrap;
  }

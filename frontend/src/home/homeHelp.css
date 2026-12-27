@@ -43,7 +43,7 @@
 
 .home-help-fab-ai {
   color: #ffffff;
-  background: linear-gradient(120deg, #2563eb 0%, #347ef3 100%);
+  background: linear-gradient(120deg, #2563eb 0%, #2564eb 12.5%, #2766ec 25%, #296bed 37.5%, #2c70ef 50%, #3076f1 62.5%, #327bf2 75%, #347df3 87.5%, #347ef3 100%);
 }
 
 .home-help-fab-support {
@@ -74,7 +74,7 @@
   justify-content: space-between;
   padding: 14px 16px;
   color: #ffffff;
-  background: linear-gradient(180deg, #07142f 0%, #102650 100%);
+  background: linear-gradient(180deg, #07142f 0%, #071530 12.5%, #081633 25%, #0a1939 37.5%, #0b1d3f 50%, #0d2146 62.5%, #0f244c 75%, #10254f 87.5%, #102650 100%);
 }
 
 .home-help-chat-head strong {
@@ -224,7 +224,7 @@
 .home-help-note {
   margin: 0;
   padding: 2px 12px 10px;
-  font-size: 11px;
+  font-size: 12px;
   color: #94a3b8;
 }
 

@@ -4,6 +4,8 @@ import './index.css'
 import App from './App.jsx'
 import './dashboard-search.css'
 import './dashboard-refresh.css'
+import './polish.css'
+import { startTableStacking } from './utils/stackTables'
 
 
 createRoot(document.getElementById('root')).render(
@@ -11,3 +13,5 @@ createRoot(document.getElementById('root')).render(
     <App />
   </StrictMode>,
 )
+
+startTableStacking()

@@ -11,7 +11,7 @@
 :root {
     --candidate-primary: #3867f4;
     --candidate-primary-dark: #254bd5;
-    --candidate-secondary: #7357f5;
+    --candidate-secondary: #578cf5;
     --candidate-navy: #172344;
 
     --candidate-bg: #f5f7fc;
@@ -50,6 +50,7 @@ body {
 
 .candidates-page .page-wrap {
     min-height: calc(100vh - var(--topbar-h));
+    min-height: calc(100svh - var(--topbar-h));
     padding: 30px 0 65px;
 
     background:
@@ -57,7 +58,7 @@ body {
             rgba(56, 103, 244, .075),
             transparent 350px),
         radial-gradient(circle at 0% 40%,
-            rgba(115, 87, 245, .035),
+            rgba(87, 140, 245, .035),
             transparent 300px),
         var(--candidate-bg);
 }
@@ -81,9 +82,7 @@ body {
     margin-bottom: 25px;
 
     background:
-        linear-gradient(115deg,
-            #ffffff 0%,
-            #f6f8ff 100%);
+        linear-gradient(115deg, #ffffff 0%, #ffffff 12.5%, #fefeff 25%, #fcfdff 37.5%, #fbfcff 50%, #f9faff 62.5%, #f7f9ff 75%, #f6f8ff 87.5%, #f6f8ff 100%);
 
     border: 1px solid var(--candidate-border);
     border-radius: 23px;
@@ -205,7 +204,7 @@ body {
     z-index: 1;
 
     color: var(--candidate-muted);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 750;
     letter-spacing: .8px;
     text-transform: uppercase;
@@ -348,9 +347,7 @@ body {
     margin-bottom: 25px;
 
     background:
-        linear-gradient(145deg,
-            #fff 0%,
-            #f8faff 100%);
+        linear-gradient(145deg, #ffffff 0%, #ffffff 12.5%, #fefeff 25%, #fdfeff 37.5%, #fcfdff 50%, #fafbff 62.5%, #f9fbff 75%, #f8faff 87.5%, #f8faff 100%);
 
     border: 1px solid #e4eafb;
     border-radius: 23px;
@@ -379,7 +376,7 @@ body {
     border: 1px solid #dce7ff;
     border-radius: 30px;
 
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 750;
 }
 
@@ -427,7 +424,7 @@ body {
     border: 1px solid #edf0f7;
     border-radius: 14px;
 
-    box-shadow: 0 4px 13px rgba(5, 10, 48, .025);
+    box-shadow: 0 4px 13px rgba(5, 19, 48, .025);
 
     transition: var(--candidate-transition);
 }
@@ -503,9 +500,7 @@ body {
 
     color: var(--candidate-primary);
 
-    background: linear-gradient(135deg,
-            #edf3ff,
-            #e6eaff);
+    background: linear-gradient(135deg, #edf3ff 0%, #edf3ff 12.5%, #ecf2ff 25%, #ebf2ff 37.5%, #eaf1ff 50%, #e8efff 62.5%, #e7efff 75%, #e6eeff 87.5%, #e6eeff 100%);
 
     border: 1px solid #e0e9ff;
     border-radius: 17px;
@@ -551,7 +546,7 @@ body {
     gap: 10px;
 
     color: var(--candidate-muted);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .candidates-page .meta-row strong {
@@ -576,7 +571,7 @@ body {
     border: 1px solid #e0e9ff;
     border-radius: 8px;
 
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -593,7 +588,7 @@ body {
     min-height: 40px;
 
     border-radius: 10px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 750;
 
     transition: var(--candidate-transition);
@@ -669,9 +664,7 @@ body {
         radial-gradient(circle at 100% 0%,
             rgba(56, 103, 244, .10),
             transparent 35%),
-        linear-gradient(120deg,
-            #fff,
-            #f9fbff);
+        linear-gradient(120deg, #ffffff 0%, #ffffff 12.5%, #fefeff 25%, #fdfeff 37.5%, #fcfdff 50%, #fbfcff 62.5%, #fafcff 75%, #f9fbff 87.5%, #f9fbff 100%);
 
     border: 1px solid var(--candidate-border);
     border-radius: 24px;
@@ -717,9 +710,7 @@ body {
 
     color: var(--candidate-primary);
 
-    background: linear-gradient(135deg,
-            #eaf0ff,
-            #dce7ff);
+    background: linear-gradient(135deg, #eaf0ff 0%, #eaf0ff 12.5%, #e8efff 25%, #e6edff 37.5%, #e3ecff 50%, #e0eaff 62.5%, #dee8ff 75%, #dce7ff 87.5%, #dce7ff 100%);
 
     border: 5px solid #f2f5ff;
     border-radius: 24px;
@@ -834,7 +825,7 @@ body {
     margin-top: 5px;
 
     color: var(--candidate-muted);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.7;
 }
 
@@ -860,9 +851,7 @@ body {
     padding: 18px;
     overflow: hidden;
 
-    background: linear-gradient(145deg,
-            #fff,
-            #f9fbff);
+    background: linear-gradient(145deg, #ffffff 0%, #ffffff 12.5%, #fefeff 25%, #fdfeff 37.5%, #fcfdff 50%, #fbfcff 62.5%, #fafcff 75%, #f9fbff 87.5%, #f9fbff 100%);
 
     border: 1px solid #e9edf5;
     border-radius: 15px;
@@ -889,7 +878,7 @@ body {
 
     color: #8490a5;
 
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 850;
     letter-spacing: .85px;
 
@@ -945,7 +934,7 @@ body {
     border: 1px solid #dce7ff;
     border-radius: 9px;
 
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 750;
 
     transition: var(--candidate-transition);
@@ -976,9 +965,7 @@ body {
 
     padding: 23px;
 
-    background: linear-gradient(135deg,
-            #f0f5ff,
-            #fff);
+    background: linear-gradient(135deg, #f0f5ff 0%, #f0f5ff 12.5%, #f2f6ff 25%, #f4f8ff 37.5%, #f7faff 50%, #fbfcff 62.5%, #fdfeff 75%, #ffffff 87.5%, #ffffff 100%);
 
     border: 1px solid #dce7ff;
     border-radius: 18px;
@@ -1054,9 +1041,7 @@ body {
     gap: 14px;
     padding: 19px;
 
-    background: linear-gradient(135deg,
-            #f0f5ff,
-            #fff);
+    background: linear-gradient(135deg, #f0f5ff 0%, #f0f5ff 12.5%, #f2f6ff 25%, #f4f8ff 37.5%, #f7faff 50%, #fbfcff 62.5%, #fdfeff 75%, #ffffff 87.5%, #ffffff 100%);
 
     border: 1px solid #dce7ff;
     border-radius: 16px;
@@ -1095,7 +1080,7 @@ body {
 
     color: var(--candidate-muted);
 
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.8;
 }
 
@@ -1139,7 +1124,7 @@ body {
     border: 4px solid #e5edff;
     border-radius: 50%;
 
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
 }
 
@@ -1170,7 +1155,7 @@ body {
 
     color: var(--candidate-muted);
 
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.8;
 }
 
@@ -1248,7 +1233,7 @@ body {
 
     border-radius: 10px;
 
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 750;
 
     transition: var(--candidate-transition);
@@ -1282,7 +1267,7 @@ body {
 
     color: var(--candidate-text);
 
-    background: #fafbff;
+    background: #fafcff;
 
     border: 1px solid #e4eaf3;
     border-radius: 11px;
@@ -1451,7 +1436,7 @@ body {
     }
 
     .candidates-page .stat-label {
-        font-size: 9px;
+        font-size: 12px;
     }
 
     .candidates-page .stat-value {
@@ -1483,7 +1468,7 @@ body {
     .candidates-page .status-tab {
         flex-shrink: 0;
         padding: 9px 13px;
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .candidates-page .ai-recommendations {
@@ -1541,7 +1526,7 @@ body {
     }
 
     .candidate-details-page .profile-meta {
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .candidate-details-page .profile-actions {
@@ -1552,7 +1537,7 @@ body {
     .candidate-details-page .profile-actions .btn {
         flex: 1 1 125px;
         padding: 10px;
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .candidate-details-page .content-grid {

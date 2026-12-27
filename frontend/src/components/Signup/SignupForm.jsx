@@ -533,7 +533,7 @@ function SignupForm() {
         } catch (error) {
           showMessage(
             error.message ||
-              "Could not connect to the backend. Check that it is running.",
+              "We couldn't reach VentrixHire. Check your internet connection and try again.",
           );
         } finally {
           submitButton.disabled = false;

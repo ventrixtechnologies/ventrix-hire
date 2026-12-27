@@ -6,8 +6,8 @@
 .settings-page {
     --deep-navy: #17233f;
     --navy: #243452;
-    --electric-blue: #4263eb;
-    --royal-blue: #5b4bdb;
+    --electric-blue: #427aeb;
+    --royal-blue: #4b7bdb;
     --white: #ffffff;
     --light-blue: #e4e9f5;
     --ink: #17233f;
@@ -18,14 +18,14 @@
     --success: #059669;
     --danger: #dc2626;
     --radius: 18px;
-    --shadow: 0 12px 35px rgba(5, 10, 48, 0.055);
+    --shadow: 0 12px 35px rgba(5, 19, 48, 0.055);
 
     min-width: 0;
     color: var(--ink);
     font-family: "Inter", sans-serif;
     background:
-        radial-gradient(850px 460px at 90% -8%, rgba(91, 75, 219, 0.07), transparent 68%),
-        linear-gradient(180deg, #f9faff 0%, var(--bg) 100%);
+        radial-gradient(850px 460px at 90% -8%, rgba(75, 123, 219, 0.07), transparent 68%),
+        linear-gradient(180deg, #f9fbff 0%, var(--bg) 100%);
 }
 
 .settings-page *,
@@ -45,6 +45,7 @@
 
 .settings-page .page-wrap {
     min-height: calc(100vh - 75px);
+    min-height: calc(100svh - 75px);
     padding: 32px 0 65px;
 }
 
@@ -133,7 +134,7 @@
 }
 
 .settings-page .btn-primary:hover {
-    background: linear-gradient(135deg, #176fe7, #1d3cc5);
+    background: linear-gradient(135deg, #176fe7 0%, #176ee6 12.5%, #186ce3 25%, #1967dd 37.5%, #1a62d6 50%, #1b5dcf 62.5%, #1c58c9 75%, #1d56c6 87.5%, #1d55c5 100%);
     box-shadow: 0 9px 22px rgba(44, 131, 248, 0.27);
     transform: translateY(-2px);
 }
@@ -154,12 +155,12 @@
 .settings-page .btn-danger {
     color: #fff;
     border-color: transparent;
-    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    background: linear-gradient(135deg, #ef4444 0%, #ed4343 12.5%, #e83f3f 25%, #df3838 37.5%, #d43030 50%, #c92828 62.5%, #c02121 75%, #bb1d1d 87.5%, #b91c1c 100%);
     box-shadow: 0 5px 14px rgba(220, 38, 38, 0.15);
 }
 
 .settings-page .btn-danger:hover {
-    background: linear-gradient(135deg, #dc2626, #991b1b);
+    background: linear-gradient(135deg, #dc2626 0%, #da2626 12.5%, #d32525 25%, #c82323 37.5%, #bb2121 50%, #ad1e1e 62.5%, #a21c1c 75%, #9b1b1b 87.5%, #991b1b 100%);
     box-shadow: 0 8px 18px rgba(220, 38, 38, 0.23);
     transform: translateY(-2px);
 }
@@ -168,7 +169,7 @@
     min-height: 35px;
     padding: 8px 13px;
     border-radius: 8px;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 /* =====================================================
@@ -212,10 +213,10 @@
 }
 
 .settings-page .tab.active {
-    border-color: #dce2fb;
-    color: #4052d6;
-    background: linear-gradient(135deg, #eff2ff, #edf5ff);
-    box-shadow: 0 3px 9px rgba(66, 99, 235, 0.09);
+    border-color: #dce6fb;
+    color: #4072d6;
+    background: linear-gradient(135deg, #eff4ff 0%, #eff4ff 12.5%, #eff4ff 25%, #eef4ff 37.5%, #eef4ff 50%, #eef5ff 62.5%, #edf5ff 75%, #edf5ff 87.5%, #edf5ff 100%);
+    box-shadow: 0 3px 9px rgba(66, 122, 235, 0.09);
 }
 
 /* =====================================================
@@ -262,7 +263,7 @@
 
 .settings-page .panel-sub {
     color: #8490a7;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.65;
 }
 
@@ -418,7 +419,7 @@
 
 .settings-page .toggle-info span {
     color: #8490a7;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.6;
 }
 
@@ -450,7 +451,7 @@
     height: 20px;
     border-radius: 50%;
     background: #fff;
-    box-shadow: 0 2px 6px rgba(5, 10, 48, 0.18);
+    box-shadow: 0 2px 6px rgba(5, 19, 48, 0.18);
     transition: left 0.22s ease;
 }
 
@@ -500,8 +501,8 @@
     flex: 0 0 46px;
     border: 1px solid #dfe5fb;
     border-radius: 12px;
-    color: #4b5cda;
-    background: linear-gradient(135deg, #eef2ff, #edf7ff);
+    color: #4b7bda;
+    background: linear-gradient(135deg, #eef2ff 0%, #eef2ff 12.5%, #eef3ff 25%, #eef3ff 37.5%, #eef4ff 50%, #edf6ff 62.5%, #edf6ff 75%, #edf7ff 87.5%, #edf7ff 100%);
 }
 
 .settings-page .integration-icon svg,
@@ -533,7 +534,7 @@
 
 .settings-page .integration-name span {
     color: #8490a7;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -675,7 +676,7 @@
         flex: 1;
         min-width: 0;
         padding: 10px 9px;
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .settings-page .tabs {
@@ -694,7 +695,7 @@
     .settings-page .tab {
         flex: 0 0 auto;
         padding: 9px 13px;
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .settings-page .panel {
@@ -765,7 +766,7 @@
     }
 
     .settings-page .toggle-info span {
-        font-size: 10px;
+        font-size: 12px;
     }
 
     .settings-page .integration-row {

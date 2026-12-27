@@ -39,6 +39,7 @@
 
 .interviews-content {
   min-height: 100vh;
+  min-height: 100svh;
   padding: 30px 0 65px;
   color: var(--deep-navy);
   background: var(--bg);
@@ -89,7 +90,7 @@
   background: transparent;
   border: 0;
   font-family: inherit;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -179,7 +180,7 @@
 
 .interviews-content .btn-primary {
   color: #fff;
-  background: linear-gradient(135deg, #3478f6, #245bd4);
+  background: linear-gradient(135deg, #3478f6 0%, #3477f5 12.5%, #3274f2 25%, #2f70ec 37.5%, #2c6ae5 50%, #2963de 62.5%, #265fd8 75%, #245cd5 87.5%, #245bd4 100%);
   box-shadow: 0 5px 15px rgba(52, 120, 246, 0.2);
 }
 
@@ -202,7 +203,7 @@
 .interviews-content .btn-sm {
   min-height: 36px;
   padding: 8px 13px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .interviews-content .btn:disabled {
@@ -255,7 +256,7 @@
   position: relative;
   z-index: 1;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -275,7 +276,7 @@
   z-index: 1;
   margin-top: 8px;
   color: #8b97aa;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -323,7 +324,7 @@
   border-radius: 10px;
   outline: none;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12px;
   transition: 0.2s ease;
 }
 
@@ -350,7 +351,7 @@
   border-radius: 9px;
   outline: none;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
   cursor: pointer;
 }
@@ -392,7 +393,7 @@
   border: 0;
   border-radius: 7px;
   font-family: inherit;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -424,7 +425,7 @@
 .interviews-content .section-description {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .interviews-content .result-count {
@@ -433,7 +434,7 @@
   background: #edf4ff;
   border: 1px solid #d7e5ff;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 750;
   white-space: nowrap;
 }
@@ -491,7 +492,7 @@
   height: 46px;
   flex-shrink: 0;
   color: #fff;
-  background: linear-gradient(135deg, #4289ff, #3156c9);
+  background: linear-gradient(135deg, #4289ff 0%, #4187fd 12.5%, #4082f8 25%, #3d7aef 37.5%, #3a70e4 50%, #3665d9 62.5%, #335dd0 75%, #3258cb 87.5%, #3156c9 100%);
   border-radius: 13px;
   font-family: "Sora", sans-serif;
   font-size: 13px;
@@ -515,7 +516,7 @@
 .interviews-content .interview-candidate-info p {
   margin: 5px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 
@@ -529,7 +530,7 @@
   padding: 6px 10px;
   border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -570,7 +571,7 @@
 .interviews-content .detail-label {
   display: block;
   color: #8b97aa;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.65px;
 }
@@ -623,7 +624,7 @@
   display: block;
   margin-top: 5px;
   color: var(--deep-navy);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -642,7 +643,7 @@
   background: #edf4ff;
   border: 1px solid #d5e4ff;
   border-radius: 9px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 750;
   text-decoration: none;
   transition: 0.2s ease;
@@ -697,7 +698,7 @@
   max-width: 390px;
   margin: 9px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -728,7 +729,7 @@
   display: inline-block;
   margin-bottom: 8px;
   color: var(--electric-blue);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 850;
   letter-spacing: 1.2px;
 }
@@ -745,7 +746,7 @@
 .interviews-content .panel-sub {
   margin: 7px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -759,7 +760,7 @@
   background: #eaf8f1;
   border: 1px solid #c9eddd;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -787,7 +788,7 @@
 
 .interviews-content .field label {
   color: #53617a;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -841,7 +842,7 @@
   padding: 11px 13px;
   margin: 16px 0 0;
   border-radius: 9px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -865,7 +866,7 @@
 .interviews-content .form-hint {
   margin: 12px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* =========================================================
@@ -882,6 +883,7 @@
   width: min(780px, calc(100vw - 32px));
   max-width: 780px;
   max-height: min(88vh, 900px);
+  max-height: min(88svh, 900px);
   padding: 25px;
   margin: 0;
   overflow-y: auto;
@@ -1115,6 +1117,7 @@
   .interviews-content .email-generator-dialog {
     width: calc(100vw - 20px);
     max-height: 94vh;
+    max-height: 94svh;
     padding: 17px;
     border-radius: 16px;
   }
@@ -1159,7 +1162,7 @@
   }
 
   .interviews-content .stat-label {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .interviews-content .stat-value {
@@ -1167,7 +1170,7 @@
   }
 
   .interviews-content .stat-note {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .interviews-content .interview-card {

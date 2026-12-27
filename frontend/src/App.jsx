@@ -28,11 +28,13 @@ import LegacyHtmlRedirect from "./Pages/LegacyHtmlRedirect";
 // Floating AI assistant shown on every recruiter dashboard page.
 import AiAssistant from "./components/AiAssistant/AiAssistant";
 import MetaPixelRouteTracker from "./components/MetaPixelRouteTracker";
+import PageMeta from "./components/PageMeta";
 
 function App() {
   return (
     <BrowserRouter>
       <MetaPixelRouteTracker />
+      <PageMeta />
       <Routes>
         {/* Public Pages */}
         <Route path="/" element={<Home />} />

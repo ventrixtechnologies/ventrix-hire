@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   FALLBACK_PLAN,
-  offerEndLabel,
+  offerDeadline,
   planCurrentPrice,
   planHasLaunchOffer,
   planHasOffer,
@@ -143,7 +143,7 @@ function Pricing() {
           viewport={{ once: true, amount: 0.2 }}
           whileHover={{
             y: -10,
-            boxShadow: "0px 20px 45px rgba(0, 0, 0, 0.15)",
+            boxShadow: "0px 20px 45px rgba(29, 78, 216, 0.28)",
             transition: { duration: 0.3 },
           }}
         >
@@ -159,7 +159,7 @@ function Pricing() {
 
           {offer && (
             <motion.div variants={itemVariants} className="price-offer-note">
-              Offer ends {offerEndLabel(plan)}
+              {offerDeadline(plan)}
             </motion.div>
           )}
 

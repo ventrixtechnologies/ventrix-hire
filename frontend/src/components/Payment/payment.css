@@ -3,18 +3,18 @@
 ========================================== */
 
 :root {
-    --deep-navy: #050a30;
+    --deep-navy: #051330;
     --electric-blue: #2c83f8;
     --royal-blue: #274cdc;
     --white: #ffffff;
-    --light-blue: #e0e4f5;
+    --light-blue: #e0e7f5;
     --muted: #5b6b85;
     --bg: #f7f9ff;
     --green: #059669;
     --red: #dc2626;
     --line: var(--light-blue);
     --radius: 24px;
-    --shadow: 0 24px 70px rgba(5, 10, 48, 0.10);
+    --shadow: 0 24px 70px rgba(5, 19, 48, 0.10);
 }
 
 * {
@@ -25,6 +25,7 @@
 
 body {
     min-height: 100vh;
+    min-height: 100svh;
     overflow-x: hidden;
     color: var(--deep-navy);
     font-family: "Inter", sans-serif;
@@ -104,7 +105,7 @@ select:focus-visible,
     display: block;
     color: var(--muted);
     font-family: "Inter", sans-serif;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -436,7 +437,7 @@ select:focus-visible,
     color: var(--green);
     background: rgba(5, 150, 105, 0.1);
     border: 1px solid rgba(5, 150, 105, 0.25);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
 }

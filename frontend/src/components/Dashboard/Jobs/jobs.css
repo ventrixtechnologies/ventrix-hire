@@ -7,7 +7,7 @@
 ========================================= */
 
 .jobs-page {
-    --jobs-navy: #050a30;
+    --jobs-navy: #051330;
     --jobs-blue: #2c83f8;
     --jobs-royal: #274cdc;
     --jobs-muted: #64748b;
@@ -25,6 +25,7 @@
     margin: 0;
 
     min-height: calc(100vh - 75px);
+    min-height: calc(100svh - 75px);
     padding: 34px 0 65px;
     color: var(--jobs-navy);
     background: transparent;
@@ -199,7 +200,7 @@
     border: 1px solid var(--jobs-line);
     border-radius: 19px;
     background: var(--jobs-white);
-    box-shadow: 0 7px 25px rgba(5, 10, 48, 0.045);
+    box-shadow: 0 7px 25px rgba(5, 19, 48, 0.045);
     transition:
         transform 0.25s ease,
         box-shadow 0.25s ease,
@@ -221,7 +222,7 @@
 .jobs-page .jobs-stat-card:hover {
     transform: translateY(-4px);
     border-color: #cbdcf8;
-    box-shadow: 0 14px 32px rgba(5, 10, 48, 0.085);
+    box-shadow: 0 14px 32px rgba(5, 19, 48, 0.085);
 }
 
 .jobs-page .jobs-stat-icon {
@@ -253,8 +254,8 @@
 }
 
 .jobs-page .applicant-icon {
-    color: #7c3aed;
-    background: #f5f3ff;
+    color: #3a76ed;
+    background: #f3f7ff;
 }
 
 .jobs-page .jobs-stat-card>div:last-child {
@@ -284,7 +285,7 @@
 .jobs-page .jobs-stat-card>div:last-child>span {
     display: block;
     color: #94a3b8;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 /* =========================================
@@ -298,7 +299,7 @@
     border: 1px solid var(--jobs-line);
     border-radius: 22px;
     background: var(--jobs-white);
-    box-shadow: 0 8px 30px rgba(5, 10, 48, 0.045);
+    box-shadow: 0 8px 30px rgba(5, 19, 48, 0.045);
 }
 
 .jobs-page .jobs-section-header {
@@ -359,7 +360,7 @@
 
 .jobs-page .filter-group label {
     color: #475569;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -395,7 +396,7 @@
     color: #dc2626;
     background: #fff7f7;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     transition: 0.2s ease;
@@ -422,7 +423,7 @@
 
 .jobs-page .jobs-table {
     width: 100%;
-    min-width: 950px;
+    min-width: 880px;
     border-collapse: separate;
     border-spacing: 0;
     text-align: left;
@@ -437,7 +438,7 @@
     padding: 15px 14px;
     border-bottom: 1px solid var(--jobs-line);
     color: #64748b;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.65px;
     text-align: left;
@@ -503,7 +504,7 @@
     width: 100%;
     height: 100%;
     color: #64748b;
-    background: linear-gradient(135deg, #eff6ff, #f8fafc);
+    background: linear-gradient(135deg, #eff6ff 0%, #eff6ff 12.5%, #f0f7ff 25%, #f2f7fe 37.5%, #f3f8fe 50%, #f5f9fd 62.5%, #f7f9fc 75%, #f8fafc 87.5%, #f8fafc 100%);
     font-size: 20px;
 }
 
@@ -523,7 +524,7 @@
 .jobs-page .job-company-name {
     margin: 0 0 5px;
     color: #64748b;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
 }
 
@@ -533,7 +534,7 @@
     flex-wrap: wrap;
     gap: 5px;
     color: #94a3b8;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -552,7 +553,7 @@
     padding: 6px 10px;
     border: 1px solid transparent;
     border-radius: 999px;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 800;
     white-space: nowrap;
 }
@@ -592,7 +593,7 @@
     gap: 7px;
     min-width: 100px;
     color: #64748b;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .jobs-page .table-icon {
@@ -605,9 +606,9 @@
     padding: 6px 10px;
     border: 1px solid #e0e7ff;
     border-radius: 8px;
-    color: #4338ca;
-    background: #f5f7ff;
-    font-size: 10px;
+    color: #3869ca;
+    background: #f5f8ff;
+    font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
 }
@@ -622,7 +623,7 @@
     gap: 6px;
     white-space: nowrap;
     color: #64748b;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .jobs-page .applicant-count strong {
@@ -651,7 +652,7 @@
     border: 1px solid transparent;
     border-radius: 8px;
     font-family: inherit;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 800;
     text-decoration: none;
     cursor: pointer;
@@ -710,7 +711,7 @@
     gap: 12px;
     padding: 16px 4px 0;
     color: #94a3b8;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .jobs-page .jobs-table-footer p {
@@ -809,8 +810,8 @@
         radial-gradient(circle at 90% 50%,
             rgba(44, 131, 248, 0.18),
             transparent 32%),
-        linear-gradient(120deg, #07113f, #111f64 65%, #1c3f91);
-    box-shadow: 0 16px 40px rgba(5, 10, 48, 0.13);
+        linear-gradient(120deg, #071a3f, #112d64 65%, #1c3f91);
+    box-shadow: 0 16px 40px rgba(5, 19, 48, 0.13);
     text-align: left;
 }
 
@@ -829,7 +830,7 @@
     border-radius: 999px;
     color: #bfdbfe;
     background: rgba(59, 130, 246, 0.13);
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 1.1px;
 }
@@ -862,7 +863,7 @@
     border-radius: 10px;
     color: #0b1b55;
     background: #ffffff;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     text-decoration: none;
     transition: 0.25s ease;
@@ -894,7 +895,7 @@
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 50%;
     color: #ffffff;
-    background: linear-gradient(135deg, #2c83f8, #274cdc);
+    background: linear-gradient(135deg, #2c83f8 0%, #2c81f7 12.5%, #2b7cf4 25%, #2b73f0 37.5%, #2a68ea 50%, #285ce4 62.5%, #2853e0 75%, #274edd 87.5%, #274cdc 100%);
     box-shadow: 0 0 50px rgba(44, 131, 248, 0.4);
     font-size: 45px;
 }
@@ -1026,11 +1027,11 @@
     }
 
     .jobs-page .jobs-stat-card p {
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .jobs-page .jobs-stat-card>div:last-child>span {
-        font-size: 9px;
+        font-size: 12px;
     }
 
     .jobs-page .jobs-section {

@@ -599,7 +599,7 @@ export default function useAiRecruitment() {
         runScreeningButton.disabled = true;
         setScreeningStatus(
           error.message ||
-            "Could not load your jobs. Check that the backend is running.",
+            "We couldn't load your jobs. Refresh the page to try again.",
         );
       }
     }

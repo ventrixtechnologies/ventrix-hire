@@ -1,0 +1,245 @@
+/* Site-wide finishing rules. Loaded after the other global styles. */
+
+/* Inter is served from our own site because Google Fonts removes Inter's
+   slashed-zero feature. This small file covers the Latin characters. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/InterVariable-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Everything else Inter can draw (such as ₹) comes from the full file, which
+   the browser only downloads when a page needs one of those characters. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2100-218F, U+2190-21FF, U+2200-22FF, U+25A0-25FF;
+}
+
+/* Sora has no slashed zero, so headings borrow Inter's zero only. One face
+   per weight, so they win over the Google faces of the same weight. */
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/InterVariable-latin.woff2") format("woff2");
+  unicode-range: U+0030;
+}
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/InterVariable-latin.woff2") format("woff2");
+  unicode-range: U+0030;
+}
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/InterVariable-latin.woff2") format("woff2");
+  unicode-range: U+0030;
+}
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/InterVariable-latin.woff2") format("woff2");
+  unicode-range: U+0030;
+}
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/InterVariable-latin.woff2") format("woff2");
+  unicode-range: U+0030;
+}
+
+
+/* Nothing scrolls sideways. clip (unlike hidden) keeps sticky headers working. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Slashed zeros, so 0 and O never get mixed up in codes, prices and counts. */
+/* !important because the font shorthand used in many components resets this. */
+*,
+*::before,
+*::after {
+  font-feature-settings: "zero" 1 !important;
+}
+
+/* Quote marks hang outside the text edge (Safari supports this natively). */
+p,
+li,
+blockquote,
+h1,
+h2,
+h3,
+h4 {
+  hanging-punctuation: first allow-end last;
+}
+
+/* Use .hang-quote on an opening quote mark to hang it in every browser. */
+.hang-quote {
+  margin-left: -0.42em;
+}
+
+/* Text highlights reach a little past the words on both sides. */
+mark,
+.vh-mark {
+  padding: 0.05em 0.28em;
+  margin: 0 -0.28em;
+  border-radius: 0.3em;
+  color: inherit;
+  background: #fde68a;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Button labels stay on one line. */
+button,
+a.btn,
+a[class*="btn"],
+a[class*="button"],
+input[type="submit"],
+input[type="button"] {
+  white-space: nowrap;
+}
+
+/* Text selection in the brand hue. */
+::selection {
+  color: #0b1d40;
+  background: #bfdbfe;
+}
+
+/* A table that is wider than its box (every phone, and the narrow side
+   panels on desktop) shows each row as a card, so tables never scroll
+   sideways. src/utils/stackTables.js measures each table and sets
+   data-stack="1", and adds the data-label column names. */
+@media all {
+  table[data-stack="1"] {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  table[data-stack="1"] thead {
+    display: none !important;
+  }
+
+  table[data-stack="1"] tbody,
+  table[data-stack="1"] tr {
+    display: block;
+    width: 100% !important;
+  }
+
+  table[data-stack="1"] tr {
+    margin-bottom: 10px;
+    padding: 4px 14px;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px;
+    background: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(6, 18, 44, 0.05);
+  }
+
+  table[data-stack="1"] td {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 9px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #eef2f7 !important;
+    text-align: right !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  table[data-stack="1"] td:last-child {
+    border-bottom: 0 !important;
+  }
+
+  table[data-stack="1"] td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    max-width: 45%;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    text-align: left;
+  }
+
+  table[data-stack="1"] td[data-label=""] {
+    justify-content: center;
+    text-align: center !important;
+  }
+
+  table[data-stack="1"] td[data-label=""]::before {
+    display: none;
+  }
+
+}
+
+/* Phones: the Settings tabs wrap into a grid instead of scrolling sideways. */
+@media (max-width: 640px) {
+  .settings-page .tabs {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px !important;
+    overflow-x: visible !important;
+  }
+
+  .settings-page .tabs > .tab {
+    justify-content: center;
+    gap: 6px;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* The dashboard pipeline card shares the class name of the home page
+   "How it works" heading and was picking up its centred layout. Line it up
+   with the left edge of the other dashboard cards instead. */
+.workflow-panel .workflow-head {
+  max-width: none;
+  margin: 0 0 18px;
+  text-align: left;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.workflow-panel .workflow-head h2 {
+  margin-bottom: 0;
+  font-size: inherit;
+  letter-spacing: normal;
+}
+
+/* While a table is measured it shows at its normal width. */
+table[data-stack="measure"] {
+  display: table !important;
+}
+
+/* The scroll box around a stacked table no longer needs to scroll. */
+*:has(> table[data-stack="1"]) {
+  overflow-x: visible !important;
+}

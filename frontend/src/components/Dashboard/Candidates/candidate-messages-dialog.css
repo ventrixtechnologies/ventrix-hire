@@ -38,13 +38,13 @@
   justify-content: space-between;
   gap: 20px;
   padding: 22px 26px;
-  background: linear-gradient(115deg, #fff, #f3f6ff);
+  background: linear-gradient(115deg, #ffffff 0%, #ffffff 12.5%, #fdfeff 25%, #fbfcff 37.5%, #f9fbff 50%, #f7f9ff 62.5%, #f5f7ff 75%, #f3f6ff 87.5%, #f3f6ff 100%);
   border-bottom: 1px solid #e7ecf5;
 }
 
 .candidate-messages-eyebrow {
   color: #5470ba;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.1px;
 }
@@ -146,7 +146,7 @@
   color: #3159ce;
   background: #edf3ff;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -165,7 +165,7 @@
   border: 1px solid transparent;
   border-radius: 999px;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -219,7 +219,7 @@
   height: 42px;
   place-items: center;
   color: #3159ce;
-  background: linear-gradient(135deg, #eaf0ff, #dce7ff);
+  background: linear-gradient(135deg, #eaf0ff 0%, #eaf0ff 12.5%, #e8efff 25%, #e6edff 37.5%, #e3ecff 50%, #e0eaff 62.5%, #dee8ff 75%, #dce7ff 87.5%, #dce7ff 100%);
   border-radius: 14px;
   font-size: 12px;
   font-weight: 850;
@@ -251,14 +251,14 @@
 .candidate-conversation-name-row time {
   flex-shrink: 0;
   color: #94a0b2;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .candidate-conversation-preview {
   display: -webkit-box;
   overflow: hidden;
   color: #7a879b;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
@@ -274,7 +274,7 @@
   color: #fff;
   background: #3867f4;
   border-radius: 50%;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -307,7 +307,7 @@
 .candidate-thread-contact span {
   overflow: hidden;
   color: #8490a5;
-  font-size: 11px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -338,7 +338,7 @@
 .candidate-message-bubble.outgoing {
   align-self: flex-end;
   color: #fff;
-  background: linear-gradient(135deg, #3867f4, #4b5ee8);
+  background: linear-gradient(135deg, #3867f4 0%, #3968f4 12.5%, #3a6af2 25%, #3e6ef0 37.5%, #4173ee 50%, #4578ec 62.5%, #497cea 75%, #4a7ee8 87.5%, #4b7fe8 100%);
   border-color: transparent;
   border-radius: 16px 16px 5px 16px;
 }
@@ -355,7 +355,7 @@
   display: block;
   margin-top: 6px;
   color: #98a3b4;
-  font-size: 10px;
+  font-size: 12px;
   text-align: right;
 }
 
@@ -380,7 +380,7 @@
 .candidate-messages-error {
   margin: 0;
   color: #b42318;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -393,7 +393,7 @@
 
 .candidate-message-compose label {
   color: #5f6e86;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 750;
 }
 
@@ -429,7 +429,7 @@
 .candidate-message-send {
   margin-left: auto;
   color: #94a0b2;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .candidate-messages-dialog .btn:disabled {
@@ -504,7 +504,7 @@
 
   .candidate-messages-header p {
     max-width: 210px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .candidate-messages-header-actions > .btn-primary {
@@ -518,7 +518,7 @@
 
   .candidate-thread-header > .btn {
     padding: 7px 9px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .candidate-message-bubble {

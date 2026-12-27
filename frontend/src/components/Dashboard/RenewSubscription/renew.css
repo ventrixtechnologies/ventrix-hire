@@ -6,7 +6,7 @@
     --primary: #2864e8;
     --primary-dark: #174ac5;
     --primary-light: #e8efff;
-    --navy: #080f35;
+    --navy: #081735;
     --text: #101936;
     --muted: #68748a;
     --background: #f5f7fd;
@@ -54,6 +54,7 @@ button {
     display: flex;
     width: 100%;
     min-height: 100vh;
+    min-height: 100svh;
     background: var(--background);
 }
 
@@ -65,6 +66,7 @@ button {
     width: 315px;
     min-width: 315px;
     height: 100vh;
+    height: 100svh;
     position: fixed;
     top: 0;
     left: 0;
@@ -178,6 +180,7 @@ button {
     flex: 1;
     min-width: 0;
     min-height: 100vh;
+    min-height: 100svh;
     margin-left: 315px;
     background: var(--background);
 }
@@ -353,7 +356,7 @@ button {
 
 .primary-btn {
     color: var(--white);
-    background: linear-gradient(110deg, #2583ef, #2451dc);
+    background: linear-gradient(110deg, #2583ef 0%, #2581ee 12.5%, #257ded 25%, #2574e9 37.5%, #256ae6 50%, #2460e2 62.5%, #2457de 75%, #2453dd 87.5%, #2451dc 100%);
     border: none;
     box-shadow: 0 8px 20px rgba(37, 99, 235, 0.17);
 }
@@ -849,6 +852,6 @@ button {
 
     .plan-status {
         padding: 8px 11px;
-        font-size: 11px;
+        font-size: 12px;
     }
 }

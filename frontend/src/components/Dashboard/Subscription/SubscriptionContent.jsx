@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { planHasLaunchOffer, planHasOffer, offerEndLabel } from "../../../utils/launchOffer";
+import { planHasLaunchOffer, planHasOffer, offerDeadline } from "../../../utils/launchOffer";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Check,
@@ -113,6 +113,16 @@ function loadRazorpayScript() {
   }
 
   return razorpayScriptPromise;
+}
+
+// Says how close the plan is to ending, in words, during its final week.
+function planEndsSoonText(endsAt) {
+  const end = new Date(endsAt).getTime();
+  if (Number.isNaN(end) || end <= Date.now()) return "";
+  const days = Math.ceil((end - Date.now()) / 86400000);
+  if (days <= 1) return " Your plan ends today. Renew now to keep your jobs live.";
+  if (days <= 7) return ` Only ${days} days left. Renew now to keep your jobs live.`;
+  return "";
 }
 
 function SubscriptionContent() {
@@ -291,11 +301,11 @@ function SubscriptionContent() {
   const subscriptionDetails = currentPlan
     ? `Active from ${formatDate(
         currentSubscription.starts_at,
-      )} until ${formatDate(currentSubscription.ends_at)}.`
-    : "Choose a plan below. The backend activates it only after verifying successful payment.";
+      )} until ${formatDate(currentSubscription.ends_at)}.${planEndsSoonText(currentSubscription.ends_at)}`
+    : "Choose a plan below. It turns on as soon as your payment is confirmed.";
 
   const subscriptionSubtitle = currentPlan
-    ? "Subscription details from your backend."
+    ? "Your current plan and what it includes."
     : "No active subscription found for your company.";
 
   const subscribeToPlan = async (planId) => {
@@ -356,7 +366,7 @@ function SubscriptionContent() {
 
       if (!order.orderId || !order.keyId) {
         throw new Error(
-          "The backend did not return the Razorpay order details.",
+          "We couldn't start the Razorpay payment. Please try again.",
         );
       }
 
@@ -459,7 +469,7 @@ function SubscriptionContent() {
     } catch (error) {
       showPageMessage(
         error.message ||
-          "Could not start payment. Check that the backend is running.",
+          "We couldn't start the payment. Check your internet connection and try again.",
       );
 
       setPaymentLoading(false);
@@ -573,7 +583,7 @@ function SubscriptionContent() {
       justify-content: space-between;
       gap: 20px;
       padding: 12px 0;
-      border-bottom: 1px solid #ddd;
+      border-bottom: 1px solid #d7dbe3;
     }
     button {
       padding: 10px 16px;
@@ -811,7 +821,7 @@ function SubscriptionContent() {
                     <div className="usage-value">—</div>
 
                     <div className="usage-sub">
-                      Not tracked by the backend yet
+                      Usage count coming soon
                     </div>
                   </div>
 
@@ -841,8 +851,8 @@ function SubscriptionContent() {
                     <div className="panel-title">Available plans</div>
 
                     <div className="panel-sub">
-                      Choose a plan. Payment is verified by the backend before
-                      activation.
+                      Choose a plan. It turns on as soon as your payment is
+                      confirmed.
                     </div>
                   </div>
                 </div>
@@ -900,7 +910,7 @@ function SubscriptionContent() {
                                 </span>
                                 {planHasOffer(plan) && !isCurrent && (
                                   <em className="available-plan-offer">
-                                    Launch offer till {offerEndLabel(plan)}
+                                    Launch offer: {offerDeadline(plan)}
                                   </em>
                                 )}
                               </div>
@@ -998,7 +1008,7 @@ function SubscriptionContent() {
                 </div>
 
                 <div className="panel-sub payment-note" id="paymentNote">
-                  No payment method or future charge is stored by this page.
+                  We never store your card details. Razorpay handles every payment.
                 </div>
               </section>
 

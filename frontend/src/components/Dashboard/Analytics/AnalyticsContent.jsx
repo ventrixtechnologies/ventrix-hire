@@ -176,7 +176,7 @@ function AnalyticsContent() {
 
           setErrorMessage(
             error.message ||
-              "Could not load analytics. Make sure the backend is running, then refresh.",
+              "We couldn't load your analytics. Refresh the page to try again.",
           );
         }
       } finally {
@@ -387,7 +387,7 @@ function AnalyticsContent() {
   const insightTwoText =
     totalApplications && scoredCount < totalApplications
       ? "AI scores are only shown when they have been saved on an application."
-      : "These summaries are calculated from records stored in your backend.";
+      : "These numbers update as candidates apply and move through your hiring steps.";
 
   // -----------------------------------------
   // ROLE PERFORMANCE

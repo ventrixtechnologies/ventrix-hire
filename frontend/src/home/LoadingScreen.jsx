@@ -7,27 +7,23 @@ export default function LoadingScreen({ onFinish }) {
   const finished = useRef(false);
 
   useEffect(() => {
+    // Driven by requestAnimationFrame so the bar moves at the screen's frame rate.
     const duration = 1200; // Total loading duration: 1.2 seconds
-    const intervalTime = 20;
-    const steps = duration / intervalTime;
-    let currentStep = 0;
+    let frame = 0;
+    let start = null;
 
-    const interval = setInterval(() => {
-      currentStep++;
-
+    const tick = (time) => {
+      if (start === null) start = time;
       const nextProgress = Math.min(
-        Math.round((currentStep / steps) * 100),
+        Math.round(((time - start) / duration) * 100),
         100,
       );
+      setProgress((current) => (current === nextProgress ? current : nextProgress));
+      if (nextProgress < 100) frame = requestAnimationFrame(tick);
+    };
 
-      setProgress(nextProgress);
-
-      if (nextProgress >= 100) {
-        clearInterval(interval);
-      }
-    }, intervalTime);
-
-    return () => clearInterval(interval);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {

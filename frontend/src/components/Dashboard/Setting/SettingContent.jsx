@@ -227,7 +227,7 @@ function SettingContent() {
 
           window.alert(
             error.message ||
-              "Could not load your account details. Make sure the backend is running, then refresh this page.",
+              "We couldn't load your account details. Refresh the page to try again.",
           );
         }
       } finally {
@@ -709,8 +709,8 @@ function SettingContent() {
             ))}
 
             <p className="settings-note">
-              Notification preferences are currently stored in this page's React
-              state. A backend endpoint is needed to persist them.
+              These choices aren't saved to your account yet, so they reset when
+              you reload the page. Saving them is coming soon.
             </p>
           </section>
         )}
@@ -787,7 +787,7 @@ function SettingContent() {
                 event.preventDefault();
 
                 window.alert(
-                  "Password update is not connected to the backend yet.",
+                  "Changing your password here is coming soon. For now, use Forgot password on the log in page.",
                 );
               }}
             >
@@ -838,10 +838,10 @@ function SettingContent() {
                 className="btn btn-outline btn-sm"
                 type="button"
                 onClick={() =>
-                  window.alert("2FA is not configured on the backend yet.")
+                  window.alert("Two-step sign-in is already on: we email you a code every time you log in.")
                 }
               >
-                Enable 2FA
+                How it works
               </button>
             </div>
 

@@ -4,8 +4,8 @@
 
 .subscription-page {
     --sub-navy: #17233f;
-    --sub-blue: #4263eb;
-    --sub-royal: #5b4bdb;
+    --sub-blue: #427aeb;
+    --sub-royal: #4b7bdb;
     --sub-muted: #64728a;
     --sub-border: #e2e8f2;
     --sub-bg: #f5f7fc;
@@ -13,15 +13,17 @@
 
     min-width: 0;
     min-height: 100vh;
+    min-height: 100svh;
     background:
-        radial-gradient(850px 460px at 90% -8%, rgba(91, 75, 219, 0.08), transparent 68%),
-        linear-gradient(180deg, #f9faff 0%, var(--sub-bg) 100%);
+        radial-gradient(850px 460px at 90% -8%, rgba(75, 123, 219, 0.08), transparent 68%),
+        linear-gradient(180deg, #f9fbff 0%, var(--sub-bg) 100%);
     color: var(--sub-navy);
 }
 
 .subscription-page .page-wrap {
     width: 100%;
     min-height: 100vh;
+    min-height: 100svh;
     padding: 32px 30px 60px;
 }
 
@@ -301,7 +303,7 @@
     background: #edf4ff;
     border: 1px solid #d5e5ff;
     border-radius: 30px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     white-space: nowrap;
 }
@@ -387,7 +389,7 @@
 
 .subscription-page .usage-label {
     color: var(--sub-muted);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -404,9 +406,9 @@
     width: 34px;
     height: 34px;
     place-items: center;
-    color: #4263eb;
+    color: #427aeb;
     background: #edf1ff;
-    border: 1px solid #e0e6ff;
+    border: 1px solid #e0eaff;
     border-radius: 11px;
 }
 
@@ -417,9 +419,9 @@
 }
 
 .subscription-page .usage-icon-violet {
-    color: #664dd5;
-    background: #f2efff;
-    border-color: #e7e1ff;
+    color: #4d7ad5;
+    background: #eff4ff;
+    border-color: #e1ebff;
 }
 
 .subscription-page .usage-icon-teal {
@@ -440,7 +442,7 @@
 .subscription-page .usage-sub {
     margin-top: 7px;
     color: #8793a8;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.6;
 }
 
@@ -498,7 +500,7 @@
 }
 
 .subscription-page .available-plan-card.current-plan-card {
-    background: linear-gradient(145deg, #f4f8ff, #ffffff);
+    background: linear-gradient(145deg, #f4f8ff 0%, #f4f8ff 12.5%, #f5f9ff 25%, #f7faff 37.5%, #f9fbff 50%, #fcfdff 62.5%, #fefeff 75%, #ffffff 87.5%, #ffffff 100%);
     border-color: #8cb5ff;
     box-shadow: inset 0 0 0 1px rgba(44, 131, 248, 0.08);
 }
@@ -536,7 +538,7 @@
 
 .subscription-page .available-plan-price span {
     color: var(--sub-muted);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0;
 }
@@ -567,7 +569,7 @@
     color: #ffffff;
     background: #16a36b;
     border-radius: 50%;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 800;
 }
 
@@ -589,7 +591,7 @@
     background: #ecfdf5;
     border: 1px solid #c5f0da;
     border-radius: 30px;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 800;
 }
 
@@ -635,7 +637,7 @@
 
 .subscription-page .payment-info span {
     color: var(--sub-muted);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.6;
 }
 
@@ -673,7 +675,7 @@
     padding: 13px 12px;
     color: #64748b;
     border-bottom: 1px solid var(--sub-border);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.4px;
     text-transform: uppercase;
@@ -684,7 +686,7 @@
     padding: 14px 12px;
     color: #536176;
     border-bottom: 1px solid #edf0f6;
-    font-size: 11px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -717,7 +719,7 @@
     align-items: center;
     padding: 5px 9px;
     border-radius: 30px;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 800;
     text-transform: capitalize;
 }
@@ -734,7 +736,7 @@
 
 .subscription-page .invoice-unavailable {
     color: #9aa5b5;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 /* =========================================

@@ -15,7 +15,7 @@
 ========================================= */
 
 .support-page {
-    --sp-navy: #050a30;
+    --sp-navy: #051330;
     --sp-ink: #17213e;
     --sp-muted: #5f6d86;
     --sp-hint: #77849c;
@@ -28,13 +28,14 @@
     --sp-field: #fbfcff;
     --sp-tint: #edf3ff;
     --sp-focus: 0 0 0 4px rgba(44, 131, 248, 0.18);
-    --sp-shadow: 0 1px 3px rgba(5, 10, 48, 0.04), 0 14px 38px rgba(5, 10, 48, 0.07);
-    --sp-shadow-hover: 0 2px 6px rgba(5, 10, 48, 0.05), 0 22px 50px rgba(39, 76, 220, 0.12);
+    --sp-shadow: 0 1px 3px rgba(5, 19, 48, 0.04), 0 14px 38px rgba(5, 19, 48, 0.07);
+    --sp-shadow-hover: 0 2px 6px rgba(5, 19, 48, 0.05), 0 22px 50px rgba(39, 76, 220, 0.12);
     --sp-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
     position: relative;
     width: 100%;
     min-height: 100vh;
+    min-height: 100svh;
     padding: 40px 40px 72px;
     background:
         radial-gradient(1000px 520px at 85% -10%, rgba(44, 131, 248, 0.10), transparent 70%),
@@ -89,7 +90,7 @@
     margin-bottom: 32px;
     padding: 32px 36px 34px;
     overflow: hidden;
-    background: linear-gradient(135deg, #ffffff 0%, #f0f5ff 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 12.5%, #fdfeff 25%, #fbfcff 37.5%, #f8faff 50%, #f4f8ff 62.5%, #f2f6ff 75%, #f0f5ff 87.5%, #f0f5ff 100%);
     border: 1px solid var(--sp-line);
     border-radius: 24px;
     box-shadow: var(--sp-shadow);
@@ -257,7 +258,7 @@
     height: 50px;
     border: 1px solid #d3e1ff;
     border-radius: 15px;
-    background: linear-gradient(135deg, #edf3ff, #dce7ff);
+    background: linear-gradient(135deg, #edf3ff 0%, #ecf3ff 12.5%, #ebf1ff 25%, #e8efff 37.5%, #e5edff 50%, #e1ebff 62.5%, #dee9ff 75%, #dde7ff 87.5%, #dce7ff 100%);
     color: var(--sp-royal);
     font-size: 22px;
     font-weight: 800;
@@ -393,13 +394,13 @@
 }
 
 .support-page .btn-primary {
-    background: linear-gradient(135deg, #2c83f8, #274cdc);
+    background: linear-gradient(135deg, #2c83f8 0%, #2c81f7 12.5%, #2b7cf4 25%, #2b73f0 37.5%, #2a68ea 50%, #285ce4 62.5%, #2853e0 75%, #274edd 87.5%, #274cdc 100%);
     color: #ffffff;
     box-shadow: 0 8px 20px rgba(39, 76, 220, 0.24);
 }
 
 .support-page .btn-primary:hover {
-    background: linear-gradient(135deg, #2170e0, #203fbd);
+    background: linear-gradient(135deg, #2170e0 0%, #216fdf 12.5%, #216cdb 25%, #2168d6 37.5%, #2162cf 50%, #205cc7 62.5%, #2058c2 75%, #2055be 87.5%, #2054bd 100%);
     box-shadow: 0 12px 26px rgba(39, 76, 220, 0.32);
     transform: translateY(-2px);
 }
@@ -498,7 +499,7 @@
     left: 20px;
     width: 2px;
     border-radius: 2px;
-    background: linear-gradient(180deg, #cddcff, rgba(205, 220, 255, 0));
+    background: linear-gradient(180deg, #cddcff 0%, rgba(205, 220, 255, 0.969) 12.5%, rgba(205, 220, 255, 0.871) 25%, rgba(205, 220, 255, 0.707) 37.5%, rgba(205, 220, 255, 0.5) 50%, rgba(205, 220, 255, 0.293) 62.5%, rgba(205, 220, 255, 0.129) 75%, rgba(205, 220, 255, 0.031) 87.5%, rgba(205, 220, 255, 0.0) 100%);
 }
 
 .support-page .support-step {
@@ -550,7 +551,7 @@
     border: 1px solid #d8e5ff;
     border-left: 4px solid var(--sp-blue);
     border-radius: 14px;
-    background: linear-gradient(135deg, #eef4ff, #f7f9ff);
+    background: linear-gradient(135deg, #eef4ff 0%, #eef4ff 12.5%, #eff5ff 25%, #f1f5ff 37.5%, #f2f6ff 50%, #f4f8ff 62.5%, #f6f8ff 75%, #f7f9ff 87.5%, #f7f9ff 100%);
 }
 
 .support-page .support-note strong {

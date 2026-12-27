@@ -769,7 +769,7 @@ function CompanyContent() {
                   <textarea
                     className="form-textarea"
                     id="description"
-                    placeholder="This field is not saved by the backend yet"
+                    placeholder="Coming soon"
                     disabled
                   />
 
