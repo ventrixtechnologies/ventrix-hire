@@ -1221,3 +1221,108 @@
     transition-duration: 0.01ms !important;
   }
 }
+/* =========================================================
+   EMAIL GENERATOR DIALOG: LAYOUT
+   The dialog is the card. The panel inside it scrolls, so the
+   scrollbar stays inside the rounded corners, and the shared
+   panel hover border never appears inside the dialog.
+========================================================= */
+
+.dashboard-layout .interviews-content .email-generator-dialog {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.dashboard-layout .interviews-content .email-generator-panel,
+.dashboard-layout .interviews-content .email-generator-panel:hover {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 28px 32px 26px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.dashboard-layout .interviews-content .email-generator-dialog .panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 0 20px;
+  margin: 0 0 22px;
+  border-bottom: 1px solid #e8edf4;
+}
+
+.dashboard-layout .interviews-content .email-generator-dialog .panel-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dashboard-layout .interviews-content .email-generator-dialog .page-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.dashboard-layout .interviews-content .email-generator-dialog .panel-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.dashboard-layout .interviews-content .email-generator-dialog .panel-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.dashboard-layout .interviews-content .email-generator-dialog .panel-head > .btn {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.dashboard-layout .interviews-content .email-generator-dialog .email-generator-grid {
+  gap: 20px 18px;
+}
+
+.dashboard-layout .interviews-content .email-generator-dialog .field label {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.dashboard-layout .interviews-content .email-generator-dialog .field input,
+.dashboard-layout .interviews-content .email-generator-dialog .field select,
+.dashboard-layout .interviews-content .email-generator-dialog .field textarea {
+  margin: 0;
+  background: #ffffff;
+}
+
+.dashboard-layout .interviews-content .email-generator-dialog .email-actions {
+  margin-top: 22px;
+  padding-top: 20px;
+}
+
+@media (max-width: 640px) {
+  .dashboard-layout .interviews-content .email-generator-panel,
+  .dashboard-layout .interviews-content .email-generator-panel:hover {
+    padding: 20px 18px;
+  }
+
+  .dashboard-layout .interviews-content .email-generator-dialog .panel-title {
+    font-size: 20px;
+  }
+}
