@@ -66,15 +66,12 @@
   font-size: 14px;
 }
 
-/* Number row */
+/* Number row: four small cards with space between them */
 .dash-home .dh-numbers {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
   margin-bottom: 20px;
-  border: 1px solid var(--dh-line);
-  border-radius: 14px;
-  background: #fff;
-  overflow: hidden;
 }
 
 .dash-home .dh-number {
@@ -82,16 +79,16 @@
   flex-direction: column;
   gap: 2px;
   padding: 18px 22px;
+  border: 1px solid var(--dh-line);
+  border-radius: 14px;
+  background: #fff;
   color: inherit;
   text-decoration: none;
-  transition: background-color 0.15s ease;
-}
-
-.dash-home .dh-number + .dh-number {
-  border-left: 1px solid var(--dh-line);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .dash-home .dh-number:hover {
+  border-color: #c7d2e6;
   background: var(--dh-soft);
 }
 
@@ -356,18 +353,11 @@
 
   .dash-home .dh-numbers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .dash-home .dh-number {
     padding: 14px 16px;
-  }
-
-  .dash-home .dh-number:nth-child(3) {
-    border-left: 0;
-  }
-
-  .dash-home .dh-number:nth-child(n + 3) {
-    border-top: 1px solid var(--dh-line);
   }
 
   .dash-home .dh-number strong {

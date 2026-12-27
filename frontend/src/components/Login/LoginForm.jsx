@@ -1,4 +1,5 @@
 import { useCallback, useState, useEffect } from "react";
+import { BarChart3, Eye, EyeOff, Lock, Zap } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import ventrixlogomark from "../../assets/ventrix-logo-mark.png";
 function LoginForm() {
@@ -354,7 +355,7 @@ function LoginForm() {
                       showPassword ? "Hide password" : "Show password"
                     }
                   >
-                    {showPassword ? "🙈" : "👁"}
+                    {showPassword ? <EyeOff size={18} strokeWidth={2} aria-hidden="true" /> : <Eye size={18} strokeWidth={2} aria-hidden="true" />}
                   </button>
                 </div>
               </div>
@@ -419,7 +420,7 @@ function LoginForm() {
         </div>
         <div className="benefits-row">
           <div className="benefit-mini">
-            <div className="benefit-mini-icon">⚡</div>
+            <div className="benefit-mini-icon"><Zap size={22} strokeWidth={2} aria-hidden="true" /></div>
             <div className="benefit-mini-text">
               <strong>AI screening</strong>
               <span>Auto-rank candidates by fit</span>
@@ -427,7 +428,7 @@ function LoginForm() {
           </div>
 
           <div className="benefit-mini">
-            <div className="benefit-mini-icon">📊</div>
+            <div className="benefit-mini-icon"><BarChart3 size={22} strokeWidth={2} aria-hidden="true" /></div>
             <div className="benefit-mini-text">
               <strong>Analytics</strong>
               <span>Track applications &amp; hires</span>
@@ -435,7 +436,7 @@ function LoginForm() {
           </div>
 
           <div className="benefit-mini">
-            <div className="benefit-mini-icon">🔒</div>
+            <div className="benefit-mini-icon"><Lock size={22} strokeWidth={2} aria-hidden="true" /></div>
             <div className="benefit-mini-text">
               <strong>Secure</strong>
               <span>Private company data</span>

@@ -66,17 +66,17 @@
   display: none !important;
 }
 
-/* ---------- Number rows ---------- */
+/* ---------- Number rows: separate small cards with gaps ---------- */
 .dashboard-layout .main-content :is(.stats-grid, .kpi-grid, .jobs-stats-grid) {
   display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)) !important;
-  gap: 0 !important;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) !important;
+  gap: 16px !important;
   margin-bottom: 20px !important;
-  border: 1px solid #e3e8f2 !important;
-  border-radius: 14px !important;
-  background: #fff !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
   box-shadow: none !important;
-  overflow: hidden;
 }
 
 .dashboard-layout .main-content :is(.stat-card, .kpi-card, .jobs-stat-card) {
@@ -88,17 +88,12 @@
   min-height: 0 !important;
   margin: 0 !important;
   padding: 18px 22px !important;
-  border: 0 !important;
-  border-left: 1px solid #e3e8f2 !important;
-  border-radius: 0 !important;
-  background: none !important;
+  border: 1px solid #e3e8f2 !important;
+  border-radius: 14px !important;
+  background: #fff !important;
   box-shadow: none !important;
   transform: none !important;
   overflow: visible !important;
-}
-
-.dashboard-layout .main-content :is(.stat-card, .kpi-card, .jobs-stat-card):first-child {
-  border-left: 0 !important;
 }
 
 .dashboard-layout .main-content :is(.stat-card, .kpi-card, .jobs-stat-card)::before,
@@ -157,26 +152,14 @@
   -webkit-text-fill-color: currentColor !important;
 }
 
-/* The number on the dashboard keeps its own layout. */
-.dashboard-layout .dash-home :is(.dh-number) {
-  border-left: 0;
-}
-
 @media (max-width: 640px) {
   .dashboard-layout .main-content :is(.stats-grid, .kpi-grid, .jobs-stats-grid) {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
   }
 
   .dashboard-layout .main-content :is(.stat-card, .kpi-card, .jobs-stat-card) {
     padding: 14px 16px !important;
-  }
-
-  .dashboard-layout .main-content :is(.stat-card, .kpi-card, .jobs-stat-card):nth-child(odd) {
-    border-left: 0 !important;
-  }
-
-  .dashboard-layout .main-content :is(.stat-card, .kpi-card, .jobs-stat-card):nth-child(n + 3) {
-    border-top: 1px solid #e3e8f2 !important;
   }
 
   .dashboard-layout .main-content :is(.stat-value, .kpi-value),
@@ -236,4 +219,53 @@
     color: #fff;
     box-shadow: none;
   }
+}
+
+/* ---------- Sign up page ---------- */
+.signup-page .benefits-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  width: min(900px, calc(100% - 40px));
+  margin: 24px auto 0;
+}
+
+.signup-page .benefit-mini {
+  min-width: 0;
+}
+
+.signup-page .benefit-mini-icon,
+.login-page .benefit-mini-icon {
+  color: #fff;
+}
+
+.signup-page .form-actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: left;
+}
+
+.signup-page .form-actions input[type="checkbox"] {
+  flex: none;
+  margin-top: 2px;
+}
+
+@media (max-width: 760px) {
+  .signup-page .benefits-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    width: calc(100% - 24px);
+  }
+}
+
+/* ---------- Analytics: space between the insight cards and the note ---------- */
+.dashboard-layout .analytics-static-insight {
+  margin-top: 14px;
+}
+
+.dashboard-layout .analytics-insights-grid {
+  margin-bottom: 18px;
 }

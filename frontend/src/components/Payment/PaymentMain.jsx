@@ -1,4 +1,5 @@
 import usePayment from "./usePayment";
+import { CreditCard, Landmark, Lock, Smartphone } from "lucide-react";
 
 const FIELDS = [
   {
@@ -44,19 +45,19 @@ const FIELDS = [
 const PAYMENT_METHODS = [
   {
     id: "upi",
-    icon: "📱",
+    icon: <Smartphone size={20} strokeWidth={2} aria-hidden="true" />,
     title: "UPI",
     description: "Pay using Google Pay, PhonePe, Paytm, or UPI ID",
   },
   {
     id: "card",
-    icon: "💳",
+    icon: <CreditCard size={20} strokeWidth={2} aria-hidden="true" />,
     title: "Debit or credit card",
     description: "Visa, Mastercard, RuPay, and more",
   },
   {
     id: "netbanking",
-    icon: "🏦",
+    icon: <Landmark size={20} strokeWidth={2} aria-hidden="true" />,
     title: "Net banking",
     description: "Pay securely through your bank account",
   },
@@ -229,7 +230,7 @@ function PaymentMain() {
             </div>
 
             <div className="secure-note">
-              🔒 Your payment information is encrypted and secure.
+              <Lock size={14} strokeWidth={2} aria-hidden="true" /> Your payment information is encrypted and secure.
             </div>
           </aside>
         </section>

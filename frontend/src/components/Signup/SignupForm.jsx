@@ -1,7 +1,12 @@
 import { trackEvent } from "../../utils/metaPixel";
+import { BarChart3, Eye, Lock, Zap } from "lucide-react";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import ventrixlogomark from "../../assets/ventrix-logo-mark.png";
+
+// Static icons swapped in when the password is shown or hidden.
+const EYE_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c4.5 0 8.4 2.7 9.94 6.65a1 1 0 0 1 0 .7 10.8 10.8 0 0 1-1.73 2.96"/><path d="M14.08 14.16a3 3 0 0 1-4.24-4.24"/><path d="M17.48 17.5A10.75 10.75 0 0 1 2.06 12.35a1 1 0 0 1 0-.7 10.79 10.79 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/></svg>';
 
 function SignupForm() {
   const navigate = useNavigate();
@@ -163,7 +168,7 @@ function SignupForm() {
           const isVisible = input.type === "text";
 
           input.type = isVisible ? "password" : "text";
-          toggle.textContent = isVisible ? "👁" : "🙈";
+          toggle.innerHTML = isVisible ? EYE_ICON : EYE_OFF_ICON;
           toggle.title = isVisible ? "Show password" : "Hide password";
 
           toggle.setAttribute(
@@ -698,7 +703,7 @@ function SignupForm() {
                       title="Show password"
                       aria-label="Show password"
                     >
-                      👁
+                      <Eye size={18} strokeWidth={2} aria-hidden="true" />
                     </button>
                   </div>
 
@@ -729,7 +734,7 @@ function SignupForm() {
                       title="Show password"
                       aria-label="Show password"
                     >
-                      👁
+                      <Eye size={18} strokeWidth={2} aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -836,7 +841,7 @@ function SignupForm() {
       {/* Benefits */}
       <div className="benefits-row">
         <div className="benefit-mini fade-in delay-4">
-          <div className="benefit-mini-icon">⚡</div>
+          <div className="benefit-mini-icon"><Zap size={22} strokeWidth={2} aria-hidden="true" /></div>
           <div className="benefit-mini-text">
             <strong>AI screening</strong>
             <span>Auto-rank candidates by fit</span>
@@ -844,7 +849,7 @@ function SignupForm() {
         </div>
 
         <div className="benefit-mini fade-in delay-5">
-          <div className="benefit-mini-icon">📊</div>
+          <div className="benefit-mini-icon"><BarChart3 size={22} strokeWidth={2} aria-hidden="true" /></div>
           <div className="benefit-mini-text">
             <strong>Analytics</strong>
             <span>Track applications &amp; hires</span>
@@ -852,7 +857,7 @@ function SignupForm() {
         </div>
 
         <div className="benefit-mini fade-in delay-6">
-          <div className="benefit-mini-icon">🔒</div>
+          <div className="benefit-mini-icon"><Lock size={22} strokeWidth={2} aria-hidden="true" /></div>
           <div className="benefit-mini-text">
             <strong>Secure</strong>
             <span>Private company data</span>

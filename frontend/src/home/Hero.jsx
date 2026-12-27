@@ -45,7 +45,7 @@ function Hero() {
       <div className="container hero-grid">
         <div className="hero-actions">
           <p onClick={() => navigate("/signup")} className="hero-btn">
-            Create company account ➜
+            Create company account →
           </p>
         </div>
       </div>
