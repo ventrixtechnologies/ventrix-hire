@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./createjob.css";
+import SuggestInput from "../../SuggestInput/SuggestInput";
+import {
+  JOB_TITLE_SUGGESTIONS,
+  LOCATION_SUGGESTIONS,
+} from "../../SuggestInput/suggestions";
 import ventrixLogo from "../../../assets/ventrix-logo-mark.png";
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL || "").replace(/\/+$/, "");
@@ -341,13 +346,13 @@ function CreateJob() {
                   Job title <span className="required">*</span>
                 </label>
 
-                <input
+                <SuggestInput
+                  suggestions={JOB_TITLE_SUGGESTIONS}
                   id="title"
                   name="title"
                   type="text"
                   maxLength={150}
                   required
-                  autoComplete="off"
                   placeholder="e.g. Senior Product Designer"
                   value={formData.title}
                   onChange={handleChange}
@@ -376,13 +381,14 @@ function CreateJob() {
                   Location <span className="required">*</span>
                 </label>
 
-                <input
+                <SuggestInput
+                  suggestions={LOCATION_SUGGESTIONS}
                   id="location"
                   name="location"
                   type="text"
                   maxLength={150}
                   required
-                  placeholder="e.g. Bengaluru, India"
+                  placeholder="e.g. Chennai, Tamil Nadu, India"
                   value={formData.location}
                   onChange={handleChange}
                 />

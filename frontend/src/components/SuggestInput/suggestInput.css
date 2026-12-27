@@ -1,0 +1,38 @@
+.suggest-input {
+  position: relative;
+}
+
+.suggest-input > input {
+  width: 100%;
+}
+
+.suggest-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 40;
+  max-height: 280px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid #e3e8f2;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(6, 18, 44, 0.12);
+}
+
+.suggest-list li {
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: #0b1a33;
+  font-size: 14px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.suggest-list li.is-active {
+  background: #eef3ff;
+  color: #1d4ed8;
+}
