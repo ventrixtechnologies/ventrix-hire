@@ -12,6 +12,7 @@ const emailService = require("./emailService");
 const { Op } = require("sequelize");
 const CompanyInvitation = require("../models/CompanyInvitation");
 const { isOrphanCompany } = require("./orphanCompany");
+const { ensureDemoAccess } = require("./demoAccountService");
 async function register({
   name,
   email,
@@ -333,6 +334,8 @@ async function login({ email, password }) {
     throw error;
   }
 
+  await ensureDemoAccess(user);
+
   if (loginOtpRequired()) {
     await sendOtp(user, LoginOtp, LOGIN_OTP_MINUTES);
 
@@ -580,6 +583,9 @@ async function loginWithGoogle({ email, name, intent, companyName, providerLabel
     isNewUser = true;
   });
 
+  // Demo accounts already have a plan, so they go straight to the dashboard.
+  const isDemo = await ensureDemoAccess(user);
+
   const token = jwt.sign(
     { sub: user.id, role: user.role },
     process.env.JWT_SECRET,
@@ -588,7 +594,7 @@ async function loginWithGoogle({ email, name, intent, companyName, providerLabel
 
   return {
     token,
-    isNewUser,
+    isNewUser: isNewUser && !isDemo,
     user: {
       id: user.id,
       name: user.name,
@@ -684,8 +690,12 @@ async function verifyLoginOtp({ email, code }) {
     invitedSignup = Boolean(usedInvitation);
   }
 
+  // Demo accounts skip payment and company checks after signing up.
+  const isDemo = await ensureDemoAccess(user);
+  const skipPayment = invitedSignup || isDemo;
+
   return {
-    ...(!isSignupOtp || invitedSignup
+    ...(!isSignupOtp || skipPayment
       ? {
           token: jwt.sign(
             { sub: user.id, role: user.role },
@@ -700,7 +710,8 @@ async function verifyLoginOtp({ email, code }) {
       email: user.email,
       role: user.role,
     },
-    ...(isSignupOtp && !invitedSignup
+    ...(isDemo ? { demo: true } : {}),
+    ...(isSignupOtp && !skipPayment
       ? {
           paymentToken: jwt.sign(
             { sub: user.id, role: user.role, purpose: "signup_payment" },

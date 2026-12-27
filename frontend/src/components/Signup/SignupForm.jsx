@@ -527,7 +527,8 @@ function SignupForm() {
 
             stopOtpCountdown();
 
-            navigate("/company-profile", { replace: true });
+            // Demo accounts already have a plan, so they go to the dashboard.
+            navigate(data.demo ? "/dashboard" : "/company-profile", { replace: true });
 
             return;
           }
