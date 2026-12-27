@@ -11,6 +11,7 @@ const PasswordResetOtp = require("../models/PasswordResetOtp");
 const emailService = require("./emailService");
 const { Op } = require("sequelize");
 const CompanyInvitation = require("../models/CompanyInvitation");
+const { isOrphanCompany } = require("./orphanCompany");
 async function register({
   name,
   email,
@@ -113,7 +114,8 @@ async function register({
       where: { email: normalizedEmail },
     });
 
-    if (existingCompany) {
+    // A company left with no users can be taken over by signing up again.
+    if (existingCompany && !(await isOrphanCompany(existingCompany))) {
       const error = new Error(
         "A company account with this email already exists."
       );
@@ -189,14 +191,26 @@ async function register({
     }
 
     if (isRecruiter) {
-      company = await Company.create(
-        {
-          name: normalizedCompanyName,
-          email: normalizedEmail,
-          status: "pending",
-        },
-        { transaction }
-      );
+      const orphan = await Company.findOne({
+        where: { email: normalizedEmail },
+        transaction,
+        lock: transaction.LOCK.UPDATE,
+      });
+      if (orphan && !(await isOrphanCompany(orphan, transaction))) {
+        const error = new Error("A company account with this email already exists.");
+        error.status = 409;
+        throw error;
+      }
+      company = orphan
+        ? await orphan.update({ name: normalizedCompanyName }, { transaction })
+        : await Company.create(
+            {
+              name: normalizedCompanyName,
+              email: normalizedEmail,
+              status: "pending",
+            },
+            { transaction }
+          );
     }
 
     return User.create(
@@ -532,7 +546,8 @@ async function loginWithGoogle({ email, name, intent, companyName, providerLabel
       transaction,
       lock: transaction.LOCK.UPDATE,
     });
-    if (existingCompany) {
+    const orphan = existingCompany && (await isOrphanCompany(existingCompany, transaction));
+    if (existingCompany && !orphan) {
       const error = new Error(
         `A company account with this ${providerLabel} email already exists. Contact support.`
       );
@@ -540,14 +555,17 @@ async function loginWithGoogle({ email, name, intent, companyName, providerLabel
       throw error;
     }
 
-    const company = await Company.create(
-      {
-        name: normalizedCompanyName,
-        email: normalizedEmail,
-        status: "pending",
-      },
-      { transaction }
-    );
+    // A company left with no users is taken over instead of blocking the sign-up.
+    const company = orphan
+      ? await existingCompany.update({ name: normalizedCompanyName }, { transaction })
+      : await Company.create(
+          {
+            name: normalizedCompanyName,
+            email: normalizedEmail,
+            status: "pending",
+          },
+          { transaction }
+        );
     const generatedPassword = crypto.randomBytes(48).toString("hex");
     user = await User.create(
       {
