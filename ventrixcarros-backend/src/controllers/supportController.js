@@ -1,6 +1,17 @@
 
 const SupportQuery = require("../models/SupportQuery");
 const SupportTicket = require("../models/SupportTicket");
+const emailService = require("../services/emailService");
+
+// Where new tickets are emailed, and where customers' replies to the admin go.
+function supportAdminEmail() {
+  return (
+    String(process.env.SUPPORT_ALERT_EMAIL || process.env.VERIFICATION_ALERT_EMAIL || "")
+      .split(",")[0]
+      .trim() || null
+  );
+}
+exports.supportAdminEmail = supportAdminEmail;
 
 // Automatically assign the customer's query to the correct department
 function getDepartment(category, subject, description) {
@@ -95,6 +106,16 @@ exports.createQuery = async (req, res, next) => {
 
     query.ticket_number = ticketNumber;
     await query.save();
+
+    // Tell the admin. A failed email must not lose the ticket, which is already saved.
+    const adminEmail = supportAdminEmail();
+    if (adminEmail) {
+      emailService.sendSupportTicketAlert(adminEmail, query.toJSON()).catch((error) => {
+        console.error("Support ticket alert email failed:", error.message);
+      });
+    } else {
+      console.warn("SUPPORT_ALERT_EMAIL is not set, so no one was emailed about ticket", ticketNumber);
+    }
 
     return res.status(201).json({
       success: true,
@@ -230,6 +251,8 @@ exports.getMyTickets = async (req, res, next) => {
         "department",
         "status",
         "call_notes",
+        "admin_reply",
+        "replied_at",
         "support_ticket_id",
         "created_at",
         "updated_at",
@@ -241,6 +264,50 @@ exports.getMyTickets = async (req, res, next) => {
       success: true,
       tickets,
     });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// Admin reply: email the customer and keep the reply on the ticket.
+exports.replyToQuery = async (req, res, next) => {
+  try {
+    const query = await SupportQuery.findByPk(req.params.id);
+    if (!query) {
+      return res.status(404).json({ success: false, message: "Ticket not found." });
+    }
+    const message = String(req.body?.message || "").trim();
+    if (message.length < 2 || message.length > 5000) {
+      return res.status(400).json({ success: false, message: "Write a reply between 2 and 5000 characters." });
+    }
+    const status = req.body?.status || "contacted";
+    if (!["new", "contacted", "follow_up", "converted", "closed"].includes(status)) {
+      return res.status(400).json({ success: false, message: "Invalid ticket status." });
+    }
+
+    try {
+      await emailService.sendSupportReplyEmail(query.email, {
+        ticketNumber: query.ticket_number || `#${query.id}`,
+        subject: query.subject,
+        name: query.customer_name,
+        message,
+        replyTo: supportAdminEmail(),
+      });
+    } catch (error) {
+      console.error("Support reply email failed:", error.message);
+      return res.status(502).json({ success: false, message: "The reply email could not be sent. Try again." });
+    }
+
+    const now = new Date();
+    const stamp = now.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
+    const history = query.admin_reply ? `${query.admin_reply}\n\n` : "";
+    await query.update({
+      admin_reply: `${history}[${stamp}] ${message}`.slice(-60000),
+      replied_at: now,
+      status,
+    });
+
+    return res.json({ success: true, message: "Reply sent.", query });
   } catch (error) {
     next(error);
   }

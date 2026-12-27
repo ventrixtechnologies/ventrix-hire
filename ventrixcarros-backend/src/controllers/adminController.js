@@ -943,6 +943,64 @@ async function updatePlan(req, res, next) {
   }
 }
 
+// Every job on Ventrix Hire, newest first, with its company and applicant count.
+async function getJobs(req, res, next) {
+  const Application = require("../models/Application");
+  try {
+    const jobs = await Job.findAll({
+      order: [["created_at", "DESC"]],
+      include: [{ model: Company, as: "company", attributes: ["id", "name", "email"], required: false }],
+    });
+    const counts = await Application.findAll({
+      attributes: ["job_id", [sequelize.fn("COUNT", sequelize.col("id")), "count"]],
+      group: ["job_id"],
+      raw: true,
+    });
+    const byJob = Object.fromEntries(counts.map((row) => [row.job_id, Number(row.count)]));
+    res.json({
+      success: true,
+      jobs: jobs.map((job) => ({ ...job.toJSON(), applications_count: byJob[job.id] || 0 })),
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+// Permanently delete a job with its applications, interviews and shortlists.
+async function deleteJob(req, res, next) {
+  const jobId = Number(req.params.id);
+  if (!Number.isInteger(jobId) || jobId <= 0) {
+    return next(createError("Invalid job ID.", 400));
+  }
+  const Application = require("../models/Application");
+  const ApplicationResume = require("../models/ApplicationResume");
+  const ApplicationEmailEvent = require("../models/ApplicationEmailEvent");
+  const transaction = await sequelize.transaction();
+  try {
+    const job = await Job.findByPk(jobId, { transaction, lock: transaction.LOCK.UPDATE });
+    if (!job) {
+      await transaction.rollback();
+      return res.status(404).json({ success: false, message: "Job was not found." });
+    }
+    const applicationIds = (
+      await Application.findAll({ where: { job_id: jobId }, attributes: ["id"], transaction })
+    ).map((row) => row.id);
+    // These tables have no foreign key, so clean them by hand.
+    if (applicationIds.length) {
+      await ApplicationResume.destroy({ where: { application_id: applicationIds }, transaction });
+      await ApplicationEmailEvent.destroy({ where: { application_id: applicationIds }, transaction });
+    }
+    await ApplicationEmailEvent.destroy({ where: { job_id: jobId }, transaction });
+    // Applications, interviews and shortlists go with the job (ON DELETE CASCADE).
+    await job.destroy({ transaction });
+    await transaction.commit();
+    res.json({ success: true, message: "Job deleted.", id: jobId, applications: applicationIds.length });
+  } catch (error) {
+    await transaction.rollback();
+    next(error);
+  }
+}
+
 // Permanently delete a user and everything that belongs to them.
 // Candidates lose their profile, applications, resumes and interviews.
 // Admin accounts cannot be deleted here.
@@ -1015,6 +1073,8 @@ module.exports = {
   addPlan,
   updatePlan,
   deleteUser,
+  getJobs,
+  deleteJob,
   getLogs,
   getSettings,
   updateSettings,

@@ -83,6 +83,15 @@ category: {
       type: DataTypes.INTEGER,
       allowNull: true,
     },
+    // The admin's replies, newest last, and when the last one was sent.
+    admin_reply: {
+      type: DataTypes.TEXT,
+      allowNull: true,
+    },
+    replied_at: {
+      type: DataTypes.DATE,
+      allowNull: true,
+    },
     support_ticket_id: {
       type: DataTypes.INTEGER,
       allowNull: true,

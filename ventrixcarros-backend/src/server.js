@@ -336,6 +336,9 @@ async function start() {
     // Create its table if it is missing (fresh databases, e.g. Docker).
     await require("./models/ApplicationEmailEvent").sync();
     await require("./models/ApplicationResume").sync();
+    if (await require("./services/supportReplyColumns").ensureSupportReplyColumns(sequelize)) {
+      console.log("Added support reply columns.");
+    }
     if (await require("./services/planOfferColumns").ensurePlanOfferColumns(sequelize)) {
       console.log("Added plan offer columns.");
     }

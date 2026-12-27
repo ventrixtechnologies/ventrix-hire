@@ -30,6 +30,7 @@ async function sendEmail({
   text,
   html,
   idempotencyKey,
+  replyTo,
 }) {
   const { apiKey, from } = getResendConfig();
 
@@ -54,6 +55,7 @@ async function sendEmail({
         subject,
         text,
         html,
+        ...(replyTo ? { reply_to: replyTo } : {}),
       }),
     });
   } catch {
@@ -1015,7 +1017,55 @@ async function sendVerificationReviewAlert(email, { companyName, udyamNumber, st
   });
 }
 
+// New support ticket, sent to the admin. Replying in the mail app goes to the customer.
+async function sendSupportTicketAlert(email, q) {
+  const rows = [
+    ["Ticket", q.ticket_number],
+    ["Name", q.customer_name],
+    ["Email", q.email],
+    ["Phone", q.phone_number],
+    ["Company", q.company_name],
+    ["Category", q.category],
+    ["Priority", q.priority],
+  ];
+  await sendEmail({
+    email,
+    replyTo: q.email,
+    subject: `New support ticket ${q.ticket_number}: ${q.subject}`,
+    text:
+      rows.map(([k, v]) => `${k}: ${v || "-"}`).join("\n") +
+      `\n\nSubject: ${q.subject}\n\n${q.description}\n\n` +
+      "Reply from the admin panel under Ventrix Hire > Support, or reply to this email.",
+    html: `
+      <p>A company sent a new support ticket on Ventrix Hire.</p>
+      <table cellpadding="4" style="border-collapse:collapse">
+        ${rows.map(([k, v]) => `<tr><td style="color:#64748b">${k}</td><td><strong>${escapeHTML(v || "-")}</strong></td></tr>`).join("")}
+      </table>
+      <p><strong>${escapeHTML(q.subject)}</strong></p>
+      <p style="white-space:pre-wrap">${escapeHTML(q.description)}</p>
+      <p>Reply from the admin panel under Ventrix Hire &gt; Support, or reply to this email.</p>
+    `,
+  });
+}
+
+// The admin's answer to a support ticket, sent to the customer.
+async function sendSupportReplyEmail(email, { ticketNumber, subject, name, message, replyTo }) {
+  await sendEmail({
+    email,
+    replyTo,
+    subject: `Re: [${ticketNumber}] ${subject}`,
+    text: `Hi ${name || "there"},\n\n${message}\n\nTicket: ${ticketNumber}\nVentrix Hire Support`,
+    html: `
+      <p>Hi ${escapeHTML(name || "there")},</p>
+      <p style="white-space:pre-wrap">${escapeHTML(message)}</p>
+      <p style="color:#64748b">Ticket ${escapeHTML(ticketNumber)} · Ventrix Hire Support</p>
+    `,
+  });
+}
+
 module.exports = {
+  sendSupportTicketAlert,
+  sendSupportReplyEmail,
   sendOtpEmail,
   sendPasswordResetEmail,
   sendCompanyVerificationEmail,
