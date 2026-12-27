@@ -267,6 +267,51 @@ function renderBias(result, value) {
   );
 }
 
+// Skill gap result: summary, matched and missing skills as chips, then suggestions.
+function renderSkillGap(result, value) {
+  result.style.cssText =
+    "display:flex;flex-direction:column;gap:14px;overflow-wrap:anywhere;";
+
+  const summaryBox = document.createElement("div");
+  summaryBox.style.cssText =
+    "padding:16px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;color:#1e3a8a;";
+  addText(summaryBox, "Analysis Summary", "font-size:15px;font-weight:700;margin-bottom:8px;");
+  addText(summaryBox, value.summary || "No summary available.", "font-size:14px;line-height:1.7;");
+  result.appendChild(summaryBox);
+
+  const addChips = (label, items, background, color, emptyText) => {
+    const section = document.createElement("div");
+    addText(section, label, "font-size:13px;font-weight:700;color:#475569;margin-bottom:8px;");
+    const list = document.createElement("div");
+    list.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;";
+    (Array.isArray(items) ? items : []).forEach((item) => {
+      const chip = document.createElement("span");
+      chip.style.cssText =
+        "padding:6px 12px;border-radius:20px;font-size:13px;font-weight:600;background:" +
+        background + ";color:" + color + ";";
+      chip.textContent = String(item);
+      list.appendChild(chip);
+    });
+    if (!list.children.length) {
+      addText(list, emptyText, "font-size:13px;color:#64748b;");
+    }
+    section.appendChild(list);
+    result.appendChild(section);
+  };
+
+  addChips("Matched skills", value.matchedSkills, "#dcfce7", "#166534", "No matched skills found.");
+  addChips("Missing skills", value.missingSkills, "#fee2e2", "#b91c1c", "No missing skills. Great match!");
+
+  const recs = Array.isArray(value.recommendations) ? value.recommendations : [];
+  if (recs.length) {
+    const box = document.createElement("div");
+    box.style.cssText = "padding:14px;border:1px solid #dbe3ef;border-radius:12px;background:#ffffff;";
+    addText(box, "Suggestions", "font-size:13px;font-weight:700;color:#475569;margin-bottom:6px;");
+    recs.forEach((item) => addText(box, "• " + item, "font-size:14px;line-height:1.7;color:#334155;"));
+    result.appendChild(box);
+  }
+}
+
 function renderScreeningResults(container, results) {
   container.replaceChildren();
   container.hidden = false;
@@ -427,6 +472,13 @@ export default function useAiRecruitment() {
         renderOptimizer(result, value);
       } else if (card === cards.interview && Array.isArray(questions)) {
         renderQuestions(result, questions);
+      } else if (
+        card === cards.skillGap &&
+        value &&
+        typeof value === "object" &&
+        (Array.isArray(value.matchedSkills) || Array.isArray(value.missingSkills))
+      ) {
+        renderSkillGap(result, value);
       } else if (
         card === cards.bias &&
         value &&
