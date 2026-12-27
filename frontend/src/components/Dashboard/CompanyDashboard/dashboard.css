@@ -2964,20 +2964,21 @@ aside.sidebar {
     box-shadow: 8px 0 30px rgba(5, 10, 30, 0.14) !important;
 }
 
-/* Brand area: white backing preserves the original multicolour logo */
+/* Brand area: the light logo sits straight on the dark sidebar */
 .account-experience>aside.sidebar .sidebar-brand,
 .dashboard-layout>aside.sidebar .sidebar-brand,
 aside.sidebar .sidebar-brand {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 82px;
-    margin: 0 0 22px;
-    padding: 10px;
-    background: #ffffff !important;
-    border: 1px solid #e5eaf2 !important;
-    border-radius: 14px;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+    min-height: 72px;
+    margin: 0 0 18px;
+    padding: 6px 4px 16px;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 0;
+    box-shadow: none;
 }
 
 .account-experience>aside.sidebar .sidebar-brand img,

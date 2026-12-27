@@ -7,6 +7,7 @@ import AboutUs from "../home/AboutUs";
 import Pricing from "../home/Pricing";
 import FinalCta from "../home/FinalCta";
 import Footer from "../home/Footer";
+import HomeHelp from "../home/HomeHelp";
 function Home() {
   return (
     <>
@@ -19,6 +20,7 @@ function Home() {
       <Pricing />
       <FinalCta />
       <Footer />
+      <HomeHelp />
     </>
   );
 }
