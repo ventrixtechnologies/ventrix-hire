@@ -7,7 +7,7 @@ function SignupFooter() {
           <p>© 2026 VentrixHire. All rights reserved.</p>
           <div className="footer-links">
             <a href="#">Privacy Policy</a>
-            <a href="#">Terms</a>
+            <a href="/terms-and-conditions">Terms</a>
             <a href="#">Support</a>
           </div>
         </div>

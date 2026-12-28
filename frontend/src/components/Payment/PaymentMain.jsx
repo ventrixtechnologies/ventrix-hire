@@ -174,6 +174,14 @@ function PaymentMain() {
                 {buttonLabel}
               </button>
 
+              <p className="payment-terms-note">
+                By paying, you agree to our{" "}
+                <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer">
+                  Terms and Conditions
+                </a>
+                .
+              </p>
+
               <div
                 id="successMessage"
                 className={statusClass}

@@ -37,6 +37,14 @@ const PAGES = {
   "/customer-support": { title: "Customer support | VentrixHire" },
   "/payment": { title: "Choose your plan | VentrixHire" },
   "/verify-company": { title: "Verify your company | VentrixHire" },
+  "/terms-and-conditions": {
+    title: "Terms and Conditions | VentrixHire",
+    description: "Read the VentrixHire Terms and Conditions for employers, recruiters and candidates using our AI recruitment platform.",
+  },
+  "/terms": {
+    title: "Terms and Conditions | VentrixHire",
+    description: "Read the VentrixHire Terms and Conditions for employers, recruiters and candidates using our AI recruitment platform.",
+  },
 };
 
 function setMeta(selector, attribute, value) {

@@ -493,6 +493,19 @@ select:focus-visible,
     font-weight: 700;
 }
 
+.payment-terms-note {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.payment-terms-note a {
+    color: var(--primary, #2563eb);
+    font-weight: 600;
+}
+
 .secure-note {
     display: flex;
     align-items: center;

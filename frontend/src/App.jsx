@@ -23,6 +23,7 @@ import SubscriptionExpiredPage from "./Pages/SubscriptionExpiredPage";
 import JobDetailsDB from "./Pages/JobDetailsDB";
 import JobPosting from "./Pages/JobPosting";
 import RenewSubscription from "./Pages/RenewSubscription";
+import TermsAndConditions from "./Pages/TermsAndConditions";
 // Old links such as /jobs.html open the matching page.
 import LegacyHtmlRedirect from "./Pages/LegacyHtmlRedirect";
 // Floating AI assistant shown on every recruiter dashboard page.
@@ -43,6 +44,8 @@ function App() {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/payment" element={<Payment />} />
         <Route path="/verify-company" element={<VerifyCompany />} />
+        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+        <Route path="/terms" element={<TermsAndConditions />} />
 
         {/* Dashboard */}
         <Route path="/dashboard" element={<Dashboard />} />

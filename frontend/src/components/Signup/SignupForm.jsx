@@ -746,7 +746,10 @@ function SignupForm() {
                 <input type="checkbox" id="terms" name="terms" required />
 
                 <label htmlFor="terms">
-                  I agree to the <a href="#">Terms of Service</a> and{" "}
+                  I agree to the{" "}
+                  <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer">
+                    Terms and Conditions
+                  </a> and{" "}
                   <a href="#">Privacy Policy</a>.
                 </label>
               </div>
