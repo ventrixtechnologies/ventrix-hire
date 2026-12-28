@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { planHasLaunchOffer, planHasOffer, offerDeadline } from "../../../utils/launchOffer";
+import { trackEvent } from "../../../utils/metaPixel";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Check,
@@ -329,6 +330,14 @@ function SubscriptionContent() {
           cache: "no-store",
         });
         setCurrentSubscription(subscriptionData.subscription || null);
+        // Meta needs a value above 0, so send the plan's normal price.
+        const planValue = Number(offerPlan.price) > 0 ? Number(offerPlan.price) : 1;
+        trackEvent("StartTrial", {
+          value: planValue,
+          predicted_ltv: planValue,
+          currency: offerPlan.currency || "INR",
+          content_name: offerPlan.name,
+        });
         sessionStorage.removeItem("ventrixcarrosOnboardingStep");
         sessionStorage.removeItem("ventrixcarrosPendingSignup");
         showPageMessage(
@@ -421,6 +430,11 @@ function SubscriptionContent() {
             }
 
             setCurrentSubscription(subscription);
+            trackEvent("Purchase", {
+              value: Number(order.amount) / 100 || 0,
+              currency: order.currency || "INR",
+              content_name: order.planName,
+            });
 
             showPageMessage(
               "Subscription activated successfully. Redirecting to Dashboard...",
