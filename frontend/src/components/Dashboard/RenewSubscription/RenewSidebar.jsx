@@ -1,6 +1,6 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { CreditCard, LifeBuoy, LogOut } from "lucide-react";
-import ventrixLogo from "../../../assets/ventrix-logo-mark.png";
+import ventrixLogo from "../../../assets/ventrix-logo-light.png";
 
 function SidebarIcon({ icon: Icon }) {
   return (
