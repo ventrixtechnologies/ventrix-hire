@@ -268,8 +268,12 @@ export default function usePayment() {
     if (!track) {
       // Nothing was bought, so nothing is tracked.
     } else if (plan && free) {
+      // Meta needs a value above 0, so send what the plan is worth after the
+      // launch offer (its normal price) as the expected value.
+      const planValue = Number(plan.price) > 0 ? Number(plan.price) : 1;
       trackEvent("StartTrial", {
-        value: 0,
+        value: planValue,
+        predicted_ltv: planValue,
         currency: plan.currency || "INR",
         content_name: plan.name,
       });
