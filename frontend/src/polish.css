@@ -187,6 +187,35 @@ input[type="button"] {
     text-align: left;
   }
 
+  /* Nothing inside a card cell may be wider than the card. */
+  table[data-stack="1"] td > * {
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+
+  /* Cells with a logo, title and details (like Job Details) put the
+     label on top and use the full card width, so text wraps instead of
+     running off the card. */
+  table[data-stack="1"] td:has(> .job-title-cell) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left !important;
+  }
+
+  table[data-stack="1"] td:has(> .job-title-cell)::before {
+    max-width: none;
+  }
+
+  table[data-stack="1"] td > .job-title-cell {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  table[data-stack="1"] .job-title-cell .job-info {
+    flex: 1 1 auto;
+  }
+
   table[data-stack="1"] td[data-label=""] {
     justify-content: center;
     text-align: center !important;
