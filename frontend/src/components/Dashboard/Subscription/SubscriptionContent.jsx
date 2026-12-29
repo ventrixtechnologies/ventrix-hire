@@ -538,7 +538,7 @@ function SubscriptionContent() {
 
     downloadFile(
       csv,
-      "ventrixcarros-billing-history.csv",
+      "ventrixhire-billing-history.csv",
       "text/csv;charset=utf-8",
     );
 
@@ -629,7 +629,7 @@ function SubscriptionContent() {
 
     downloadFile(
       invoiceHtml,
-      `ventrixcarros-invoice-${payment.id}.html`,
+      `ventrixhire-invoice-${payment.id}.html`,
       "text/html;charset=utf-8",
     );
   };

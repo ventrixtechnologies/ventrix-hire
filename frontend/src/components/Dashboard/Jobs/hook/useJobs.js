@@ -21,9 +21,9 @@ export function useJobs() {
   const [error, setError] = useState("");
 
   const [filters, setFilters] = useState({
-    status: "All statuses",
-    location: "All locations",
-    type: "All job types",
+    status: "all",
+    location: "all",
+    type: "all",
   });
 
   const logOut = useCallback(() => {
@@ -125,20 +125,31 @@ export function useJobs() {
     }));
   }, []);
 
+  // Each filter uses the value from its dropdown ("all" means no filter).
+  // Locations come from the jobs themselves, so every option matches a job.
+  const locations = useMemo(() => {
+    const seen = new Map();
+    for (const job of jobs) {
+      const name = String(job.location || "").trim();
+      if (name && !seen.has(name.toLowerCase())) seen.set(name.toLowerCase(), name);
+    }
+    return [...seen.values()].sort((a, b) => a.localeCompare(b));
+  }, [jobs]);
+
   const filteredJobs = useMemo(() => {
-    const status = filters.status.toLowerCase();
-    const location = filters.location.toLowerCase();
-    const type = filters.type.toLowerCase();
+    const status = String(filters.status || "all").toLowerCase();
+    const location = String(filters.location || "all").toLowerCase();
+    const type = String(filters.type || "all").toLowerCase();
 
     return jobs.filter((job) => {
       const jobStatus = String(job.status || "").toLowerCase();
-      const jobLocation = String(job.location || "").toLowerCase();
-      const jobType = formatJobType(job.job_type).toLowerCase();
+      const jobLocation = String(job.location || "").trim().toLowerCase();
+      const jobType = String(job.job_type || "").toLowerCase();
 
       return (
-        (status === "all statuses" || jobStatus === status) &&
-        (location === "all locations" || jobLocation === location) &&
-        (type === "all job types" || jobType === type)
+        (status === "all" || jobStatus === status) &&
+        (location === "all" || jobLocation === location) &&
+        (type === "all" || jobType === type)
       );
     });
   }, [jobs, filters]);
@@ -174,7 +185,7 @@ export function useJobs() {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = "ventrixcarros-jobs.csv";
+    link.download = "ventrixhire-jobs.csv";
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -185,6 +196,7 @@ export function useJobs() {
   return {
     jobs,
     filteredJobs,
+    locations,
     loading,
     error,
     filters,

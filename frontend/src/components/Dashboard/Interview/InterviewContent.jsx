@@ -330,7 +330,7 @@ function InterviewContent() {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = "ventrixcarros-interview-schedule.csv";
+    link.download = "ventrixhire-interview-schedule.csv";
     document.body.appendChild(link);
     link.click();
     link.remove();

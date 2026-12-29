@@ -1257,7 +1257,7 @@ function CandidatesContent() {
       const link = document.createElement("a");
 
       link.href = url;
-      link.download = "ventrixcarros-candidates.csv";
+      link.download = "ventrixhire-candidates.csv";
 
       document.body.appendChild(link);
       link.click();

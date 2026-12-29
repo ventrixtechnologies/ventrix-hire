@@ -33,6 +33,35 @@ function downloadJSON(data, fileName) {
   window.setTimeout(() => URL.revokeObjectURL(fileUrl), 1000);
 }
 
+// CSV version of the export: one row per value, with its place in the data
+// (for example "jobs.0.title"), so it opens cleanly in Excel or Sheets.
+function downloadCSV(data, fileName) {
+  const rows = [["Field", "Value"]];
+  const walk = (value, path) => {
+    if (value && typeof value === "object") {
+      const entries = Array.isArray(value)
+        ? value.map((item, index) => [String(index + 1), item])
+        : Object.entries(value);
+      if (!entries.length) rows.push([path, ""]);
+      for (const [key, item] of entries) walk(item, path ? `${path}.${key}` : key);
+      return;
+    }
+    rows.push([path, value === null || value === undefined ? "" : String(value)]);
+  };
+  walk(data, "");
+  const escape = (cell) => `"${String(cell).replace(/"/g, '""')}"`;
+  const csv = "\uFEFF" + rows.map((row) => row.map(escape).join(",")).join("\r\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const fileUrl = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = fileUrl;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(fileUrl), 1000);
+}
+
 function SettingContent() {
   const navigate = useNavigate();
   const shouldReduceMotion = useReducedMotion();
@@ -64,6 +93,7 @@ function SettingContent() {
   const [requestingCode, setRequestingCode] = useState(false);
   const [verifyingCode, setVerifyingCode] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [exportFormat, setExportFormat] = useState("csv");
 
   const token = localStorage.getItem("ventrixcarrosToken");
 
@@ -376,7 +406,11 @@ function SettingContent() {
 
       const date = new Date().toISOString().slice(0, 10);
 
-      downloadJSON(result.data, `ventrixcarros-account-data-${date}.json`);
+      if (exportFormat === "json") {
+        downloadJSON(result.data, `ventrixhire-account-data-${date}.json`);
+      } else {
+        downloadCSV(result.data, `ventrixhire-account-data-${date}.csv`);
+      }
 
       window.alert("Your account data has been exported successfully.");
     } catch (error) {
@@ -427,6 +461,17 @@ function SettingContent() {
           </div>
 
           <div className="actions-right">
+            <select
+              className="form-select export-format"
+              aria-label="Export file format"
+              value={exportFormat}
+              onChange={(event) => setExportFormat(event.target.value)}
+              disabled={exporting}
+            >
+              <option value="csv">CSV (Excel)</option>
+              <option value="json">JSON</option>
+            </select>
+
             <button
               className="btn btn-outline"
               type="button"
@@ -846,6 +891,17 @@ function SettingContent() {
             </div>
 
             <div className="privacy-actions">
+              <select
+                className="form-select export-format"
+                aria-label="Export file format"
+                value={exportFormat}
+                onChange={(event) => setExportFormat(event.target.value)}
+                disabled={exporting}
+              >
+                <option value="csv">CSV (Excel)</option>
+                <option value="json">JSON</option>
+              </select>
+
               <button
                 className="btn btn-outline"
                 type="button"

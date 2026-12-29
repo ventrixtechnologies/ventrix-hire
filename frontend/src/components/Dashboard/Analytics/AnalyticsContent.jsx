@@ -473,7 +473,7 @@ function AnalyticsContent() {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = `ventrixcarros-analytics-${period}-days.csv`;
+    link.download = `ventrixhire-analytics-${period}-days.csv`;
 
     document.body.appendChild(link);
     link.click();

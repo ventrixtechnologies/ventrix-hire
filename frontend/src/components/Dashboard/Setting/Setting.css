@@ -806,3 +806,13 @@
         transition-duration: 0.01ms !important;
     }
 }
+/* File format picker next to the export buttons */
+.settings-page .form-select.export-format {
+    width: auto;
+    min-width: 132px;
+    flex: 0 0 auto;
+}
+
+.settings-page .privacy-actions {
+    align-items: center;
+}

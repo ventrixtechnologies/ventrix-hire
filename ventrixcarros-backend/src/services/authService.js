@@ -524,7 +524,7 @@ async function loginWithGoogle({ email, name, intent, companyName, providerLabel
 
     if (intent !== "signup") {
       const error = new Error(
-        `No VentrixCarros account uses this ${providerLabel} email. Create an account first.`
+        `No VentrixHire account uses this ${providerLabel} email. Create an account first.`
       );
       error.status = 404;
       throw error;

@@ -122,7 +122,7 @@ app.use(
 app.get("/api/health", (req, res) => {
   res.json({
     success: true,
-    message: "VentrixCarros API is running",
+    message: "VentrixHire API is running",
   });
 });
 

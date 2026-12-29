@@ -14,6 +14,9 @@ function SupportContent() {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Changing the key gives a fresh form after a successful send, so the
+  // browser forgets the fields were touched and drops the red outlines.
+  const [formKey, setFormKey] = useState(0);
 
   const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || window.APP_CONFIG?.API_BASE_URL || "").replace(/\/+$/, "");
 
@@ -93,6 +96,7 @@ function SupportContent() {
         priority: "medium",
         description: "",
       });
+      setFormKey((key) => key + 1);
     } catch (error) {
       setMessage(error.message || "Something went wrong. Please try again.");
       setMessageType("error");
@@ -130,7 +134,7 @@ function SupportContent() {
               </span>
             </div>
 
-            <form id="supportForm" onSubmit={handleSubmit}>
+            <form id="supportForm" key={formKey} onSubmit={handleSubmit}>
               {/* Customer Name */}
               <div className="support-field">
                 <label htmlFor="customerName">Customer name *</label>

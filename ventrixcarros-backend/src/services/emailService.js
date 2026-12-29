@@ -101,14 +101,14 @@ async function sendOtpEmail(email, code, minutes = 1) {
   await sendEmail({
     email,
 
-    subject: "Your VentrixCarros verification code",
+    subject: "Your VentrixHire verification code",
 
     text:
       `Your verification code is ${code}. ` +
       `It expires in ${expiry}.`,
 
     html: `
-      <p>Your VentrixCarros verification code is:</p>
+      <p>Your VentrixHire verification code is:</p>
 
       <p style="font-size:24px;font-weight:bold;letter-spacing:4px">
         ${escapeHTML(code)}
@@ -157,11 +157,11 @@ async function sendCompanyInviteEmail(
     email,
 
     subject:
-      `Invitation to join ${companyName} on VentrixCarros`,
+      `Invitation to join ${companyName} on VentrixHire`,
 
     text:
-      `${companyName} invited you to join its VentrixCarros team.\n\n` +
-      `If you do not have a VentrixCarros account, open the signup page, ` +
+      `${companyName} invited you to join its VentrixHire team.\n\n` +
+      `If you do not have a VentrixHire account, open the signup page, ` +
       `use this email address (${email}), enter the invitation code, and ` +
       `leave the company name blank. The code is ${code} and expires in 24 hours.\n\n` +
       `If you already have a recruiter account that is not linked to a company, ` +
@@ -170,11 +170,11 @@ async function sendCompanyInviteEmail(
     html: `
       <p>
         <strong>${safeCompanyName}</strong> invited you to join
-        its VentrixCarros team.
+        its VentrixHire team.
       </p>
 
       <p>
-        If you do not have a VentrixCarros account, open the
+        If you do not have a VentrixHire account, open the
         signup page, use this email address
         (<strong>${safeEmail}</strong>), enter the invitation
         code, and leave the company name blank.
@@ -213,22 +213,22 @@ async function sendRenewalReminderEmail(
     email,
 
     subject:
-      `${companyName} - Subscription expires in 3 days | VentrixCarros`,
+      `${companyName} - Subscription expires in 3 days | VentrixHire`,
 
     idempotencyKey,
 
     text:
       `Dear ${companyName} Team,\n\n` +
-      `Your VentrixCarros subscription will expire in 3 days.\n\n` +
+      `Your VentrixHire subscription will expire in 3 days.\n\n` +
       `Company Name: ${companyName}\n` +
       `Current Plan: ${planName}\n` +
       `Expiry Date: ${expiryDate}\n\n` +
       `Please renew your subscription before the expiry date ` +
       `to continue accessing our recruitment services without interruption.\n\n` +
-      `Log in to your VentrixCarros account and visit the ` +
+      `Log in to your VentrixHire account and visit the ` +
       `Subscription page to renew.\n\n` +
-      `Thank you for choosing VentrixCarros.\n\n` +
-      `Best regards,\nVentrixCarros Team`,
+      `Thank you for choosing VentrixHire.\n\n` +
+      `Best regards,\nVentrixHire Team`,
 
     html: `
       <div style="
@@ -254,7 +254,7 @@ async function sendRenewalReminderEmail(
           ">
 
             <h1 style="margin:0;font-size:26px;">
-              VentrixCarros
+              VentrixHire
             </h1>
 
             <p style="margin:8px 0 0;color:#cbd5e1;">
@@ -275,7 +275,7 @@ async function sendRenewalReminderEmail(
             </p>
 
             <p>
-              Your VentrixCarros subscription will expire in
+              Your VentrixHire subscription will expire in
               <strong>3 days.</strong>
             </p>
 
@@ -352,18 +352,18 @@ async function sendRenewalReminderEmail(
             </table>
 
             <p style="margin-top:24px;">
-              Log in to your VentrixCarros account and visit
+              Log in to your VentrixHire account and visit
               the <strong>Subscription</strong> page to renew
               your plan.
             </p>
 
             <p>
-              Thank you for choosing VentrixCarros.
+              Thank you for choosing VentrixHire.
             </p>
 
             <p>
               Best regards,<br>
-              <strong>VentrixCarros Team</strong>
+              <strong>VentrixHire Team</strong>
             </p>
 
           </div>
@@ -377,7 +377,7 @@ async function sendRenewalReminderEmail(
             font-size:12px;
           ">
 
-            VentrixCarros | AI-Powered Recruitment Platform
+            VentrixHire | AI-Powered Recruitment Platform
 
             <br><br>
 
@@ -408,21 +408,21 @@ async function sendSubscriptionExpiredEmail(
     email,
 
     subject:
-      `${companyName} - Subscription Expired | VentrixCarros`,
+      `${companyName} - Subscription Expired | VentrixHire`,
 
     idempotencyKey,
 
     text:
       `Dear ${companyName} Team,\n\n` +
-      `Your VentrixCarros subscription has expired.\n\n` +
+      `Your VentrixHire subscription has expired.\n\n` +
       `Company Name: ${companyName}\n` +
       `Expired Plan: ${planName}\n` +
       `Expiry Date: ${expiryDate}\n\n` +
       `Access to subscription-based recruitment features is restricted.\n\n` +
       `Please renew your subscription to restore access to your plan's features.\n\n` +
-      `Log in to your VentrixCarros account and visit the Subscription page to renew.\n\n` +
-      `Thank you for choosing VentrixCarros.\n\n` +
-      `Best regards,\nVentrixCarros Team`,
+      `Log in to your VentrixHire account and visit the Subscription page to renew.\n\n` +
+      `Thank you for choosing VentrixHire.\n\n` +
+      `Best regards,\nVentrixHire Team`,
 
     html: `
       <div style="
@@ -447,7 +447,7 @@ async function sendSubscriptionExpiredEmail(
           ">
 
             <h1 style="margin:0;font-size:26px;">
-              VentrixCarros
+              VentrixHire
             </h1>
 
             <p style="margin:8px 0 0;color:#cbd5e1;">
@@ -467,7 +467,7 @@ async function sendSubscriptionExpiredEmail(
             </p>
 
             <p>
-              Your VentrixCarros subscription has expired.
+              Your VentrixHire subscription has expired.
             </p>
 
             <div style="
@@ -555,19 +555,19 @@ async function sendSubscriptionExpiredEmail(
             </h3>
 
             <ol style="line-height:1.8;">
-              <li>Log in to your VentrixCarros account.</li>
+              <li>Log in to your VentrixHire account.</li>
               <li>Navigate to the Subscription page.</li>
               <li>Select your preferred subscription plan.</li>
               <li>Complete the payment process.</li>
             </ol>
 
             <p>
-              Thank you for choosing VentrixCarros.
+              Thank you for choosing VentrixHire.
             </p>
 
             <p>
               Best regards,<br>
-              <strong>VentrixCarros Team</strong>
+              <strong>VentrixHire Team</strong>
             </p>
 
           </div>
@@ -580,7 +580,7 @@ async function sendSubscriptionExpiredEmail(
             font-size:12px;
           ">
 
-            VentrixCarros | AI-Powered Recruitment Platform
+            VentrixHire | AI-Powered Recruitment Platform
 
             <br><br>
 
@@ -612,7 +612,7 @@ async function sendSubscriptionRenewedEmail(
     email,
 
     subject:
-      `${companyName} - Subscription Payment Successful | VentrixCarros`,
+      `${companyName} - Subscription Payment Successful | VentrixHire`,
 
     idempotencyKey,
 
@@ -624,11 +624,11 @@ async function sendSubscriptionRenewedEmail(
       `Subscription Expiry Date: ${expiryDate}\n` +
       `Payment Status: Successful\n` +
       `Subscription Status: Active\n\n` +
-      `Your VentrixCarros subscription is now active.\n\n` +
+      `Your VentrixHire subscription is now active.\n\n` +
       `You can access the recruitment features included in your subscription plan.\n\n` +
-      `Log in to your VentrixCarros account to view your subscription details and billing history.\n\n` +
-      `Thank you for choosing VentrixCarros.\n\n` +
-      `Best regards,\nVentrixCarros Team`,
+      `Log in to your VentrixHire account to view your subscription details and billing history.\n\n` +
+      `Thank you for choosing VentrixHire.\n\n` +
+      `Best regards,\nVentrixHire Team`,
 
     html: `
       <div style="
@@ -654,7 +654,7 @@ async function sendSubscriptionRenewedEmail(
           ">
 
             <h1 style="margin:0;font-size:26px;">
-              VentrixCarros
+              VentrixHire
             </h1>
 
             <p style="margin:8px 0 0;color:#cbd5e1;">
@@ -692,7 +692,7 @@ async function sendSubscriptionRenewedEmail(
               <strong>Payment Successful</strong>
 
               <p style="margin:8px 0 0;">
-                Your VentrixCarros subscription is now active.
+                Your VentrixHire subscription is now active.
               </p>
 
             </div>
@@ -791,18 +791,18 @@ async function sendSubscriptionRenewedEmail(
             </p>
 
             <p>
-              Log in to your VentrixCarros account to
+              Log in to your VentrixHire account to
               view your subscription details and
               billing history.
             </p>
 
             <p>
-              Thank you for choosing VentrixCarros.
+              Thank you for choosing VentrixHire.
             </p>
 
             <p>
               Best regards,<br>
-              <strong>VentrixCarros Team</strong>
+              <strong>VentrixHire Team</strong>
             </p>
 
           </div>
@@ -816,7 +816,7 @@ async function sendSubscriptionRenewedEmail(
             font-size:12px;
           ">
 
-            VentrixCarros | AI-Powered Recruitment Platform
+            VentrixHire | AI-Powered Recruitment Platform
 
             <br><br>
 

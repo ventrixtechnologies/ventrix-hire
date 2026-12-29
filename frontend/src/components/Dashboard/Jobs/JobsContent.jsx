@@ -162,6 +162,7 @@ function JobsContent() {
   const {
     jobs = [],
     filteredJobs = [],
+    locations = [],
     loading,
     error,
     filters,
@@ -338,12 +339,11 @@ function JobsContent() {
                 onChange={handleFilterChange}
               >
                 <option value="all">All Locations</option>
-                <option value="Remote">Remote</option>
-                <option value="Chennai">Chennai</option>
-                <option value="Bangalore">Bangalore</option>
-                <option value="Hyderabad">Hyderabad</option>
-                <option value="Mumbai">Mumbai</option>
-                <option value="Delhi">Delhi</option>
+                {locations.map((name) => (
+                  <option key={name} value={name.toLowerCase()}>
+                    {name}
+                  </option>
+                ))}
               </select>
             </div>
 
