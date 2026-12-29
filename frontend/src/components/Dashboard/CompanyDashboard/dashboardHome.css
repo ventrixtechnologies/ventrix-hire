@@ -255,12 +255,19 @@
 
 .dash-home .dh-person {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
 }
 
+.dash-home .dh-grid > *,
+.dash-home .dh-card {
+  min-width: 0;
+}
+
 .dash-home .dh-person strong {
+  overflow-wrap: anywhere;
   color: var(--dh-ink);
   font-size: 14px;
   font-weight: 600;
@@ -337,7 +344,7 @@
 
 @media (max-width: 900px) {
   .dash-home .dh-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -387,5 +394,26 @@
 
   .dash-home .dh-card-head {
     flex-wrap: wrap;
+  }
+}
+
+/* The job filter never grows wider than its card, even with long job titles. */
+.dash-home .dh-filter {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dash-home .dh-filter select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .dash-home .dh-filter {
+    flex: 1 1 100%;
+  }
+
+  .dash-home .dh-filter select {
+    width: 100%;
   }
 }

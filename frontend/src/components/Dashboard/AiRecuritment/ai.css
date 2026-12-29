@@ -688,3 +688,11 @@
         width: 100%;
     }
 }
+/* Coloured icon tiles, matching the job portal's AI tools */
+.feature-icon[class*="tone-"] { box-shadow: none; }
+.feature-icon.tone-blue { color: #2563eb; background: linear-gradient(135deg, #eff6ff, #dbeafe); }
+.feature-icon.tone-purple { color: #7c3aed; background: linear-gradient(135deg, #f3e8ff, #ede9fe); }
+.feature-icon.tone-orange { color: #ea580c; background: linear-gradient(135deg, #fff7ed, #ffedd5); }
+.feature-icon.tone-green { color: #059669; background: linear-gradient(135deg, #ecfdf5, #d1fae5); }
+.feature-icon.tone-pink { color: #db2777; background: linear-gradient(135deg, #fdf2f8, #fce7f3); }
+.feature-icon.tone-yellow { color: #ca8a04; background: linear-gradient(135deg, #fefce8, #fef3c7); }

@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./dashboardHome.css";
 
@@ -157,10 +157,6 @@ function DashboardContent({
           <div className="dh-actions">
             <Link to="/analytics" className="dh-link">
               Analytics
-            </Link>
-            <Link to="/job-posting" className="btn btn-primary dh-post">
-              <Plus size={16} aria-hidden="true" />
-              Post a job
             </Link>
           </div>
         </header>

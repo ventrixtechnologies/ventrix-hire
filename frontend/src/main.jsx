@@ -7,6 +7,7 @@ import './dashboard-refresh.css'
 import './polish.css'
 import './calm.css'
 import { startTableStacking } from './utils/stackTables'
+import { startAvatarColors } from './utils/avatarColors'
 
 
 createRoot(document.getElementById('root')).render(
@@ -16,3 +17,4 @@ createRoot(document.getElementById('root')).render(
 )
 
 startTableStacking()
+startAvatarColors();

@@ -272,3 +272,49 @@ table[data-stack="measure"] {
 *:has(> table[data-stack="1"]) {
   overflow-x: visible !important;
 }
+
+/* Phone cards: the candidate cell shows the label on top, then the
+   avatar beside the name and email, using the full card width. */
+@media all {
+  table[data-stack="1"] td:has(> .candidate-cell) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left !important;
+  }
+
+  table[data-stack="1"] td:has(> .candidate-cell)::before {
+    max-width: none;
+  }
+
+  table[data-stack="1"] td > .candidate-cell {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0 !important;
+    text-align: left;
+  }
+
+  table[data-stack="1"] .candidate-cell .candidate-info {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  table[data-stack="1"] .candidate-cell .candidate-name,
+  table[data-stack="1"] .candidate-cell .candidate-sub {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Long names and emails wrap instead of running off the screen. */
+.candidate-name,
+.candidate-sub,
+.candidate-role,
+.interview-candidate-info h3,
+.interview-candidate-info p {
+  overflow-wrap: anywhere;
+}
