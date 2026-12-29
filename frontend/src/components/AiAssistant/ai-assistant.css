@@ -426,41 +426,82 @@
 }
 
 /* Phones: the launcher opens as a full "AI Assistant" pill for 2 seconds on
-   each page, then smoothly shrinks back to the round icon. */
+   each page, then smoothly retracts to the round icon. The label's width
+   animates with a grid track (0fr to 1fr), so it eases to its real width
+   instead of snapping. */
+.ai-assist-fab-label {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+}
+
+.ai-assist-fab-label > .ai-assist-fab-text {
+  min-width: 0;
+  overflow: hidden;
+}
+
 @media (max-width: 640px) {
   .ai-assist-fab {
     width: auto;
     min-width: 44px;
     padding: 0 13px;
     gap: 0;
-    transition: gap 0.45s cubic-bezier(0.16, 1, 0.3, 1), padding 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+    transition:
+      gap 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s,
+      padding 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s,
+      background-color 0.2s ease;
+  }
+
+  .ai-assist-fab .ai-assist-fab-label {
+    grid-template-columns: 0fr;
+    transition: grid-template-columns 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s;
   }
 
   .ai-assist-fab .ai-assist-fab-text {
     position: static;
     width: auto;
     height: auto;
-    max-width: 0;
-    overflow: hidden;
+    max-width: none;
     clip: auto;
     opacity: 0;
+    transform: translateX(-6px);
+    filter: blur(2px);
     white-space: nowrap;
-    transition: max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    transition:
+      opacity 0.3s ease,
+      transform 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+      filter 0.3s ease;
   }
 
+  /* Opening: the pill widens first, then the words fade in. */
   .ai-assist-fab.is-intro {
     gap: 7px;
     padding: 0 16px;
+    transition:
+      gap 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      padding 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.2s ease;
+  }
+
+  .ai-assist-fab.is-intro .ai-assist-fab-label {
+    grid-template-columns: 1fr;
+    transition: grid-template-columns 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .ai-assist-fab.is-intro .ai-assist-fab-text {
-    max-width: 130px;
     opacity: 1;
+    transform: none;
+    filter: none;
+    transition:
+      opacity 0.35s ease 0.15s,
+      transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.15s,
+      filter 0.35s ease 0.15s;
   }
+
 }
 
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
   .ai-assist-fab,
+  .ai-assist-fab .ai-assist-fab-label,
   .ai-assist-fab .ai-assist-fab-text {
     transition: none;
   }

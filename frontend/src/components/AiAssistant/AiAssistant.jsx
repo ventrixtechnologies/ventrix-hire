@@ -384,7 +384,9 @@ function AiAssistant() {
         aria-label="AI Assistant"
       >
         <Sparkles aria-hidden="true" size={18} />
-        <span className="ai-assist-fab-text">AI Assistant</span>
+        <span className="ai-assist-fab-label">
+          <span className="ai-assist-fab-text">AI Assistant</span>
+        </span>
       </button>
 
       {open && <div className="ai-assist-backdrop" onClick={() => setOpen(false)} />}
