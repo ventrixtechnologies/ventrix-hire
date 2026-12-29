@@ -1714,3 +1714,21 @@ body {
 .candidates-page .filters .candidate-search {
     grid-column: 1 / -1;
 }
+
+/* One column (tablets and phones): show the resume first, above the AI
+   candidate analysis, so recruiters can download it straight away. */
+@media (max-width: 1100px) {
+    .candidate-details-page .content-grid {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .candidate-details-page .content-grid > div,
+    .candidate-details-page .content-grid > aside {
+        display: contents;
+    }
+
+    .candidate-details-page .content-grid .resume-panel {
+        order: -1;
+    }
+}

@@ -1599,7 +1599,7 @@ function CondidatesDetailes() {
                   </button>
                 </section>
 
-                <section className="panel reveal-up delay-3">
+                <section className="panel reveal-up delay-3 resume-panel">
                   <div className="panel-head">
                     <div>
                       <h2 className="panel-title">Resume</h2>

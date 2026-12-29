@@ -613,6 +613,21 @@
       .content-grid {
         grid-template-columns: 1fr;
       }
+
+      /* One column: show the resume first, above the AI candidate analysis. */
+      .content-grid {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .content-grid > div,
+      .content-grid > aside {
+        display: contents;
+      }
+
+      .content-grid .resume-panel {
+        order: -1;
+      }
     }
 
     @media (max-width: 700px) {
@@ -960,7 +975,7 @@
             </button>
           </section>
 
-          <section class="panel reveal-up delay-3">
+          <section class="panel reveal-up delay-3 resume-panel">
             <div class="panel-head">
               <div>
                 <h2 class="panel-title">Resume</h2>

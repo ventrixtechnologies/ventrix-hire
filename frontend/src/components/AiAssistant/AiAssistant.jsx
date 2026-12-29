@@ -255,6 +255,15 @@ function AiAssistant() {
   const page = pageFor(pathname);
 
   const [open, setOpen] = useState(false);
+  // On phones the launcher shows "AI Assistant" for 2 seconds when a page
+  // opens, then shrinks back to the round icon.
+  const [intro, setIntro] = useState(true);
+
+  useEffect(() => {
+    setIntro(true);
+    const timer = setTimeout(() => setIntro(false), 2000);
+    return () => clearTimeout(timer);
+  }, [pathname]);
   const [toolKey, setToolKey] = useState(null);
   const [jobs, setJobs] = useState([]);
   const [applications, setApplications] = useState([]);
@@ -368,7 +377,7 @@ function AiAssistant() {
     <>
       <button
         type="button"
-        className={`ai-assist-fab${open ? " is-open" : ""}`}
+        className={`ai-assist-fab${open ? " is-open" : ""}${intro ? " is-intro" : ""}`}
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls="aiAssistantPanel"
