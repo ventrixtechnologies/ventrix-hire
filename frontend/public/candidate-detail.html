@@ -694,6 +694,31 @@
         white-space: nowrap;
       }
     }
+
+    /* Tinted header strip on each card's title area. */
+    .panel,
+    .profile-header {
+      position: relative;
+      isolation: isolate;
+      overflow: clip;
+    }
+
+    .panel > .panel-head:first-child {
+      position: relative;
+    }
+
+    .panel > .panel-head:first-child::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -80px;
+      right: -80px;
+      bottom: -8px;
+      left: -80px;
+      border-bottom: 1px solid #e3e9f6;
+      background: linear-gradient(135deg, #eaf2ff 0%, #f3efff 100%);
+      pointer-events: none;
+    }
   </style>
   <style>
   html {

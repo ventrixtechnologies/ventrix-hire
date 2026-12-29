@@ -1,0 +1,71 @@
+/* Tinted header strip: the top of each card (its title area) gets a soft
+   blue-to-lavender tint, the rest of the card stays white. Used on every
+   page's cards except the dashboard home. */
+:root {
+  --card-strip: linear-gradient(135deg, #eaf2ff 0%, #f3efff 100%);
+  --card-strip-line: #e3e9f6;
+}
+
+/* Cards that have a header block at the top. */
+:where(.panel, .feature-card, .candidate-card, .interview-card, .support-info-card, .support-form-card, .job-posting-card, .insight-card, .usage-card, .preview-detail-card):not(.dash-home *) {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+:where(
+  .panel > .panel-head:first-child,
+  .feature-card > .feature-head:first-child,
+  .candidate-card > .candidate-top:first-child,
+  .interview-card > .interview-card-top:first-child,
+  .support-info-card > .support-card-heading:first-child,
+  .support-form-card > .support-card-heading:first-child,
+  .job-posting-card > .job-posting-card-heading:first-child
+):not(.dash-home *) {
+  position: relative;
+}
+
+:where(
+  .panel > .panel-head:first-child,
+  .feature-card > .feature-head:first-child,
+  .candidate-card > .candidate-top:first-child,
+  .interview-card > .interview-card-top:first-child,
+  .support-info-card > .support-card-heading:first-child,
+  .support-form-card > .support-card-heading:first-child,
+  .job-posting-card > .job-posting-card-heading:first-child
+):not(.dash-home *)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -80px;
+  right: -80px;
+  bottom: -8px;
+  left: -80px;
+  border-bottom: 1px solid var(--card-strip-line);
+  background: var(--card-strip);
+  pointer-events: none;
+}
+
+/* Phone cards made from tables: the first row (job, candidate, etc.) is the
+   tinted strip. */
+table[data-stack="1"]:not(.dash-home *) tr {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+table[data-stack="1"]:not(.dash-home *) td:first-child {
+  position: relative;
+}
+
+table[data-stack="1"]:not(.dash-home *) td:first-child::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -4px;
+  right: -14px;
+  bottom: 0;
+  left: -14px;
+  background: var(--card-strip);
+  pointer-events: none;
+}

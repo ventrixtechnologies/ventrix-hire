@@ -6,6 +6,7 @@ import './dashboard-search.css'
 import './dashboard-refresh.css'
 import './polish.css'
 import './calm.css'
+import './card-tints.css'
 import { startTableStacking } from './utils/stackTables'
 import { startAvatarColors } from './utils/avatarColors'
 
