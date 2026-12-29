@@ -1709,3 +1709,8 @@ body {
   color: #334155;
   line-height: 1.5;
 }
+
+/* Search box sits on its own row above the filters, on every screen size. */
+.candidates-page .filters .candidate-search {
+    grid-column: 1 / -1;
+}

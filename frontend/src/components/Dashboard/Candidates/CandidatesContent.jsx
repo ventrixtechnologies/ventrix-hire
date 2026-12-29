@@ -1553,6 +1553,14 @@ function CandidatesContent() {
           </nav>
 
           <section className="filters reveal-up delay-2">
+            <input
+              id="candidateSearch"
+              className="filter-select candidate-search"
+              type="search"
+              placeholder="Search name, email, role or skill"
+              autoComplete="off"
+              aria-label="Search candidates by name, email, role or skills"
+            />
             <select id="roleFilter" className="filter-select" defaultValue="">
               <option value="">All roles</option>
             </select>
