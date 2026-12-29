@@ -27,12 +27,24 @@ export function avatarColor(text) {
   return PALETTE[hash % PALETTE.length];
 }
 
+// Big profile avatars (the candidate page) use a soft tint of the person's
+// colour with coloured initials, so the header stays calm. Small list
+// avatars keep the solid colour.
+const SOFT = ".large-avatar";
+
 function paint(el) {
   const text = (el.textContent || "").trim();
   if (!text || text === "…" || el.dataset.avatarKey === text) return;
   if (el.querySelector("img")) return;
   const [from, to] = avatarColor(text);
   el.dataset.avatarKey = text;
+  if (el.matches(SOFT)) {
+    el.style.background = `linear-gradient(135deg, ${from}14, ${to}24)`;
+    el.style.color = to;
+    el.style.border = `1px solid ${from}2e`;
+    el.style.boxShadow = "none";
+    return;
+  }
   el.style.background = `linear-gradient(135deg, ${from}, ${to})`;
   el.style.color = "#ffffff";
   el.style.boxShadow = `0 8px 20px ${from}40`;

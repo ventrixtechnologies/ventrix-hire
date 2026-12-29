@@ -955,3 +955,24 @@
         transition-duration: 0.01ms !important;
     }
 }
+/* Uploaded logo fills its box neatly: white background, centred, no
+   coloured edges showing around it. */
+.company-page .logo-preview:has(img),
+.company-page .preview-company-logo:has(img) {
+    position: relative;
+    background: #ffffff;
+}
+
+.company-page .logo-preview img,
+.company-page .preview-company-logo img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 6px;
+    object-fit: contain;
+    object-position: center;
+    background: #ffffff;
+    border-radius: inherit;
+}

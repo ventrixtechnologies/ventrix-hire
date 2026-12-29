@@ -135,10 +135,9 @@ function CompanyContent() {
 
     setLogoPreview(companyData.logo_data || null);
 
-    const colors = {
-      ...DEFAULT_BRAND_COLORS,
-      ...(companyData.brand_colors || {}),
-    };
+    // Custom brand colours are no longer offered, so every company uses the
+    // standard Hire theme.
+    const colors = { ...DEFAULT_BRAND_COLORS };
 
     setBrandColors(colors);
     setBrandDraft(colors);
@@ -789,17 +788,8 @@ function CompanyContent() {
               <div className="panel-head">
                 <div>
                   <div className="panel-title">Branding</div>
-                  <div className="panel-sub">Logo and brand colors</div>
+                  <div className="panel-sub">Company logo</div>
                 </div>
-
-                <button
-                  className="btn btn-outline btn-sm"
-                  type="button"
-                  onClick={resetBranding}
-                  disabled={!company || brandingSaving}
-                >
-                  Reset to default
-                </button>
               </div>
 
               {/* LOGO */}
@@ -853,105 +843,6 @@ function CompanyContent() {
                     PNG, JPG, or WebP. Maximum file size: 250 KB.
                   </p>
                 </div>
-              </div>
-
-              {/* BRAND COLORS */}
-
-              <div className="brand-color-section">
-                <div className="branding-heading">Brand colors</div>
-
-                <div className="brand-colors">
-                  {[
-                    ["primary", "Primary"],
-                    ["secondary", "Secondary"],
-                    ["accent", "Accent"],
-                    ["dark", "Dark"],
-                  ].map(([key, label]) => (
-                    <div className="brand-color-item" key={key}>
-                      <div
-                        className="color-swatch"
-                        style={{ background: brandColors[key] }}
-                        title={`${label}: ${brandColors[key]}`}
-                      />
-                      <span>{label}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="branding-actions">
-                  <button
-                    className="btn btn-outline btn-sm"
-                    type="button"
-                    onClick={openColorEditor}
-                    disabled={!company || brandingSaving}
-                  >
-                    Edit colors
-                  </button>
-
-                  <button
-                    className="btn btn-outline btn-sm"
-                    type="button"
-                    onClick={useDefaultTheme}
-                    disabled={!company || brandingSaving}
-                  >
-                    Use default theme
-                  </button>
-                </div>
-
-                {/* COLOR EDITOR */}
-
-                {showColorEditor && (
-                  <div className="brand-color-editor">
-                    <div className="brand-color-editor-heading">
-                      Customize brand colors
-                      <span>Choose your company's color palette.</span>
-                    </div>
-
-                    <div className="brand-color-input-grid">
-                      {[
-                        ["primary", "Primary"],
-                        ["secondary", "Secondary"],
-                        ["accent", "Accent"],
-                        ["dark", "Dark"],
-                      ].map(([key, label]) => (
-                        <label className="form-label" key={key}>
-                          {label}
-
-                          <div className="color-input-control">
-                            <input
-                              type="color"
-                              name={key}
-                              value={brandDraft[key]}
-                              onChange={handleBrandColorChange}
-                            />
-
-                            <span>{brandDraft[key].toUpperCase()}</span>
-                          </div>
-                        </label>
-                      ))}
-                    </div>
-
-                    <div className="branding-actions editor-actions">
-                      <button
-                        className="btn btn-primary btn-sm"
-                        type="button"
-                        onClick={saveBrandColors}
-                        disabled={brandingSaving}
-                      >
-                        {brandingSaving ? "Saving..." : "Save colors"}
-                      </button>
-
-                      <button
-                        className="btn btn-outline btn-sm"
-                        type="button"
-                        onClick={cancelBrandColors}
-                        disabled={brandingSaving}
-                      >
-                        Cancel
-                      </button>
-                    </div>
-                  </div>
-                )}
               </div>
 
               {/* INFORMATION NOTICE */}
