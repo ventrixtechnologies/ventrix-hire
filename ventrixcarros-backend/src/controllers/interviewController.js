@@ -2,7 +2,7 @@ const interviewService = require("../services/interviewService");
 
 async function scheduleInterview(req, res, next) {
   try {
-    const interview = await interviewService.scheduleInterview(
+    const { interview, emailSent } = await interviewService.scheduleInterview(
       req.user.id,
       Number(req.params.applicationId),
       req.body
@@ -10,7 +10,10 @@ async function scheduleInterview(req, res, next) {
 
     res.status(201).json({
       success: true,
-      message: "Interview scheduled.",
+      message: emailSent
+        ? "Interview scheduled. The candidate was emailed the details."
+        : "Interview scheduled, but the email to the candidate could not be sent. Share the details with them directly.",
+      emailSent,
       interview,
     });
   } catch (error) {

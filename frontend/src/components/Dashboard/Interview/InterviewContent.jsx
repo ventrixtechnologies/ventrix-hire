@@ -141,27 +141,36 @@ function InterviewContent() {
     setFormMessage("");
     setFormError(false);
 
-    if (
-      formValues.mode === "online" &&
-      formValues.meetingLink.trim() &&
-      !/^https?:\/\/.+/i.test(formValues.meetingLink.trim())
-    ) {
-      setFormError(true);
-      setFormMessage("Please enter a valid meeting URL.");
-      return;
+    // Links copied from the Google Meet app often leave out "https://".
+    let meetingLink = formValues.meetingLink.trim();
+    if (meetingLink && !/^https?:\/\//i.test(meetingLink)) {
+      meetingLink = `https://${meetingLink}`;
+    }
+    if (formValues.mode === "online" && meetingLink) {
+      let validLink = false;
+      try {
+        validLink = Boolean(new URL(meetingLink).hostname.includes("."));
+      } catch {
+        validLink = false;
+      }
+      if (!validLink) {
+        setFormError(true);
+        setFormMessage("Please enter a valid meeting link, such as https://meet.google.com/abc-defg-hij.");
+        return;
+      }
     }
 
     try {
-      await scheduleInterview(formValues.applicationId, {
+      const result = await scheduleInterview(formValues.applicationId, {
         interviewer: formValues.interviewer.trim(),
         interview_date: formValues.date,
-        interview_time: formValues.time,
+        interview_time: String(formValues.time || "").slice(0, 5),
         mode: formValues.mode,
-        meeting_link:
-          formValues.mode === "online" ? formValues.meetingLink.trim() : "",
+        meeting_link: formValues.mode === "online" ? meetingLink : "",
       });
 
-      setFormMessage("Interview scheduled successfully.");
+      setFormError(result?.emailSent === false);
+      setFormMessage(result?.message || "Interview scheduled successfully.");
       setFormValues({
         applicationId: "",
         interviewer: "",
@@ -677,8 +686,11 @@ function InterviewContent() {
                 <label htmlFor="meetingLink">Meeting link (online only)</label>
                 <input
                   id="meetingLink"
-                  type="url"
-                  placeholder="https://..."
+                  type="text"
+                  inputMode="url"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  placeholder="meet.google.com/abc-defg-hij"
                   disabled={formValues.mode !== "online"}
                   required={formValues.mode === "online"}
                   value={formValues.meetingLink}

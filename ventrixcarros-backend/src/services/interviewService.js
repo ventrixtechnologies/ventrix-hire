@@ -5,7 +5,7 @@ const Candidate = require("../models/Candidate");
 const Company = require("../models/Company");
 const Job = require("../models/Job");
 const Shortlist = require("../models/Shortlist");
-const { sendRecruiterComposedEmail } = require("./emailService");
+const { sendRecruiterComposedEmail, sendInterviewScheduledEmail } = require("./emailService");
 
 async function scheduleInterview(userId, applicationId, interviewData) {
   const user = await User.findByPk(userId);
@@ -42,7 +42,7 @@ if (!shortlistEntry) {
   throw error;
 }
 
-  return Interview.create({
+  const interview = await Interview.create({
     application_id: application.id,
     candidate_id: application.candidate_id,
     company_id: application.company_id,
@@ -52,6 +52,35 @@ if (!shortlistEntry) {
     mode: interviewData.mode,
     meeting_link: interviewData.meeting_link?.trim() || null,
   });
+
+  // Email the candidate the details and the meeting link. The interview stays
+  // scheduled even if the email fails; the recruiter is told either way.
+  let emailSent = false;
+  try {
+    const [candidate, job, company] = await Promise.all([
+      Candidate.findByPk(application.candidate_id, { attributes: ["name", "email"] }),
+      Job.findByPk(application.job_id, { attributes: ["title"] }),
+      Company.findByPk(application.company_id, { attributes: ["name"] }),
+    ]);
+    if (candidate?.email) {
+      await sendInterviewScheduledEmail({
+        candidateName: candidate.name || "Candidate",
+        candidateEmail: candidate.email,
+        companyName: company?.name || "The hiring team",
+        jobTitle: job?.title || "the role",
+        date: interview.interview_date,
+        time: String(interview.interview_time || "").slice(0, 5),
+        mode: interview.mode,
+        meetingLink: interview.meeting_link,
+        interviewer: interview.interviewer,
+      });
+      emailSent = true;
+    }
+  } catch (error) {
+    console.error("Interview email failed:", error.message);
+  }
+
+  return { interview, emailSent };
 }
 
 async function sendRecruiterEmail(userId, emailData) {

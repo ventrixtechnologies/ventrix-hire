@@ -246,7 +246,7 @@ export function useInterviews() {
           },
         );
         await loadData();
-        return result.interview;
+        return result;
       } finally {
         setIsScheduling(false);
       }

@@ -1063,6 +1063,48 @@ async function sendSupportReplyEmail(email, { ticketNumber, subject, name, messa
   });
 }
 
+// Sends the candidate the interview details, including the meeting link.
+async function sendInterviewScheduledEmail({
+  candidateName,
+  candidateEmail,
+  companyName,
+  jobTitle,
+  date,
+  time,
+  mode,
+  meetingLink,
+  interviewer,
+}) {
+  const modeText = { online: "Online", in_person: "In person", phone: "Phone call" }[mode] || mode;
+  const lines = [
+    `Position: ${jobTitle}`,
+    `Date: ${date}`,
+    `Time: ${time} (IST)`,
+    `Mode: ${modeText}`,
+    interviewer ? `Interviewer: ${interviewer}` : "",
+    meetingLink ? `Meeting link: ${meetingLink}` : "",
+  ].filter(Boolean);
+
+  const safeLink = meetingLink ? escapeHTML(meetingLink) : "";
+  await sendEmail({
+    email: candidateEmail,
+    subject: `Interview scheduled for ${jobTitle} – ${companyName}`,
+    text:
+      `Dear ${candidateName},\n\n` +
+      `${companyName} has scheduled an interview with you.\n\n` +
+      lines.join("\n") +
+      `\n\nPlease join a few minutes early.\n\nBest regards,\n${companyName}\nRecruitment Team`,
+    html: `
+      <p>Dear <strong>${escapeHTML(candidateName)}</strong>,</p>
+      <p><strong>${escapeHTML(companyName)}</strong> has scheduled an interview with you.</p>
+      <p>${lines.filter((line) => !line.startsWith("Meeting link")).map(escapeHTML).join("<br>")}</p>
+      ${safeLink ? `<p><a href="${safeLink}" style="display:inline-block;padding:10px 18px;background:#1d4ed8;color:#fff;border-radius:8px;text-decoration:none;font-weight:600">Join the meeting</a></p><p>Or open this link: <a href="${safeLink}">${safeLink}</a></p>` : ""}
+      <p>Please join a few minutes early.</p>
+      <p>Best regards,<br><strong>${escapeHTML(companyName)}</strong><br>Recruitment Team</p>
+    `,
+  });
+}
+
 module.exports = {
   sendSupportTicketAlert,
   sendSupportReplyEmail,
@@ -1077,4 +1119,5 @@ module.exports = {
   sendCandidateShortlistedEmail,
   sendNewApplicationAlertEmail,
   sendRecruiterComposedEmail,
+  sendInterviewScheduledEmail,
 };
