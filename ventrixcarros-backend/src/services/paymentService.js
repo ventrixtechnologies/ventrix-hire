@@ -45,6 +45,15 @@ async function createSubscriptionOrder(userId, planId) {
   const price = effectivePlanPrice(plan);
   const amountInPaise = Math.round(price * 100);
 
+  // A plan that is free right now (launch offer) has nothing to pay.
+  if (price === 0 && getPlanOffer(plan).active) {
+    const error = new Error(
+      "This plan is free during the launch offer, so there is nothing to pay now."
+    );
+    error.status = 400;
+    throw error;
+  }
+
   // Razorpay's minimum order amount is 100 paise (Rs 1)
   if (
     !Number.isSafeInteger(amountInPaise) ||

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { planHasLaunchOffer, planHasOffer, offerDeadline } from "../../../utils/launchOffer";
+import { planHasLaunchOffer, planHasOffer, offerDeadline, offerEndLabel } from "../../../utils/launchOffer";
 import { trackEvent } from "../../../utils/metaPixel";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -320,6 +320,18 @@ function SubscriptionContent() {
     const offerPlan = availablePlans.find(
       (item) => Number(item.id) === Number(planId) && planHasLaunchOffer(item),
     );
+    // The plan is free right now and already active: there is nothing to pay.
+    if (offerPlan && isSubscriptionActive) {
+      const until = offerEndLabel(offerPlan);
+      showPageMessage(
+        `This plan is free during the launch offer${until ? ` until ${until}` : ""}, so there is nothing to pay now. You can renew once the offer ends.`,
+        "success",
+      );
+      setPaymentLoading(false);
+      setProcessingPlanId(null);
+      return;
+    }
+
     if (offerPlan && !isSubscriptionActive) {
       try {
         const data = await apiRequest("/payments/launch-offer/activate", {
