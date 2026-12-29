@@ -175,3 +175,45 @@
         transition: none !important;
     }
 }
+
+/* Phone header: one clean bar (menu, logo, bell and avatar) that stays at the top.
+   "html body" makes these win over the older phone rules in each page's stylesheet. */
+@media screen and (max-width: 640px) {
+    html body .dashboard-layout > aside.sidebar .sidebar-brand,
+    html body .account-experience > aside.sidebar .sidebar-brand,
+    html body aside.sidebar .sidebar-brand {
+        border: 0 !important;
+        margin: 0 !important;
+        padding: 0 52px !important;
+        min-height: 46px !important;
+    }
+
+    html body .dashboard-layout > aside.sidebar,
+    html body .account-experience > aside.sidebar,
+    html body aside.sidebar {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 900 !important;
+        height: 70px !important;
+        padding: 12px 14px !important;
+        border: 0 !important;
+        box-shadow: 0 6px 18px rgba(7, 20, 47, 0.18) !important;
+    }
+
+    /* Bell and avatar sit inside the same bar and stay with it. */
+    html body .dashboard-layout > .main-content > .topbar.topbar--app {
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        height: 70px !important;
+        z-index: 950 !important;
+        display: flex !important;
+        align-items: center !important;
+        padding: 0 14px 0 0 !important;
+    }
+
+    html body .dashboard-layout > .main-content > .topbar.topbar--app .topbar-inner {
+        padding: 0 !important;
+        height: auto !important;
+    }
+}
