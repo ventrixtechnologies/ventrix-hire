@@ -955,12 +955,13 @@
         transition-duration: 0.01ms !important;
     }
 }
-/* Uploaded logo fills its box neatly: white background, centred, no
-   coloured edges showing around it. */
+/* Uploaded logo: centred in its box. The box takes the colour of the logo's
+   own background (set in code), so the logo looks like one clean tile. */
 .company-page .logo-preview:has(img),
 .company-page .preview-company-logo:has(img) {
     position: relative;
     background: #ffffff;
+    border-color: #e2e8f0;
 }
 
 .company-page .logo-preview img,
@@ -970,9 +971,9 @@
     display: block;
     width: 100%;
     height: 100%;
-    padding: 6px;
+    padding: 4px;
     object-fit: contain;
     object-position: center;
-    background: #ffffff;
+    background: transparent;
     border-radius: inherit;
 }

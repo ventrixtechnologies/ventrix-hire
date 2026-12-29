@@ -21,6 +21,56 @@ const INITIAL_FORM = {
   location: "",
 };
 
+
+// Fills the logo box with the colour at the logo's edges, so a logo on a dark
+// (or coloured) background looks like one clean tile instead of a small
+// rectangle floating in a white box.
+function matchLogoBackground(event) {
+  const img = event.currentTarget;
+  const box = img.parentElement;
+  if (!box) return;
+
+  try {
+    const size = 24;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, size, size);
+    const { data } = ctx.getImageData(0, 0, size, size);
+
+    let r = 0;
+    let g = 0;
+    let b = 0;
+    let count = 0;
+    let transparent = 0;
+
+    for (let y = 0; y < size; y += 1) {
+      for (let x = 0; x < size; x += 1) {
+        if (x !== 0 && y !== 0 && x !== size - 1 && y !== size - 1) continue;
+        const i = (y * size + x) * 4;
+        if (data[i + 3] < 200) {
+          transparent += 1;
+          continue;
+        }
+        r += data[i];
+        g += data[i + 1];
+        b += data[i + 2];
+        count += 1;
+      }
+    }
+
+    if (!count || transparent > count) {
+      box.style.background = "#ffffff";
+      return;
+    }
+
+    box.style.background = `rgb(${Math.round(r / count)}, ${Math.round(g / count)}, ${Math.round(b / count)})`;
+  } catch {
+    box.style.background = "#ffffff";
+  }
+}
+
 function CompanyContent() {
   const navigate = useNavigate();
   const shouldReduceMotion = useReducedMotion();
@@ -800,6 +850,7 @@ function CompanyContent() {
                     <img
                       src={logoPreview}
                       alt={`${company?.name || "Company"} logo`}
+                      onLoad={matchLogoBackground}
                     />
                   ) : (
                     "V"
@@ -1066,6 +1117,7 @@ function CompanyContent() {
                   <img
                     src={company.logo_data}
                     alt={`${company.name || "Company"} logo`}
+                    onLoad={matchLogoBackground}
                   />
                 ) : (
                   (company.name || "V").slice(0, 1).toUpperCase()
