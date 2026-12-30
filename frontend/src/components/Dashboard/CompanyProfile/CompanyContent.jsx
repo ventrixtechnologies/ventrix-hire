@@ -485,31 +485,6 @@ function CompanyContent() {
   };
 
   // =========================================
-  // INVITE TEAM MEMBER
-  // =========================================
-
-  const inviteMember = async () => {
-    const email = window.prompt(
-      "Enter the email of an existing recruiter account:",
-    );
-
-    if (!email?.trim()) return;
-
-    try {
-      const data = await apiRequest("/companies/invite", {
-        method: "POST",
-        body: JSON.stringify({
-          email: email.trim(),
-        }),
-      });
-
-      showMessage(data.message || "Invitation sent successfully.", "success");
-    } catch (error) {
-      showMessage(error.message || "Could not send the invitation.");
-    }
-  };
-
-  // =========================================
   // ACCEPT INVITATION
   // =========================================
 
@@ -937,15 +912,7 @@ function CompanyContent() {
                     >
                       Accept invitation
                     </button>
-                  ) : (
-                    <button
-                      className="btn btn-primary btn-sm"
-                      type="button"
-                      onClick={inviteMember}
-                    >
-                      Invite member
-                    </button>
-                  )}
+                  ) : null}
                 </div>
               </div>
 
