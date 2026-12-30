@@ -711,3 +711,7 @@ html {
         gap: 14px;
     }
 }
+/* Phones: hide the "Why companies use VentrixHire" box on login and signup */
+@media (max-width: 768px) {
+  .value-prop { display: none !important; }
+}
