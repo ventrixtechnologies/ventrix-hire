@@ -78,12 +78,10 @@ function CompanyContent() {
 
   const [company, setCompany] = useState(null);
   const [form, setForm] = useState(INITIAL_FORM);
-  const [teamMembers, setTeamMembers] = useState([]);
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [brandingSaving, setBrandingSaving] = useState(false);
-  const [teamLoading, setTeamLoading] = useState(false);
 
   const [message, setMessage] = useState(null);
   const [logoPreview, setLogoPreview] = useState(null);
@@ -224,27 +222,6 @@ function CompanyContent() {
   // LOAD TEAM MEMBERS
   // =========================================
 
-  const loadTeam = useCallback(
-    async (linkedToCompany) => {
-      if (!linkedToCompany) {
-        setTeamMembers([]);
-        return;
-      }
-
-      setTeamLoading(true);
-
-      try {
-        const data = await apiRequest("/companies/team");
-
-        setTeamMembers(Array.isArray(data.members) ? data.members : []);
-      } catch (error) {
-        showMessage(error.message || "Could not load team members.");
-      } finally {
-        setTeamLoading(false);
-      }
-    },
-    [apiRequest],
-  );
 
   // =========================================
   // INITIALIZE PAGE
@@ -267,7 +244,6 @@ function CompanyContent() {
         if (cancelled) return;
 
         setHasCompany(linked);
-        await loadTeam(linked);
       } catch (error) {
         if (!cancelled) {
           console.error("Loading company profile failed:", error);
@@ -285,7 +261,7 @@ function CompanyContent() {
     return () => {
       cancelled = true;
     };
-  }, [token, navigate, loadCompany, loadTeam]);
+  }, [token, navigate, loadCompany]);
 
   // =========================================
   // SAVE COMPANY INFORMATION
@@ -337,7 +313,6 @@ function CompanyContent() {
         "success",
       );
 
-      await loadTeam(true);
     } catch (error) {
       console.error("Saving company profile failed:", error);
       showMessage(error.message || "Could not save company details.");
@@ -485,36 +460,6 @@ function CompanyContent() {
   };
 
   // =========================================
-  // ACCEPT INVITATION
-  // =========================================
-
-  const acceptInvitation = async () => {
-    const code = window.prompt(
-      "Enter the 6-digit invitation code from your email:",
-    );
-
-    if (!code?.trim()) return;
-
-    try {
-      const data = await apiRequest("/companies/invite/accept", {
-        method: "POST",
-        body: JSON.stringify({
-          code: code.trim(),
-        }),
-      });
-
-      showMessage(data.message || "Invitation accepted.", "success");
-
-      const linked = await loadCompany();
-
-      setHasCompany(linked);
-      await loadTeam(linked);
-    } catch (error) {
-      showMessage(error.message || "Could not accept the invitation.");
-    }
-  };
-
-  // =========================================
   // PROFILE PREVIEW
   // =========================================
 
@@ -561,7 +506,7 @@ function CompanyContent() {
             <h1 className="page-title-large">Company Profile</h1>
 
             <p className="page-sub">
-              Manage your company information, branding, and team members.
+              Manage your company information and branding.
             </p>
           </div>
 
@@ -894,116 +839,10 @@ function CompanyContent() {
           <div>
             {/* TEAM MEMBERS */}
 
-            <section className="panel reveal-up delay-2">
-              <div className="panel-head">
-                <div>
-                  <div className="panel-title">Team members</div>
-                  <div className="panel-sub">
-                    People with access to this account
-                  </div>
-                </div>
-
-                <div className="team-header-actions">
-                  {!hasCompany ? (
-                    <button
-                      className="btn btn-outline btn-sm"
-                      type="button"
-                      onClick={acceptInvitation}
-                    >
-                      Accept invitation
-                    </button>
-                  ) : null}
-                </div>
-              </div>
-
-              <div className="table-wrap">
-                <table className="table">
-                  <thead>
-                    <tr>
-                      <th>Member</th>
-                      <th>Role</th>
-                      <th>Status</th>
-                      <th />
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {teamLoading || loading ? (
-                      <tr>
-                        <td colSpan={4} className="company-table-message">
-                          Loading team members...
-                        </td>
-                      </tr>
-                    ) : !hasCompany ? (
-                      <tr>
-                        <td colSpan={4} className="company-table-message">
-                          Accept a company invitation to see its team members.
-                        </td>
-                      </tr>
-                    ) : teamMembers.length === 0 ? (
-                      <tr>
-                        <td colSpan={4} className="company-table-message">
-                          No team members found.
-                        </td>
-                      </tr>
-                    ) : (
-                      teamMembers.map((member, index) => {
-                        const memberName =
-                          member.name || member.email || "Unknown";
-
-                        const initials = memberName
-                          .split(/\s+/)
-                          .slice(0, 2)
-                          .map((part) => part[0] || "")
-                          .join("")
-                          .toUpperCase();
-
-                        return (
-                          <tr key={member.id || member.email || index}>
-                            <td>
-                              <div className="member-name">
-                                <span className="member-avatar">
-                                  {initials}
-                                </span>
-
-                                <span className="member-details">
-                                  <strong>
-                                    {member.name || "Unnamed member"}
-                                  </strong>
-                                  <span>{member.email || "—"}</span>
-                                </span>
-                              </div>
-                            </td>
-
-                            <td>{member.role || "Recruiter"}</td>
-
-                            <td>
-                              <span className="status-pill status-active">
-                                Active
-                              </span>
-                            </td>
-
-                            <td />
-                          </tr>
-                        );
-                      })
-                    )}
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="panel-sub team-note">
-                Admins can manage billing, settings, and team members.
-                Recruiters can manage jobs, candidates, and interviews.
-              </div>
-            </section>
 
             {/* SECURITY */}
 
-            <section
-              className="panel reveal-up delay-3"
-              style={{ marginTop: "18px" }}
-            >
+            <section className="panel reveal-up delay-3">
               <div className="panel-head">
                 <div>
                   <div className="panel-title">Security & access</div>
