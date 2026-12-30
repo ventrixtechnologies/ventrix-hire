@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import RequireAccess from "./components/Access/RequireAccess";
 
 import Signup from "./Pages/Signup";
 import Login from "./Pages/Login";
@@ -47,26 +48,29 @@ function App() {
         <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
         <Route path="/terms" element={<TermsAndConditions />} />
 
-        {/* Dashboard */}
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/ai-recruitment" element={<AiRecruitmentDB />} />
-        <Route path="/airecruitment" element={<AiRecruitmentDB />} />
+        {/* Recruiter pages: need a verified company and a plan */}
+        <Route element={<RequireAccess />}>
+          {/* Dashboard */}
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/ai-recruitment" element={<AiRecruitmentDB />} />
+          <Route path="/airecruitment" element={<AiRecruitmentDB />} />
 
-        {/* Jobs */}
-        <Route path="/jobs" element={<JobsDB />} />
-        <Route path="/job-posting" element={<JobPosting />} />
-        <Route path="/job-details/:id" element={<JobDetailsDB />} />
+          {/* Jobs */}
+          <Route path="/jobs" element={<JobsDB />} />
+          <Route path="/job-posting" element={<JobPosting />} />
+          <Route path="/job-details/:id" element={<JobDetailsDB />} />
 
-        {/* Other Dashboard Pages */}
-        <Route path="/candidates" element={<CandidatesDB />} />
-        <Route path="/applications" element={<ApplicationDB />} />
-        <Route path="/shortlisted" element={<ShortlistedDB />} />
-        <Route path="/interviews" element={<InterviewDB />} />
-        <Route path="/analytics" element={<AnalyticsDB />} />
-        <Route path="/subscription" element={<SubscriptionDB />} />
-        <Route path="/company-profile" element={<CompanyProfileDB />} />
-        <Route path="/settings" element={<SettingDB />} />
-        <Route path="/customer-support" element={<CustomerSupportDB />} />
+          {/* Other Dashboard Pages */}
+          <Route path="/candidates" element={<CandidatesDB />} />
+          <Route path="/applications" element={<ApplicationDB />} />
+          <Route path="/shortlisted" element={<ShortlistedDB />} />
+          <Route path="/interviews" element={<InterviewDB />} />
+          <Route path="/analytics" element={<AnalyticsDB />} />
+          <Route path="/subscription" element={<SubscriptionDB />} />
+          <Route path="/company-profile" element={<CompanyProfileDB />} />
+          <Route path="/settings" element={<SettingDB />} />
+          <Route path="/customer-support" element={<CustomerSupportDB />} />
+        </Route>
 
         {/* Subscription */}
         <Route
