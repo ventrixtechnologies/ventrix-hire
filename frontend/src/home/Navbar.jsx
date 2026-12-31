@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import ventrixLogo from "../assets/ventrix-logo-mark.png";
 
+// New Year 2027 theme. It hides itself from 1 February 2027.
+const SHOW_NEW_YEAR = new Date() < new Date(2027, 1, 1);
+
 function Navbar() {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -59,6 +62,24 @@ function Navbar() {
   return (
     <>
       <header className="header">
+        {/* New Year twinkles and gold line */}
+        {SHOW_NEW_YEAR && (
+          <div className="ny-decor" aria-hidden="true">
+            {Array.from({ length: 10 }, (_, i) => (
+              <span
+                key={i}
+                style={{
+                  left: `${4 + i * 10}%`,
+                  top: i % 2 ? "68%" : "8%",
+                  animationDelay: `${(i % 5) * 0.4}s`,
+                }}
+              >
+                ✦
+              </span>
+            ))}
+          </div>
+        )}
+
         <div className="container header-inner">
           {/* Logo */}
           <div className="brand">
@@ -70,6 +91,22 @@ function Navbar() {
               />
             </Link>
           </div>
+
+          {/* New Year 2027 greeting */}
+          {SHOW_NEW_YEAR && (
+            <div className="ny-greeting">
+              <span className="ny-icon" aria-hidden="true">
+                🎉
+              </span>
+              <span className="ny-text">
+                <small>Happy New Year</small>
+                <strong>2027</strong>
+              </span>
+              <span className="ny-spark" aria-hidden="true">
+                ✨
+              </span>
+            </div>
+          )}
 
           {/* Mobile menu button */}
           <button

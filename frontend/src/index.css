@@ -2359,3 +2359,152 @@ body,
     padding: 11px 14px;
   }
 }
+
+/* ================= NEW YEAR 2027 HEADER THEME ================= */
+.ny-greeting {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border: 1px solid #f5c451;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #051330, #173272);
+  box-shadow: 0 6px 18px -6px rgba(217, 149, 0, 0.55);
+  white-space: nowrap;
+}
+
+.ny-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.ny-text small {
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ny-text strong {
+  background: linear-gradient(90deg, #f5b301, #fff3c4, #f5b301);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  animation: ny-shine 3s linear infinite;
+}
+
+.ny-icon,
+.ny-spark {
+  font-size: 15px;
+}
+
+.ny-spark {
+  animation: ny-twinkle 1.6s ease-in-out infinite;
+}
+
+.ny-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* gold line along the bottom of the header */
+.ny-decor::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f5b301, #ec4899, #2c83f8, #f5b301);
+  background-size: 200% 100%;
+  animation: ny-shine 5s linear infinite;
+}
+
+.ny-decor span {
+  position: absolute;
+  color: #f5b301;
+  font-size: 10px;
+  animation: ny-twinkle 2s ease-in-out infinite;
+}
+
+@keyframes ny-shine {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes ny-twinkle {
+
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* smaller laptops: make room for the menu links */
+@media (min-width: 1001px) and (max-width: 1199px) {
+  .header .nav {
+    gap: 18px;
+  }
+
+  .ny-greeting {
+    padding: 5px 10px;
+  }
+
+  .ny-icon,
+  .ny-spark {
+    display: none;
+  }
+}
+
+/* phones */
+@media (max-width: 480px) {
+  .ny-greeting {
+    gap: 5px;
+    padding: 4px 9px;
+  }
+
+  .ny-text small {
+    font-size: 8px;
+  }
+
+  .ny-text strong {
+    font-size: 14px;
+  }
+
+  .ny-spark {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .ny-icon {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ny-text strong,
+  .ny-spark,
+  .ny-decor span,
+  .ny-decor::after {
+    animation: none;
+  }
+}
