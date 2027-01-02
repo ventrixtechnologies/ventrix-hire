@@ -1,0 +1,117 @@
+/* All candidates (job portal talent pool) */
+.talent-page .talent-count {
+  margin: -8px 0 14px;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+}
+.talent-page .talent-message {
+  padding: 28px;
+  background: #fff;
+  border: 1px dashed #d7deea;
+  border-radius: 18px;
+  color: #475569;
+  text-align: center;
+  line-height: 1.6;
+}
+.talent-page .talent-error { color: #b91c1c; }
+.talent-page .talent-badge {
+  background: #e8f1ff;
+  color: #1d4ed8;
+}
+.talent-page .talent-more { background: #f1f5f9; color: #475569; }
+.talent-page .candidate-card .skills { margin-top: 14px; }
+.talent-page .talent-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 26px 0 10px;
+  color: #475569;
+  font-weight: 600;
+}
+
+.talent-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: flex;
+  justify-content: flex-end;
+}
+.talent-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+}
+.talent-modal-card {
+  position: relative;
+  width: min(620px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  padding: 30px 30px 40px;
+  background: #fff;
+  box-shadow: -20px 0 50px rgba(15, 23, 42, 0.18);
+  animation: talentSlide 0.22s ease-out;
+}
+@keyframes talentSlide {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.talent-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.talent-profile-head {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding-right: 40px;
+}
+.talent-profile-head h2 { margin: 0 0 4px; font-size: 22px; color: #0f172a; }
+.talent-profile-head p { margin: 0; color: #334155; }
+.talent-photo {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  object-fit: cover;
+  font-size: 24px;
+}
+.talent-sub { color: #64748b !important; font-size: 13px; margin-top: 4px !important; }
+.talent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 22px 0 8px;
+}
+.talent-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  margin: 18px 0 6px;
+  padding: 18px;
+  background: #f8fafc;
+  border-radius: 16px;
+}
+.talent-facts dt { font-size: 12px; color: #64748b; margin-bottom: 3px; }
+.talent-facts dd { margin: 0; font-weight: 600; color: #0f172a; word-break: break-word; }
+.talent-section { margin-top: 22px; }
+.talent-section h3 { margin: 0 0 8px; font-size: 15px; color: #0f172a; }
+.talent-section p { margin: 0; color: #334155; line-height: 1.65; white-space: pre-line; }
+.talent-links { display: flex; flex-wrap: wrap; gap: 14px; }
+.talent-links a { color: #2563eb; font-weight: 600; }
+
+@media (max-width: 640px) {
+  .talent-modal-card { padding: 22px 18px 32px; }
+  .talent-facts { grid-template-columns: 1fr; }
+}

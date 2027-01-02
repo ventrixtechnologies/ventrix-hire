@@ -1384,7 +1384,7 @@ function CandidatesContent() {
         <div className="container">
           <section className="page-head reveal-up">
             <div>
-              <h1 className="page-heading">All candidates</h1>
+              <h1 className="page-heading">Candidates</h1>
               <p className="page-sub">
                 Everyone who applied to your jobs. Pick a role and sort by AI score.
               </p>

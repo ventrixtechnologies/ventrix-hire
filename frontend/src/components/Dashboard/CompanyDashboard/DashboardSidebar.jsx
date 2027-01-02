@@ -123,6 +123,16 @@ function Sidebar() {
           Jobs
         </NavLink>
 
+        <NavLink to="/all-candidates" className="nav-item">
+          <SidebarIcon>
+            <circle cx="11" cy="11" r="6" />
+            <path d="M20 20l-4.2-4.2" />
+            <circle cx="11" cy="9.5" r="2" />
+            <path d="M7.8 14.5a3.6 3.6 0 0 1 6.4 0" />
+          </SidebarIcon>
+          All candidates
+        </NavLink>
+
         <NavLink to="/candidates" className="nav-item">
           <SidebarIcon>
             <circle cx="9" cy="8" r="3" />
@@ -130,7 +140,7 @@ function Sidebar() {
             <circle cx="17" cy="9" r="2.5" />
             <path d="M16 15a5 5 0 0 1 5 5" />
           </SidebarIcon>
-          All candidates
+          Candidates
         </NavLink>
 
         <NavLink to="/applications" className="nav-item">

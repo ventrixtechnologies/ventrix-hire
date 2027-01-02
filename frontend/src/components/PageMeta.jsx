@@ -27,6 +27,7 @@ const PAGES = {
   "/jobs": { title: "Jobs | VentrixHire" },
   "/job-posting": { title: "Post a job | VentrixHire" },
   "/candidates": { title: "Candidates | VentrixHire" },
+  "/all-candidates": { title: "All candidates | VentrixHire" },
   "/applications": { title: "Applications | VentrixHire" },
   "/shortlisted": { title: "Shortlisted | VentrixHire" },
   "/interviews": { title: "Interviews | VentrixHire" },

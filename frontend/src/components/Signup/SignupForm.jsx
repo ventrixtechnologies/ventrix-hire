@@ -586,16 +586,6 @@ function SignupForm() {
         </p>
 
         {/* Value Proposition */}
-        <div className="value-prop fade-in delay-3">
-          <h2>Why companies use VentrixHire</h2>
-          <p>
-            VentrixHire brings jobs, candidates, applications, interviews, and
-            hiring insights into one clean dashboard. Recruiters save time on
-            manual screening, collaborate faster, and make data-driven hiring
-            decisions — from first application to final offer.
-          </p>
-        </div>
-
         {/* Signup Card */}
         <div className="signup-card fade-in delay-4">
           <div
