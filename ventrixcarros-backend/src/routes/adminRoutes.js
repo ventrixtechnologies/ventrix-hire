@@ -56,6 +56,24 @@ router.get(
 router.get("/dashboard", adminController.getDashboard);
 router.get("/logs", adminController.getLogs);
 // Company verification (GSTIN / Udyam) before payment
+// Remind companies that haven't verified (preview, then send)
+router.get("/company-verifications/reminders", async (req, res, next) => {
+  try {
+    res.json({ success: true, ...(await companyVerificationService.previewReminders()) });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.post("/company-verifications/reminders", async (req, res, next) => {
+  try {
+    const result = await companyVerificationService.sendReminders();
+    res.json({ success: true, ...result });
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.get("/company-verifications", async (req, res, next) => {
   try {
     const verifications = await companyVerificationService.listForAdmin({ status: req.query.status });

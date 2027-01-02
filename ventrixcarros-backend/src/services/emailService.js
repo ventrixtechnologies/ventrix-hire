@@ -1001,6 +1001,45 @@ async function sendCompanyVerificationEmail(email, { companyName, status, note }
   });
 }
 
+// Sent from the admin panel to companies that signed up but haven't verified yet.
+async function sendVerificationReminderEmail(email, { name, companyName, rejected, note, idempotencyKey }) {
+  const company = String(companyName || "your company");
+  const hello = name ? `Hi ${name},` : "Hi,";
+  const loginUrl = hireLoginUrl();
+  const lines = rejected
+    ? [
+        `We couldn't verify ${company} last time${note ? ` (reason: ${note})` : ""}.`,
+        "Please log in and submit your details again so you can start hiring on VentrixHire.",
+      ]
+    : [
+        `Thanks for signing up ${company} on VentrixHire.`,
+        "One step is left before you can choose a plan and post jobs: verify your company.",
+      ];
+  const steps = [
+    "Log in to VentrixHire.",
+    "On the Verify company page, pick your state.",
+    "Enter your GSTIN (approved straight away) or, if you have no GST, your Udyam number (checked within 24 hours).",
+  ];
+  await sendEmail({
+    email,
+    idempotencyKey,
+    subject: `Verify ${company} to start hiring | VentrixHire`,
+    text:
+      `${hello}\n\n${lines.join(" ")}\n\n` +
+      steps.map((x, i) => `${i + 1}. ${x}`).join("\n") +
+      (loginUrl ? `\n\nLog in: ${loginUrl}` : "") +
+      "\n\nNeed help? Just reply to this email.\n\nTeam VentrixHire",
+    html: `
+      <p>${escapeHTML(hello)}</p>
+      <p>${escapeHTML(lines.join(" "))}</p>
+      <ol>${steps.map((x) => `<li>${escapeHTML(x)}</li>`).join("")}</ol>
+      ${loginUrl ? `<p><a href="${escapeHTML(loginUrl)}">Verify my company</a></p>` : ""}
+      <p>Need help? Just reply to this email.</p>
+      <p>Team VentrixHire</p>
+    `,
+  });
+}
+
 async function sendVerificationReviewAlert(email, { companyName, udyamNumber, stateName }) {
   await sendEmail({
     email,
@@ -1112,6 +1151,7 @@ module.exports = {
   sendPasswordResetEmail,
   sendCompanyVerificationEmail,
   sendVerificationReviewAlert,
+  sendVerificationReminderEmail,
   sendCompanyInviteEmail,
   sendRenewalReminderEmail,
   sendSubscriptionExpiredEmail,

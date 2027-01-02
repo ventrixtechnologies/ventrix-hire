@@ -316,6 +316,101 @@ async function approveExistingCompanies() {
   return companies.length;
 }
 
+// ---------- Reminders to companies that haven't verified ----------
+
+// HR users of companies that never submitted a GSTIN/Udyam number, or were rejected.
+// Skips deactivated companies, companies waiting for review and companies with a
+// running subscription (they already count as verified).
+async function unverifiedRecipients() {
+  const records = await CompanyVerification.findAll({
+    attributes: ["company_id", "status", "note"],
+  });
+  const byCompany = new Map(records.map((r) => [r.company_id, r]));
+
+  const now = new Date();
+  const running = await Subscription.findAll({
+    attributes: ["company_id"],
+    where: { status: "active", ends_at: { [Op.gt]: now } },
+  });
+  const subscribed = new Set(running.map((s) => s.company_id));
+
+  const companies = await Company.findAll({
+    attributes: ["id", "name", "status"],
+    where: { status: { [Op.ne]: "inactive" } },
+  });
+  const targets = companies.filter((c) => {
+    const r = byCompany.get(c.id);
+    if (subscribed.has(c.id)) return false;
+    return !r || r.status === "rejected";
+  });
+  if (!targets.length) return [];
+
+  const users = await User.findAll({
+    attributes: ["id", "name", "email", "company_id"],
+    where: {
+      company_id: targets.map((c) => c.id),
+      role: { [Op.in]: ["recruiter", "company_admin"] },
+    },
+  });
+  const companyById = new Map(targets.map((c) => [c.id, c]));
+  const seen = new Set();
+  const list = [];
+  for (const u of users) {
+    const email = String(u.email || "").trim().toLowerCase();
+    if (!email || seen.has(email)) continue;
+    seen.add(email);
+    const c = companyById.get(u.company_id);
+    const r = byCompany.get(u.company_id);
+    list.push({
+      userId: u.id,
+      name: u.name || "",
+      email,
+      companyId: c.id,
+      companyName: c.name || "",
+      reason: r ? "rejected" : "not_submitted",
+      note: r?.note || null,
+    });
+  }
+  return list;
+}
+
+async function previewReminders() {
+  const list = await unverifiedRecipients();
+  return {
+    count: list.length,
+    companies: new Set(list.map((x) => x.companyId)).size,
+    recipients: list.map(({ name, email, companyName, reason }) => ({ name, email, companyName, reason })),
+  };
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Sends one email per HR user, about 4 a second to stay well under Resend's limit.
+// The idempotency key stops a double click sending twice on the same day.
+async function sendReminders() {
+  const list = await unverifiedRecipients();
+  const day = new Date().toISOString().slice(0, 10);
+  let sent = 0;
+  const failed = [];
+  for (const x of list) {
+    try {
+      await emailService.sendVerificationReminderEmail(x.email, {
+        name: x.name,
+        companyName: x.companyName,
+        rejected: x.reason === "rejected",
+        note: x.note,
+        idempotencyKey: `verify-reminder-${x.userId}-${day}`,
+      });
+      sent += 1;
+    } catch (error) {
+      console.error("Verification reminder failed:", x.email, error.message);
+      failed.push({ email: x.email, error: error.message });
+    }
+    await sleep(250);
+  }
+  return { total: list.length, sent, failed };
+}
+
 module.exports = {
   getStatus,
   submit,
@@ -323,5 +418,7 @@ module.exports = {
   listForAdmin,
   review,
   approveExistingCompanies,
+  previewReminders,
+  sendReminders,
   cleanLogo,
 };
