@@ -13,6 +13,7 @@ function CandidatesContent() {
     const roleFilter = document.getElementById("roleFilter");
     const statusFilter = document.getElementById("statusFilter");
     const scoreFilter = document.getElementById("scoreFilter");
+    const sortSelect = document.getElementById("candidateSort");
     const resetFilters = document.getElementById("resetFilters");
     const exportButton = document.getElementById("exportButton");
 
@@ -521,7 +522,40 @@ function CandidatesContent() {
         candidates.length > 0 && visible === 0 ? "block" : "none";
     }
 
+    // Order the cards. "role_score" groups candidates by the job they applied
+    // for (A to Z) and puts the highest AI score first inside each job.
+    function sortCandidates() {
+      const mode = sortSelect?.value || "role_score";
+      const scoreOf = (a) => {
+        const n = Number(a.ai_score);
+        return a.ai_score === null || a.ai_score === undefined || !Number.isFinite(n) ? -1 : n;
+      };
+      const timeOf = (a) => {
+        const t = Date.parse(a.created_at || a.createdAt || a.applied_at || "");
+        return Number.isFinite(t) ? t : Number(a.id) || 0;
+      };
+      const roleOf = (a) => String(a.job?.title || "").toLowerCase();
+      const byScoreDesc = (a, b) => scoreOf(b) - scoreOf(a) || timeOf(b) - timeOf(a);
+
+      candidates.sort((a, b) => {
+        if (mode === "score_desc") return byScoreDesc(a, b);
+        if (mode === "score_asc") {
+          // Unscored candidates still go last.
+          const sa = scoreOf(a), sb = scoreOf(b);
+          if (sa < 0 || sb < 0) return sb - sa;
+          return sa - sb || timeOf(b) - timeOf(a);
+        }
+        if (mode === "newest") return timeOf(b) - timeOf(a);
+        if (mode === "name") {
+          return String(a.candidate?.name || "").localeCompare(String(b.candidate?.name || ""));
+        }
+        return roleOf(a).localeCompare(roleOf(b)) || byScoreDesc(a, b);
+      });
+    }
+
     function renderCandidates() {
+      if (candidates.length) sortCandidates();
+
       if (!candidates.length) {
         candidateGrid.innerHTML = `
           <div class="panel-sub">
@@ -1178,6 +1212,7 @@ function CandidatesContent() {
       roleFilter.value = "";
       statusFilter.value = "";
       scoreFilter.value = "";
+      if (sortSelect) sortSelect.value = "role_score";
 
       activeStatusTab = "all";
 
@@ -1189,7 +1224,7 @@ function CandidatesContent() {
         tab.setAttribute("aria-pressed", String(selected));
       });
 
-      applyFilters();
+      renderCandidates();
     }
 
     function csvCell(value) {
@@ -1284,6 +1319,7 @@ function CandidatesContent() {
     roleFilter.addEventListener("change", applyFilters);
     statusFilter.addEventListener("change", applyFilters);
     scoreFilter.addEventListener("change", applyFilters);
+    sortSelect?.addEventListener("change", renderCandidates);
 
     resetFilters.addEventListener("click", handleResetFilters);
 
@@ -1321,6 +1357,7 @@ function CandidatesContent() {
       statusFilter.removeEventListener("change", applyFilters);
 
       scoreFilter.removeEventListener("change", applyFilters);
+      sortSelect?.removeEventListener("change", renderCandidates);
 
       resetFilters.removeEventListener("click", handleResetFilters);
 
@@ -1347,9 +1384,9 @@ function CandidatesContent() {
         <div className="container">
           <section className="page-head reveal-up">
             <div>
-              <h1 className="page-heading">Candidate pool</h1>
+              <h1 className="page-heading">All candidates</h1>
               <p className="page-sub">
-                Browse applicants to your company jobs.
+                Everyone who applied to your jobs. Pick a role and sort by AI score.
               </p>
             </div>
 
@@ -1580,6 +1617,19 @@ function CandidatesContent() {
               <option value="high">High match (85%+)</option>
               <option value="medium">Medium match (70–84%)</option>
               <option value="low">Low match (under 70%)</option>
+            </select>
+
+            <select
+              id="candidateSort"
+              className="filter-select"
+              defaultValue="role_score"
+              aria-label="Sort candidates"
+            >
+              <option value="role_score">Sort: Role, then AI score</option>
+              <option value="score_desc">Sort: AI score (high to low)</option>
+              <option value="score_asc">Sort: AI score (low to high)</option>
+              <option value="newest">Sort: Newest applied</option>
+              <option value="name">Sort: Name (A to Z)</option>
             </select>
 
             <button

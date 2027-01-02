@@ -130,7 +130,7 @@ function Sidebar() {
             <circle cx="17" cy="9" r="2.5" />
             <path d="M16 15a5 5 0 0 1 5 5" />
           </SidebarIcon>
-          Candidates
+          All candidates
         </NavLink>
 
         <NavLink to="/applications" className="nav-item">
