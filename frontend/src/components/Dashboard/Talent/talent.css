@@ -115,3 +115,9 @@
   .talent-modal-card { padding: 22px 18px 32px; }
   .talent-facts { grid-template-columns: 1fr; }
 }
+
+img.talent-avatar-img {
+  object-fit: cover;
+  padding: 0;
+  background: #e2e8f0;
+}

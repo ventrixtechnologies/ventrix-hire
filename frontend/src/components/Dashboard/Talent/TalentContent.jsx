@@ -39,6 +39,21 @@ function fmtSize(bytes) {
   return n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
 }
 
+// Phone numbers on the portal are usually saved without a country code.
+// Dialers and WhatsApp then read the first digits as one (98... became +93),
+// so Indian numbers get +91 unless a code is already there.
+function telHref(phone) {
+  const raw = String(phone || "").trim();
+  let digits = raw.replace(/\D/g, "");
+  if (!digits) return "";
+  if (raw.startsWith("+")) return `tel:+${digits}`;
+  if (digits.startsWith("00")) return `tel:+${digits.slice(2)}`;
+  digits = digits.replace(/^0+/, "");
+  if (digits.length === 10) return `tel:+91${digits}`;
+  if (digits.length === 12 && digits.startsWith("91")) return `tel:+${digits}`;
+  return `tel:+${digits}`;
+}
+
 function safeUrl(value) {
   try {
     const url = new URL(String(value || ""));
@@ -46,6 +61,40 @@ function safeUrl(value) {
   } catch {
     return "";
   }
+}
+
+// Photo blob URLs, kept for the session so cards and the profile share one download.
+const photoCache = new Map();
+
+function loadPhoto(id, request) {
+  if (!photoCache.has(id)) {
+    const p = request(`/${id}/photo`, true)
+      .then((r) => r.blob())
+      .then((b) => URL.createObjectURL(b))
+      .catch(() => {
+        photoCache.delete(id);
+        return "";
+      });
+    photoCache.set(id, p);
+  }
+  return photoCache.get(id);
+}
+
+function Avatar({ id, name, hasPhoto, request, className = "candidate-avatar" }) {
+  const [src, setSrc] = useState("");
+  useEffect(() => {
+    let active = true;
+    setSrc("");
+    if (hasPhoto) loadPhoto(id, request).then((u) => active && setSrc(u));
+    return () => {
+      active = false;
+    };
+  }, [id, hasPhoto, request]);
+  return src ? (
+    <img className={`${className} talent-avatar-img`} src={src} alt="" />
+  ) : (
+    <div className={className}>{initials(name)}</div>
+  );
 }
 
 function useDebounced(value, ms) {
@@ -212,7 +261,7 @@ function TalentContent() {
             >
               {c.hasResume && <span className="status-badge talent-badge">Resume</span>}
               <div className="candidate-top">
-                <div className="candidate-avatar">{initials(c.name)}</div>
+                <Avatar id={c.id} name={c.name} hasPhoto={c.hasPhoto} request={request} />
                 <div>
                   <h3 className="candidate-name">{c.name || "Candidate"}</h3>
                   <p className="candidate-role">
@@ -301,31 +350,16 @@ function TalentContent() {
 function TalentProfile({ id, request, onClose }) {
   const [candidate, setCandidate] = useState(null);
   const [error, setError] = useState("");
-  const [photo, setPhoto] = useState("");
   const [downloading, setDownloading] = useState(false);
   const closeRef = useRef(null);
 
   useEffect(() => {
     let active = true;
-    let photoUrl = "";
     request(`/${id}`)
-      .then(async (d) => {
-        if (!active) return;
-        setCandidate(d.candidate);
-        if (d.candidate?.hasPhoto) {
-          try {
-            const r = await request(`/${id}/photo`, true);
-            photoUrl = URL.createObjectURL(await r.blob());
-            if (active) setPhoto(photoUrl);
-          } catch {
-            /* initials are shown instead */
-          }
-        }
-      })
+      .then((d) => active && setCandidate(d.candidate))
       .catch((e) => active && setError(e.message));
     return () => {
       active = false;
-      if (photoUrl) URL.revokeObjectURL(photoUrl);
     };
   }, [id, request]);
 
@@ -393,11 +427,13 @@ function TalentProfile({ id, request, onClose }) {
         {candidate && (
           <>
             <header className="talent-profile-head">
-              {photo ? (
-                <img className="talent-photo" src={photo} alt="" />
-              ) : (
-                <div className="candidate-avatar talent-photo">{initials(candidate.name)}</div>
-              )}
+              <Avatar
+                id={id}
+                name={candidate.name}
+                hasPhoto={candidate.hasPhoto}
+                request={request}
+                className="candidate-avatar talent-photo"
+              />
               <div>
                 <h2 id="talentModalTitle">{candidate.name}</h2>
                 <p>{candidate.headline || candidate.preferredRole || "Job seeker"}</p>
@@ -430,7 +466,7 @@ function TalentProfile({ id, request, onClose }) {
                 </a>
               )}
               {candidate.phone && (
-                <a className="btn btn-outline btn-sm" href={`tel:${candidate.phone.replace(/[^\d+]/g, "")}`}>
+                <a className="btn btn-outline btn-sm" href={telHref(candidate.phone)}>
                   Call
                 </a>
               )}

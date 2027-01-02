@@ -13,7 +13,7 @@ const TIMEOUT_MS = 60000; // a sleeping free Render instance can take ~50 s to w
 
 function portalConfig() {
   const base = String(
-    process.env.JOB_PORTAL_API_URL || "https://ventrixcarros-backend.onrender.com/api/v1"
+    process.env.JOB_PORTAL_API_URL || "https://api.ventrixcareeros.com/api/v1"
   ).replace(/\/+$/, "");
   const key = String(process.env.PORTAL_INTEGRATION_KEY || "");
   return { base, key, ready: key.length >= 32 };
@@ -57,7 +57,7 @@ router.use(
   authenticateToken,
   allowRoles("recruiter", "company_admin", "admin"),
   requireActiveSubscription,
-  rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: "draft-8", legacyHeaders: false })
+  rateLimit({ windowMs: 60 * 1000, limit: 400, standardHeaders: "draft-8", legacyHeaders: false })
 );
 
 // GET /api/talent?search=&skill=&location=&page=&limit=
